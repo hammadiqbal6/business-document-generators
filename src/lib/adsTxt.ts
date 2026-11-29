@@ -1,19 +1,11 @@
 /**
- * Build ads.txt body from an AdSense publisher id (ca-pub-… or pub-…).
- * Empty id → comment placeholder (safe before approval).
+ * Canonical AdSense authorized-seller line for this site.
+ * Served from committed `public/ads.txt` (not build-time env). Keep in sync.
  */
-export function buildAdsTxt(publisherId: string): string {
-  const raw = (publisherId || '').trim();
-  if (!raw) {
-    return `# AdSense publisher line intentionally omitted until approval.
-# Set PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-XXXXXXXXXXXXXXXX and rebuild to emit:
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
-`;
-  }
-  const pub = raw.startsWith('ca-pub-')
-    ? raw.slice(3)
-    : raw.startsWith('pub-')
-      ? raw
-      : `pub-${raw.replace(/^pub-/, '')}`;
-  return `google.com, ${pub}, DIRECT, f08c47fec0942fa0\n`;
-}
+export const ADSENSE_PUBLISHER_PUB_ID = 'pub-9917549241084882';
+
+export const ADS_TXT_GOOGLE_LINE =
+  `google.com, ${ADSENSE_PUBLISHER_PUB_ID}, DIRECT, f08c47fec0942fa0`;
+
+/** Exact body of `public/ads.txt` (single seller line + trailing newline). */
+export const ADS_TXT_BODY = `${ADS_TXT_GOOGLE_LINE}\n`;

@@ -116,7 +116,7 @@ npm run preview
 Set via `PUBLIC_*` env vars at deploy time:
 
 - `PUBLIC_SITE_URL`, `PUBLIC_SITE_NAME`, `PUBLIC_CONTACT_EMAIL`
-- `PUBLIC_ADSENSE_PUBLISHER_ID`, `PUBLIC_ADS_ENABLED`, `PUBLIC_ADSENSE_AUTO_ADS`
+- `PUBLIC_ADSENSE_PUBLISHER_ID`, `PUBLIC_ADS_ENABLED`, `PUBLIC_ADSENSE_AUTO_ADS` (script/flags only; `/ads.txt` is static `public/ads.txt`)
 - `PUBLIC_ADSENSE_SLOT_DISPLAY` (numeric in-page unit id); optional `PUBLIC_ADSENSE_SLOT_HOME` / `PUBLIC_ADSENSE_SLOT_TOOL`
 - `PUBLIC_DIRECTORY_BADGES` — JSON array of footer badges (`href`, `img`, `alt`, optional `width`/`height`/`rel`); invalid JSON → warn + no badges; when unset, Fazier fallback via `PUBLIC_FAZIER_BADGE_ENABLED`
 - `PUBLIC_GA4_MEASUREMENT_ID`
@@ -165,7 +165,8 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Done (as of 2026-11-29)
 
-- **Study pricing re-verification (this PR):** Corrected `/studies/free-invoice-contract-tools-cost/` rows from Nov 29 2026 CSV re-check — HoneyBook Starter/Essentials annual vs monthly, softened trial wording; Moxie monthly $12; Joist $7.50 holiday monthly promo (list $10, no $12); Google Workspace Business Starter $7/user/mo annual; Xero promo ends Nov 30 2026. Check date remains 2026-11-29. Vitest asserts corrected facts.
+- **Static ads.txt (this PR):** Committed `public/ads.txt` with `google.com, pub-9917549241084882, DIRECT, f08c47fec0942fa0`; removed env-generated `src/pages/ads.txt.ts` so `/ads.txt` no longer depends on `PUBLIC_ADSENSE_PUBLISHER_ID` (and cannot fall back to a comment-only placeholder). Audit/tests assert exact body; `_headers` Cache-Control for `/ads.txt`. Live check: apex 200 `text/plain`; www 301 → apex (AdSense-safe same-domain redirect).
+- **Study pricing re-verification (earlier PR):** Corrected `/studies/free-invoice-contract-tools-cost/` rows from Nov 29 2026 CSV re-check — HoneyBook Starter/Essentials annual vs monthly, softened trial wording; Moxie monthly $12; Joist $7.50 holiday monthly promo (list $10, no $12); Google Workspace Business Starter $7/user/mo annual; Xero promo ends Nov 30 2026. Check date remains 2026-11-29. Vitest asserts corrected facts.
 - **Original data study (merged #60):** `/studies/free-invoice-contract-tools-cost/` — “What free invoice, estimate and contract tools really cost in 2026.” Manual check of **20** public pricing/product pages (2026-11-29): free tier, signup, caps, branding, e-sign, PDF, contracts free vs paid, cheapest paid; sortable table; methodology; cite block; embeddable chart SVG; FAQ + Article/Dataset/FAQPage JSON-LD. Wired `/studies/` index, sitemap expected paths + lastmod, KEYWORD-MAP, llms/llms-full, footer, methodology changelog, inbound from invoice-vs-estimate. Vitest `tests/studies-free-tools-cost.test.ts`. IndexNow post-deploy only.
 - **Growth SEO / analytics (earlier same-day PR):** GA4 events `tool_copy_share_link` + `tool_share_email`; flagship tool/guide strengthening; trade presets handyman/pressure-washing/cleaning estimate; tool count 30 → 33. Suggested GA4 **key events** (admin): `tool_export_pdf`, `tool_export_docx`, `tool_convert_to_invoice`, `tool_copy_share_link`, `tool_share_email`, `embed_snippet_copied`.
 
@@ -211,7 +212,8 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Remaining
 
-- After merge/deploy of this study pricing correction (+ #60 if needed): IndexNow (key unchanged) + GSC Request indexing for `/studies/free-invoice-contract-tools-cost/` and `/studies/`. Re-check Xero after Nov 30 2026 promo end; Joist holiday promo may expire.
+- After merge/deploy of static ads.txt: confirm AdSense dashboard clears “ads.txt not found” (crawler can take up to ~24–48h); keep `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882` for the script.
+- After merge/deploy of study pricing correction (+ #60 if needed): IndexNow (key unchanged) + GSC Request indexing for `/studies/free-invoice-contract-tools-cost/` and `/studies/`. Re-check Xero after Nov 30 2026 promo end; Joist holiday promo may expire.
 - After merge/deploy of growth SEO/analytics PR if not done: IndexNow + GSC for new trade presets, retargeted flagship/near-page-1 URLs, and thickened videography/WO-vs-PO pages. Mark suggested GA4 key events in admin.
 - After merge/deploy of sitemap/SEO (#58) if not done: IndexNow + GSC for `/tools/quote-estimate-generator/`. Also `/tools/videography-contract/` + `/guides/wedding-videography-contract/` if not done after #57.
 - After merge/deploy of geo-consent (#56): confirm GA4 Realtime counts non-EEA visits.

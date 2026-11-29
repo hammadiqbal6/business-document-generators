@@ -6,18 +6,18 @@
 - [ ] Original prose on every tool page (600+ words below the tool)
 - [ ] About, Contact, Privacy (with ad cookie disclosures), Terms, Methodology
 - [ ] Working tools—no deceptive UX
-- [ ] `ads.txt` emits your publisher line after you set `PUBLIC_ADSENSE_PUBLISHER_ID` and rebuild
+- [x] `ads.txt` is committed at `public/ads.txt` with `google.com, pub-9917549241084882, DIRECT, f08c47fec0942fa0` (served at `/ads.txt`; not env-generated)
 - [ ] Google-certified CMP for EEA/UK/CH if serving personalized ads ([Google CMP requirement](https://support.google.com/adsense/answer/13554116)) — this site uses Google’s Privacy & messaging GDPR message (Funding Choices / IAB TCF v2.2); the site cookie bar is suppressed in those regions when ads are on
 
 ## Enable ads in this repo
 
-1. Set `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-XXXXXXXXXXXXXXXX` (Workers Builds / `.env`)
-2. Set `PUBLIC_ADS_ENABLED=true`
-3. Create a **Display** ad unit in AdSense and set its numeric id:
+1. Keep `public/ads.txt` as the single seller line (already committed for `pub-9917549241084882`). Do **not** add `src/pages/ads.txt.ts` — that collides with the static file and previously fell back to a comment-only body when `PUBLIC_ADSENSE_PUBLISHER_ID` was unset.
+2. Set `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882` (Workers Builds / `.env`) so `adsbygoogle.js` loads with the matching client id (ads.txt itself does **not** depend on this var).
+3. Set `PUBLIC_ADS_ENABLED=true`
+4. Create a **Display** ad unit in AdSense and set its numeric id:
    - `PUBLIC_ADSENSE_SLOT_DISPLAY=XXXXXXXXXX` — shared id for fixed in-page slots (`AdSlot` on home + tools)
    - Optional overrides: `PUBLIC_ADSENSE_SLOT_HOME`, `PUBLIC_ADSENSE_SLOT_TOOL` (same digits-only format)
-4. Rebuild/redeploy — `src/pages/ads.txt.ts` writes `google.com, pub-…, DIRECT, f08c47fec0942fa0` when the publisher ID is set (comment placeholder when unset)
-5. Verify `/ads.txt` on the live origin; verify `ins.adsbygoogle` appears with `data-ad-client`, numeric `data-ad-slot`, `data-ad-format="auto"`, and `data-full-width-responsive="true"`. Reserved `min-height` on the wrapper limits CLS.
+5. Rebuild/redeploy. Verify `https://docuklin.com/ads.txt` (and `https://www.docuklin.com/ads.txt`, which 301s to apex — AdSense accepts same-domain redirects). Confirm `ins.adsbygoogle` has `data-ad-client`, numeric `data-ad-slot`, `data-ad-format="auto"`, and `data-full-width-responsive="true"`. Reserved `min-height` on the wrapper limits CLS.
 
 If ads are enabled but no numeric slot id is set, fixed `AdSlot` placements render **nothing** (so Auto ads are not blocked by empty/broken units). Do not pass Astro’s reserved `slot` attribute into `AdSlot` — use the `placement` prop (`home-top` | `tool-mid`).
 

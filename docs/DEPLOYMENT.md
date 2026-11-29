@@ -102,7 +102,7 @@ Defaults live in `src/config/site.ts` / `siteDefaults.mjs` (fallback origin is `
 | `PUBLIC_GSC_VERIFICATION` | Recommended | Meta **content** token only | `<meta name="google-site-verification" content="…">` (alias: `PUBLIC_GOOGLE_SITE_VERIFICATION`) |
 | `PUBLIC_BING_SITE_VERIFICATION` | Recommended | Bing meta content | `<meta name="msvalidate.01" content="…">` |
 | `PUBLIC_INDEXNOW_KEY` | Recommended | Random string, e.g. `a1b2c3d4e5` | IndexNow; must match key file (below) |
-| `PUBLIC_ADSENSE_PUBLISHER_ID` | After AdSense approval | `ca-pub-XXXXXXXXXXXXXXXX` | AdSense script + `ads.txt` |
+| `PUBLIC_ADSENSE_PUBLISHER_ID` | After AdSense approval | `ca-pub-9917549241084882` | AdSense script client id (`ads.txt` is static `public/ads.txt`) |
 | `PUBLIC_ADS_ENABLED` | After approval | `true` or `false` | Gates AdSense script + fixed slots |
 | `PUBLIC_ADSENSE_AUTO_ADS` | Optional | `true` / `false` | Documented in `docs/ADSENSE.md`; Auto ads |
 | `PUBLIC_ADSENSE_SLOT_DISPLAY` | After creating a Display unit | numeric ad unit id | Shared `data-ad-slot` for in-page `AdSlot` |
@@ -127,13 +127,15 @@ These ship in the repo with **neutral placeholders**. Replace before or right af
 
 Generated at build from `PUBLIC_SITE_URL` (`src/pages/robots.txt.ts`, `src/pages/llms.txt.ts`). Set the env var in Workers Builds — no manual domain edit in `public/`.
 
-#### `/ads.txt` (before / after AdSense)
+#### `/ads.txt` (AdSense authorized sellers)
 
-Generated at build from `PUBLIC_ADSENSE_PUBLISHER_ID` (`src/pages/ads.txt.ts`). When the var is empty, the file is a comment placeholder. When set to `ca-pub-…` (or `pub-…`), the build emits:
+Committed static file `public/ads.txt` (copied into `dist/` on build). Exact body:
 
 ```text
-google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-9917549241084882, DIRECT, f08c47fec0942fa0
 ```
+
+Do **not** regenerate this from `PUBLIC_ADSENSE_PUBLISHER_ID` and do **not** add `src/pages/ads.txt.ts` (route collision + env-missing builds previously served a comment-only placeholder, which AdSense treats as missing). `www` → apex is a single-hop 301 to the same path; AdSense accepts same-domain redirects for ads.txt.
 
 #### IndexNow key file
 
@@ -344,7 +346,7 @@ Compare to committed reports in `docs/proof/lighthouse/`. Regenerate proof local
 
 - About, Contact, Privacy (with ad/cookie disclosures), Terms, Methodology, Cookies  
 - Original long-form content on tool pages  
-- `/ads.txt` generated from `PUBLIC_ADSENSE_PUBLISHER_ID`  
+- `/ads.txt` committed at `public/ads.txt` (publisher line hardcoded)  
 - Ad slots **disabled** until you set `PUBLIC_ADS_ENABLED=true`
 
 ### Apply
@@ -358,14 +360,14 @@ Compare to committed reports in `docs/proof/lighthouse/`. Regenerate proof local
 1. Set production env vars:
 
 ```text
-PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-XXXXXXXXXXXXXXXX
+PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882
 PUBLIC_ADS_ENABLED=true
 PUBLIC_ADSENSE_SLOT_DISPLAY=XXXXXXXXXX
 ```
 
 Optional per-placement overrides: `PUBLIC_ADSENSE_SLOT_HOME`, `PUBLIC_ADSENSE_SLOT_TOOL`. Without a numeric display (or override) id, fixed `AdSlot` components render nothing.
 
-2. Rebuild so `/ads.txt` picks up the same publisher ID automatically.
+2. Confirm `public/ads.txt` still has the matching `pub-9917549241084882` seller line (not driven by the env var).
 3. Redeploy.
 4. In AdSense UI, confirm site shows **Ready** and ads serve on a tool page.
 
@@ -503,7 +505,7 @@ Copy this into your issue tracker and check off on go-live day.
 
 - [ ] `PUBLIC_GA4_MEASUREMENT_ID` set  
 - [ ] AdSense applied and approved  
-- [ ] `ads.txt` + `PUBLIC_ADSENSE_PUBLISHER_ID` + `PUBLIC_ADS_ENABLED=true`  
+- [ ] `public/ads.txt` present + `PUBLIC_ADSENSE_PUBLISHER_ID` + `PUBLIC_ADS_ENABLED=true`  
 - [ ] CMP configured for EEA/UK/CH if using personalized ads  
 - [ ] `npm run proof` refreshed and committed after launch tweaks  
 
