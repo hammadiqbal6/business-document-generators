@@ -3,7 +3,7 @@
 | URL | Primary keyword | Secondary cluster | Ahrefs evidence |
 |-----|---------------|-------------------|-----------------|
 | `/` | contractor freelancer document templates | free document templates, contractor PDF templates | sitewide; avoid head “invoice template” (KD 43) |
-| `/tools/construction-estimate-template/` | construction estimate template | construction quote generator, contractor estimate form, building estimate PDF | 1,200/mo, KD 2; GSC: construction quote generator |
+| `/tools/construction-estimate-template/` | construction estimate generator | construction estimate template, construction quote generator, contractor estimate form, building estimate PDF | near page 1: construction estimate generator; GSC: construction quote generator |
 | `/tools/contractor-invoice/` | contractor invoice | free invoice generator for contractors, construction invoice template, contractor invoice PDF | long-tail B2B |
 | `/tools/progress-invoice/` | progress invoice | progress billing invoice, progress invoice template, retainage invoice, construction progress invoice | long-tail B2B |
 | `/tools/photography-contract-template/` | photography contract template | wedding photography contract, photographer agreement | 1,100/mo, KD 6 |
@@ -14,7 +14,7 @@
 | `/tools/real-estate-flyer-template/` | real estate flyer template | property flyer, open house flyer | 350/mo, KD 8 |
 | `/tools/tattoo-consent-form-template/` | tattoo consent form template | tattoo release form, tattoo waiver | 150/mo, KD 0 |
 | `/tools/freelance-web-design-contract/` | freelance web design contract | web design agreement, freelance contract template | long-tail |
-| `/tools/cleaning-service-invoice/` | cleaning service invoice | cleaning estimate template, house cleaning invoice | long-tail |
+| `/tools/cleaning-service-invoice/` | cleaning service invoice | house cleaning invoice, commercial cleaning invoice | long-tail; pre-visit quote → cleaning-estimate |
 | `/tools/catering-quote/` | catering quote | catering estimate template, event catering proposal | long-tail |
 | `/tools/event-wedding-vendor-contract/` | wedding vendor contract | event vendor agreement, vendor services contract | long-tail |
 | `/tools/rental-lease-application/` | rental application form | lease application template, tenant application PDF | long-tail |
@@ -22,7 +22,7 @@
 | `/tools/work-order/` | work order | work order template, service work order form | long-tail |
 | `/tools/receipt-generator/` | receipt generator | payment receipt template, service receipt PDF, PDF receipt generator | long-tail |
 | `/tools/quote-estimate-generator/` | free estimate generator | estimate generator free, free instant quote, quote estimate generator, free quote generator, free estimate maker, free estimates online, billing quote; light construction quote → construction-estimate-template | long-tail; do not chase head “estimate generator free” alone |
-| `/tools/independent-contractor-agreement/` | independent contractor agreement | independent contractor agreement template, contractor agreement form | long-tail |
+| `/tools/independent-contractor-agreement/` | independent contractor agreement | independent contractor agreement contract, independent contractor agreement template, contractor agreement form | near page 1: independent contractor agreement contract |
 | `/tools/timesheet-template/` | timesheet template | timesheet generator, weekly timesheet PDF | long-tail |
 | `/tools/service-agreement-template/` | service agreement template | service contract template, business service agreement | long-tail |
 | `/tools/purchase-order-template/` | purchase order template | purchase order form, PO template free | long-tail |
@@ -33,6 +33,9 @@
 | `/tools/painting-estimate/` | painting estimate template | painting estimate, house painting quote, interior painting estimate | trade preset of construction estimate |
 | `/tools/landscaping-estimate/` | landscaping estimate template | landscaping estimate, landscape quote, hardscape estimate | trade preset; estimate-cluster long-tail |
 | `/tools/flooring-estimate/` | flooring estimate template | flooring estimate, flooring quote, LVP flooring quote | trade preset; estimate-cluster long-tail |
+| `/tools/handyman-estimate/` | handyman estimate template | handyman estimate, handyman quote, odd job estimate | trade preset of commercial estimate |
+| `/tools/pressure-washing-estimate/` | pressure washing estimate template | pressure washing estimate, power washing quote, house wash estimate | trade preset of commercial estimate |
+| `/tools/cleaning-estimate/` | cleaning estimate template | cleaning estimate, house cleaning estimate, cleaning quote | trade preset; invoice after visit → cleaning-service-invoice |
 | `/guides/construction-estimate-that-wins-jobs/` | how to write a construction estimate | construction quote, construction estimate example, how to create a contractor estimate (301 from retired slug) | supports estimate tool |
 | `/guides/photography-contract-clauses/` | photography contract clauses | photography contract explained | supports photo contract |
 | `/guides/catering-quote-deposits/` | catering quote deposit | wedding catering pricing | supports catering quote |
@@ -45,7 +48,7 @@
 | `/guides/cleaning-invoice-rates-line-items/` | cleaning invoice rates | cleaning line items | cleaning-service-invoice |
 | `/guides/nda-basics-for-freelancers/` | NDA basics for freelancers | mutual NDA explained | simple-nda, freelance-web-design-contract |
 | `/guides/work-order-vs-invoice-vs-estimate/` | work order vs invoice vs estimate | job ticket vs quote | work-order, quote-estimate-generator |
-| `/guides/videography-contract-clauses/` | videography contract clauses | video production agreement terms | videography-contract |
+| `/guides/videography-contract-clauses/` | videography contract clauses | walk-away clause, raw footage policy, music licensing, video production agreement terms | videography-contract |
 | `/guides/wedding-vendor-contract-checklist/` | wedding vendor contract checklist | event vendor agreement checklist | event-wedding-vendor-contract, catering-quote |
 | `/guides/podcast-script-structure/` | podcast script structure | episode outline segments | podcast-script-template |
 | `/guides/real-estate-flyer-what-to-include/` | real estate flyer what to include | property flyer checklist | real-estate-flyer-template |
@@ -57,7 +60,7 @@
 | `/guides/contractor-invoice-example/` | contractor invoice example | progress billing example, contractor draw sample | contractor-invoice, progress-invoice |
 | `/guides/invoice-payment-terms/` | invoice payment terms | Net 30, Net 15, EOM, due on receipt | contractor-invoice |
 | `/guides/what-is-a-change-order/` | what is a change order | who prepares change order, RFI vs change order | change-order-template |
-| `/guides/work-order-vs-purchase-order-vs-invoice/` | work order vs purchase order vs invoice | PO vs work order, work order vs invoice | work-order, purchase-order-template |
+| `/guides/work-order-vs-purchase-order-vs-invoice/` | work order vs purchase order | work order vs purchase order vs invoice, PO vs work order, work order vs invoice | near page 1: work order vs purchase order; tools: work-order, purchase-order-template |
 | `/guides/freelance-contract-what-to-include/` | what should a freelance contract include | can I write my own freelance contract | freelance-web-design-contract |
 | `/guides/how-to-price-a-job/` | how to price a job | job markup, labor materials markup | quote-estimate-generator, construction-estimate-template |
 | `/guides/what-to-include-in-a-service-agreement/` | what to include in a service agreement | service agreement checklist | service-agreement-template |

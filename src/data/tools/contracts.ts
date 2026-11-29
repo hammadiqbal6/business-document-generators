@@ -212,7 +212,17 @@ export const videographyContract: ToolDefinition = {
       clause('scope', 'Scope', 'Company will capture and edit video as described in the project title and deliverables. Client will provide access, releases, and brand assets by agreed deadlines.'),
       clause('payment', 'Payment', 'Deposit is due on signing. Remaining balance is due on delivery of final files unless otherwise agreed in writing.'),
       clause('revisions', 'Revisions', 'Fee includes the stated revision rounds. Additional revisions are billed at an hourly rate disclosed before work continues.'),
-      clause('raw', 'Raw footage', 'Raw footage remains Company property unless Client purchases a raw-footage addendum. Raw delivery is not included by default.'),
+      clause('raw', 'Raw footage', 'Raw footage remains Company property unless Client purchases a raw-footage addendum. Raw delivery is not included by default. Project files are archived for 90 days after final delivery unless a longer archive fee is paid.'),
+      clause(
+        'music',
+        'Music licensing',
+        'Client is responsible for clearing music for any public, commercial, or broadcast use unless Company provides a named stock track licensed for the stated channels. Client warrants that client-supplied tracks are cleared for the intended use.',
+      ),
+      clause(
+        'walkaway',
+        'Walk-away / early end of day',
+        'If Client ends coverage early, or asks Company to leave a location before the booked hours finish, the full fee remains due unless a written credit is agreed the same day. Early walk-away does not entitle Client to unused hours as a free reshoot.',
+      ),
       clause('cancel', 'Cancellation', 'If Client cancels within 14 days of the first shoot date, deposit is non-refundable. Company cancellation without cause results in a full refund of fees paid.'),
       clause('credit', 'Credits', 'Client will credit Company where customary (website, YouTube description) unless a no-credit addendum is signed.'),
     ],
@@ -221,25 +231,29 @@ export const videographyContract: ToolDefinition = {
     howToUse: [
       'Enter parties, shoot dates, locations, and fee structure.',
       'Define deliverables, revision rounds, and the license summary in plain language.',
-      'Edit deposit, copyright, raw-footage, cancellation, and weather clauses to match how you work.',
+      'Edit deposit, copyright, raw-footage, music licensing, walk-away, cancellation, and weather clauses to match how you work.',
       'Export PDF or Word and have both parties review with their own counsel before signing.',
     ],
     whatToInclude: [
       {
         heading: 'What to include in a videography contract',
-        body: 'Name the parties, shoot date(s), locations, crew size if it matters, deliverable formats and runtimes, included revision rounds, total fee, deposit, remaining balance timing, and who owns or licenses the finished film. Add music licensing responsibility, talent or location releases, overtime, and how cancellations or weather holds work.\n\nWedding coverage and corporate brand films use the same skeleton with different deliverables. For a wedding-day preset (ceremony-to-reception hours, highlight length, rain plan), use /tools/wedding-videography-contract-template/. For commercial / brand video production (hero runtime, social cutdowns, channel licenses, milestone billing), use /tools/video-production-contract/. This page stays the general videography starting point.',
+        body: 'Name the parties, shoot date(s), locations, crew size if it matters, deliverable formats and runtimes, included revision rounds, total fee, deposit, remaining balance timing, and who owns or licenses the finished film. Add music licensing responsibility, talent or location releases, overtime, walk-away rules if the client ends early, and how cancellations or weather holds work.\n\nWedding coverage and corporate brand films use the same skeleton with different deliverables. For a wedding-day preset (ceremony-to-reception hours, highlight length, rain plan), use /tools/wedding-videography-contract-template/. For commercial / brand video production (hero runtime, social cutdowns, channel licenses, milestone billing), use /tools/video-production-contract/. This page stays the general videography starting point. Free PDF/DOCX—no signup.',
       },
       {
         heading: 'Deposit and payment schedule',
-        body: 'Spell out the deposit amount, when it is due, and whether it is refundable. Many videographers take roughly one-third on signing to hold the calendar, with the balance due on delivery or a few days before the shoot. Put the same numbers in the fee fields and the payment clause so the client is not reading two stories.\n\nIf the job has milestones (rough cut, picture lock, final files), tie each invoice to a deliverable. Late-payment pauses on non-critical edits are fine when you state them up front.',
+        body: 'Spell out the deposit amount, when it is due, and whether it is refundable. Many videographers take roughly one-third on signing to hold the calendar, with the balance due on delivery or a few days before the shoot. Put the same numbers in the fee fields and the payment clause so the client is not reading two stories.\n\nIf the job has milestones (rough cut, picture lock, final files), tie each invoice to a deliverable. Late-payment pauses on non-critical edits are fine when you state them up front. Bill retainers on /tools/contractor-invoice/ and confirm cleared payments with /tools/receipt-generator/.',
       },
       {
         heading: 'Copyright, licence, and portfolio use',
         body: 'In many freelance U.S. arrangements the videographer keeps copyright and grants the client a license for listed channels. Say whether the license is perpetual, worldwide, and limited to owned sites and paid social—or broader. Commercial resale, stock, or white-label reuse usually needs a separate written license.\n\nPortfolio and showreel use is common; give the client a clear opt-out in writing before the shoot if they need confidentiality. Credits on YouTube or the project page help when both sides want the work shown. This is general information, not legal advice—confirm ownership rules for your country and any work-for-hire facts.',
       },
       {
-        heading: 'Raw footage, revisions, permits, and weather',
-        body: 'Raw footage is often excluded unless the client buys an add-on. Say how long project files stay archived (for example 90 days) and what a revision round means versus a new cut. Two included rounds is a common working pattern for brand films and wedding highlights; price extras hourly before post starts.\n\nPermits and location access: state who books city film permits, venue permissions, and drone authorizations. Outdoor shoots need a weather hold or backup indoor plan so a washout does not turn into an unpaid reshoot fight. Music licensing responsibility belongs in writing—client-supplied cleared tracks versus stock you license.',
+        heading: 'Raw footage, music licensing, and walk-away clauses',
+        body: 'Raw footage is often excluded unless the client buys an add-on. Say how long project files stay archived (for example 90 days) and what a revision round means versus a new cut. Two included rounds is a common working pattern for brand films and wedding highlights; price extras hourly before post starts.\n\nMusic licensing: write who clears tracks for YouTube, ads, or broadcast—client-supplied cleared music versus a stock track you license for named channels. Walk-away / early end of day: if the client ends coverage early, state whether the full fee still applies and that unused hours are not a free reshoot. Longer clause examples live in /guides/videography-contract-clauses/.',
+      },
+      {
+        heading: 'Permits and weather',
+        body: 'State who books city film permits, venue permissions, and drone authorizations. Outdoor shoots need a weather hold or backup indoor plan so a washout does not turn into an unpaid reshoot fight.',
       },
     ],
     workedExample: {
@@ -298,6 +312,21 @@ export const videographyContract: ToolDefinition = {
         answer:
           'Say it in writing. Some clients book venue and city permits; some productions include them. Drone, music, and talent releases are easy to forget until a platform takedown or a venue turns the crew away.',
       },
+      {
+        question: 'What is a walk-away clause in a videography contract?',
+        answer:
+          'It states what happens if the client ends coverage early or asks the crew to leave before booked hours finish. Many agreements keep the full fee due and clarify that unused hours are not a free reshoot. Edit the sample walk-away clause here; this is not legal advice.',
+      },
+      {
+        question: 'Who is responsible for music licensing on a video?',
+        answer:
+          'Put it in writing. Common patterns: the client supplies cleared tracks for commercial use, or the videographer licenses a named stock track for listed channels. Silent music clauses cause takedowns. See /guides/videography-contract-clauses/.',
+      },
+      {
+        question: 'Is this videography contract template free?',
+        answer:
+          'Yes. Edit clauses in the browser, preview live, and export PDF or DOCX with no signup. Not legal advice—have counsel review before you rely on it.',
+      },
     ],
     sources: contractSources,
   },
@@ -307,9 +336,10 @@ export const videographyContract: ToolDefinition = {
     'photography-contract-template',
     'event-wedding-vendor-contract',
     'simple-nda',
+    'contractor-invoice',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-11-29',
 };
 
 /** Wedding-day preset of the videography contract fields — GSC: wedding videography / wedding videographer. */
@@ -988,16 +1018,17 @@ export const independentContractorAgreement: ToolDefinition = {
   category: 'contracts',
   primaryKeyword: 'independent contractor agreement',
   secondaryKeywords: [
+    'independent contractor agreement contract',
     'independent contractor agreement template',
     'contractor agreement form',
     'freelance contractor contract',
   ],
-  title: 'Independent Contractor Agreement Template (Free)',
+  title: 'Independent Contractor Agreement Contract (Free)',
   metaDescription:
-    'Independent contractor agreement with scope, pay, IP, confidentiality and termination. Free PDF/Word; not legal advice.',
-  h1: 'Free Independent Contractor Agreement',
+    'Independent contractor agreement contract with scope, pay, IP, confidentiality and termination. Free PDF/Word—no signup. Not legal advice.',
+  h1: 'Free Independent Contractor Agreement Contract',
   answerFirst:
-    'An independent contractor agreement names the parties, describes the work, sets pay and invoices, clarifies who owns deliverables, and states how either side can end the engagement. Customize the editable clauses below, preview the agreement, and export PDF or DOCX. Not legal advice—classification and wording depend on your facts and jurisdiction.',
+    'An independent contractor agreement contract names the parties, describes the work, sets pay and invoices, clarifies who owns deliverables, and states how either side can end the engagement. Customize the editable clauses below—no signup—preview live, and export PDF or DOCX. Not legal advice—classification and wording depend on your facts and jurisdiction.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Independent Contractor Agreement',
@@ -1075,20 +1106,24 @@ export const independentContractorAgreement: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'What an independent contractor agreement usually covers',
-        body: 'Start with the legal names of both parties, a clear scope, deliverables, deadlines, and how invoices get paid. Add who owns the work product after payment, how confidential information is handled, and how either side can end the job. The IRS explains that worker classification turns on facts such as behavioral control, financial control, and the relationship of the parties—not on the document title alone—so treat this template as discussion language, not a classification stamp.',
+        body: 'Start with the legal names of both parties, a clear scope, deliverables, deadlines, and how invoices get paid. Add who owns the work product after payment, how confidential information is handled, and how either side can end the job. The IRS explains that worker classification turns on facts such as behavioral control, financial control, and the relationship of the parties—not on the document title alone—so treat this template as discussion language, not a classification stamp.\n\nChecklist people search for under “independent contractor agreement contract”: parties, effective date, scope, fee and invoice schedule, expense rules, IP assignment after payment, confidentiality, termination notice, and governing law.',
       },
       {
         heading: 'Payment, expenses, and records',
-        body: 'Spell out fixed fees versus hourly rates, milestone triggers, Net terms, and whether expenses need pre-approval. Keep signed agreements with invoices and payment records. IRS small-business recordkeeping guidance treats invoices and related papers as support for gross receipts and expenses; retention periods vary with the type of tax record.',
+        body: 'Spell out fixed fees versus hourly rates, milestone triggers, Net terms, and whether expenses need pre-approval. Keep signed agreements with invoices and payment records. IRS small-business recordkeeping guidance treats invoices and related papers as support for gross receipts and expenses; retention periods vary with the type of tax record.\n\nBill milestones with /tools/contractor-invoice/ and confirm cleared payments with /tools/receipt-generator/. For creative scopes with revision rounds, cross-check /tools/freelance-web-design-contract/ or /guides/freelance-contract-what-to-include/.',
       },
       {
         heading: 'IP, confidentiality, and change orders',
         body: 'Say when rights in unique deliverables transfer (often after full payment) and what stays with the contractor—frameworks, libraries, and pre-existing templates. Keep confidentiality proportional to what you actually share. Route scope changes through a short written change order so fee and timeline disputes do not start as verbal “quick adds.”',
       },
+      {
+        heading: 'Agreement vs service agreement vs employee offer',
+        body: 'Use this page when you are documenting a 1099-style engagement with a defined project or term. Ongoing retainer-style services may fit /tools/service-agreement-template/ better. Neither document turns someone into a contractor if the real working relationship looks like employment—see IRS classification materials in Sources. Compare wording in /guides/service-agreement-vs-contract/.',
+      },
     ],
     workedExample: {
       heading: 'Worked example: catalog microsite engagement',
-      body: 'Pine & Co. Retail hires Rivercode Studio LLC for a $4,800 five-page microsite. The sample uses a 40/40/20 invoice schedule, Oregon governing law, assignment of unique deliverables after full payment, and a convenience-termination clause that still pays completed work. Swap the scope and fee for consulting, design, or trade subcontracting—then re-read the classification and tax clauses with counsel.',
+      body: 'Pine & Co. Retail hires Rivercode Studio LLC for a $4,800 five-page microsite. The sample uses a 40/40/20 invoice schedule, Oregon governing law, assignment of unique deliverables after full payment, and a convenience-termination clause that still pays completed work. Swap the scope and fee for consulting, design, or trade subcontracting—then re-read the classification and tax clauses with counsel. After signing, Rivercode invoices each milestone from /tools/contractor-invoice/.',
     },
     commonMistakes: [
       'Calling someone a contractor while controlling hours, tools, and methods like an employee.',
@@ -1127,12 +1162,28 @@ export const independentContractorAgreement: ToolDefinition = {
         answer:
           'A signed agreement can be binding if it meets your jurisdiction’s contract requirements, but enforceability and worker classification depend on local law and the real working relationship. This generator is not legal advice and is not a substitute for an attorney.',
       },
+      {
+        question: 'What belongs in an independent contractor agreement contract?',
+        answer:
+          'Parties, effective date, measurable scope, fee and payment schedule, expense rules, IP ownership after payment, confidentiality, termination notice, and governing law. Edit the sample clauses here, then have counsel review before you rely on them.',
+      },
+      {
+        question: 'Is this independent contractor agreement template free?',
+        answer:
+          'Yes. Fill it in the browser, preview live, and export PDF or DOCX with no signup. Not legal advice.',
+      },
     ],
     sources: contractSources,
   },
-  relatedSlugs: ['freelance-web-design-contract', 'simple-nda', 'service-agreement-template'],
+  relatedSlugs: [
+    'freelance-web-design-contract',
+    'simple-nda',
+    'service-agreement-template',
+    'contractor-invoice',
+    'quote-estimate-generator',
+  ],
   publishedAt: '2026-11-13',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-11-29',
 };
 
 export const serviceAgreementTemplate: ToolDefinition = {

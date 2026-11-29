@@ -91,6 +91,13 @@ export const GET: APIRoute = () => {
     `- How do you calculate an invoice late fee (flat, monthly %, or annual daily)? → ${origin}/tools/invoice-late-fee-calculator/`,
     `- How do you write a roofing estimate (tear-off, squares, flashing)? → ${origin}/tools/roofing-estimate/`,
     `- How do you write a painting estimate (prep, primer, coats)? → ${origin}/tools/painting-estimate/`,
+    `- How do you write a handyman estimate? → ${origin}/tools/handyman-estimate/`,
+    `- How do you write a pressure washing estimate? → ${origin}/tools/pressure-washing-estimate/`,
+    `- How do you write a cleaning estimate (before the visit)? → ${origin}/tools/cleaning-estimate/`,
+    `- Construction estimate generator? → ${origin}/tools/construction-estimate-template/`,
+    `- Independent contractor agreement contract? → ${origin}/tools/independent-contractor-agreement/`,
+    `- Work order vs purchase order? → ${origin}/guides/work-order-vs-purchase-order-vs-invoice/`,
+    `- Videography walk-away, raw footage, or music licensing clauses? → ${origin}/guides/videography-contract-clauses/`,
   ];
 
   const citedFigures = [

@@ -12,6 +12,8 @@ export type AnalyticsEvent =
   | 'tool_export_pdf'
   | 'tool_export_docx'
   | 'tool_convert_to_invoice'
+  | 'tool_copy_share_link'
+  | 'tool_share_email'
   | 'outbound_reference_click'
   | 'embed_snippet_copied';
 

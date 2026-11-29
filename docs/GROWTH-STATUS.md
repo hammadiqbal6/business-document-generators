@@ -4,7 +4,7 @@ Living tracker for Docuklin SEO and growth work. **Read this before planning gro
 
 Settled technical SEO policy (IndexNow wiring, jev-seo false alarms, title/schema rules) still lives under **SEO state** in `AGENTS.md`. This file holds current metrics and the work queue.
 
-Last updated: **2026-11-27**
+Last updated: **2026-11-29**
 
 ---
 
@@ -30,7 +30,16 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
-- **2026-11-27 — Sitemap completeness + quote-estimate SEO (this PR):**
+- **2026-11-29 — Growth SEO + analytics events (this PR):**
+  - **Analytics:** `tool_copy_share_link` and `tool_share_email` via existing `trackEvent` helper; Copy share link + Email share link buttons on generators; PDF/DOCX export events unchanged (already fire after successful export).
+  - **Suggested GA4 key events (admin only):** `tool_export_pdf`, `tool_export_docx`, `tool_convert_to_invoice`, `tool_copy_share_link`, `tool_share_email`, `embed_snippet_copied` (also keep `tool_opened` for funnel, usually not a key event).
+  - **Flagship tools strengthened:** quote-estimate, videography-contract (walk-away / raw / music clauses), contractor-invoice — filled examples, what-to-include, FAQ, no-signup free PDF messaging, quote→invoice→receipt next steps.
+  - **Guide CTAs:** prominent “Generate this document” button on guide pages → primary related tool.
+  - **Near-page-1 retarget:** construction estimate generator (tool primary + title/H1), independent contractor agreement contract, work order vs purchase order guide title/sections.
+  - **New trade presets:** `/tools/handyman-estimate/`, `/tools/pressure-washing-estimate/`, `/tools/cleaning-estimate/` (shared commercial estimate preview; hub table + KEYWORD-MAP + toolGuideMap + llms + Vitest). Tool count 30 → 33.
+  - **Videography clauses guide:** walk-away, raw footage, music licensing H2s + FAQ; `updatedAt` 2026-11-29.
+  - IndexNow not run in this PR (post-deploy only).
+- **2026-11-27 — Sitemap completeness + quote-estimate SEO (merged #58):**
   - Investigated live + GSC: `https://docuklin.com/sitemap-index.xml` → `sitemap-0.xml` already lists **69** URLs including canonical `https://docuklin.com/tools/quote-estimate-generator/` (trailing slash, https, non-www); robots.txt already points at sitemap-index; URL Inspection shows Submitted and indexed with that sitemap. GSC sitemap “indexed: 0” count on the index feed is a console lag quirk, not a missing-loc bug.
   - Hardened CI: `scripts/lib/expected-sitemap-paths.mjs` + `tests/sitemap-completeness.test.ts`; `indexing-audit.mjs` fails if any expected tool/guide/static path is absent from dist sitemap (exact origin + trailing slash).
   - Flagship `/tools/quote-estimate-generator/`: tighter title/meta/H1 for free estimate / quote estimate queries (no stuffing); `updatedAt` 2026-11-27; inbound links from estimates hub CTA + FAQ, `/tools/` index, work-order / change-order / progress-invoice related lists, and invoice-vs-estimate prose paths.
@@ -155,7 +164,8 @@ In-repo and confirmed off-repo completions.
 
 Prioritized open work. Owner-confirmed gaps preferred over guesses.
 
-1. **After merge/deploy of this sitemap/SEO PR:** run IndexNow (`npm run indexnow` / Workers Builds) — do not change the key; then GSC URL Inspection → Request indexing for `/tools/quote-estimate-generator/` (and confirm sitemap association). Also still request indexing for `/tools/videography-contract/` and `/guides/wedding-videography-contract/` if not done after #57.
+1. **After merge/deploy of this growth PR:** run IndexNow (`npm run indexnow` / Workers Builds) — do not change the key; then GSC URL Inspection → Request indexing for new/changed URLs: `/tools/handyman-estimate/`, `/tools/pressure-washing-estimate/`, `/tools/cleaning-estimate/`, `/tools/construction-estimate-template/`, `/tools/quote-estimate-generator/`, `/tools/videography-contract/`, `/tools/contractor-invoice/`, `/tools/independent-contractor-agreement/`, `/guides/videography-contract-clauses/`, `/guides/work-order-vs-purchase-order-vs-invoice/`. Mark suggested GA4 key events in GA4 admin.
+1a. **After merge/deploy of sitemap/SEO (#58) if not done:** IndexNow + GSC for `/tools/quote-estimate-generator/`; also `/tools/videography-contract/` and `/guides/wedding-videography-contract/` if not done after #57.
 1b. **After merge/deploy of earlier variant PR (if not done):** IndexNow + GSC Request indexing for new tools (`wedding-videography-contract-template`, `video-production-contract`, `landscaping-estimate`, `flooring-estimate`) and substantially thickened pages. Confirm cookies/privacy/terms stay noindex and out of sitemap; embeds/404 stay intentional noindex.
 2. **Owner must supply (when real profiles exist):** LinkedIn URL(s), X/Twitter profile URL + `PUBLIC_TWITTER_HANDLE`, optional longer `PUBLIC_AUTHOR_BIO`, optional brand `PUBLIC_ORG_SAME_AS`. Defaults already ship GitHub + Reddit; do not invent missing socials.
 3. **Construction lien waiver basics guide** (SEO-GUIDE content calendar) — still open.

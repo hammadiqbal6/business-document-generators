@@ -7,19 +7,20 @@ export const constructionEstimate: ToolDefinition = {
   name: 'Construction Estimate Template',
   shortName: 'Construction Estimate',
   category: 'estimates-invoices',
-  primaryKeyword: 'construction estimate template',
+  primaryKeyword: 'construction estimate generator',
   secondaryKeywords: [
+    'construction estimate template',
     'free construction estimate template',
     'construction quote generator',
     'contractor estimate form',
     'building estimate template PDF',
   ],
-  title: 'Free Construction Estimate Template (PDF & Word)',
+  title: 'Construction Estimate Generator (Free PDF)',
   metaDescription:
-    'Free construction estimate template: scope, labor, materials, allowances, tax, deposit and validity. Fill it online, download PDF or Word.',
-  h1: 'Free Construction Estimate & Quote Template',
+    'Free construction estimate generator: scope, labor, materials, allowances, tax, deposit and validity. No signup—preview live, download PDF or Word.',
+  h1: 'Free Construction Estimate Generator',
   answerFirst:
-    'A construction estimate or construction quote lists project scope, labor and material line items, allowances, tax, and a total so you can present pricing before work starts. Use this free generator to fill those fields in your browser, preview the document, and export PDF or DOCX. Nothing is uploaded.',
+    'Use this free construction estimate generator to price a remodel or bid with scope, labor and material lines, allowances, tax, deposit, and a validity date—no signup, no watermark. Preview live in the browser and export PDF or DOCX. Nothing is uploaded.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Construction Estimate',
@@ -85,12 +86,16 @@ export const constructionEstimate: ToolDefinition = {
       },
       {
         heading: 'Construction quote vs construction estimate',
-        body: 'In many trades “construction quote” and “construction estimate” describe the same priced PDF—parties, scope, line items, tax, deposit, and a validity window. Some shops use “quote” when the price is firmer and “estimate” when allowances remain. Either way, measurable lines beat a one-line lump sum.\n\nThis generator is the remodel-oriented construction quote / estimate path on Docuklin (GSC often shows “construction quote generator” for this intent). For a lighter mixed-service quote without remodel allowances, use /tools/quote-estimate-generator/. Trade presets with product-specific defaults: /tools/roofing-estimate/, /tools/painting-estimate/, /tools/landscaping-estimate/, /tools/flooring-estimate/.',
+        body: 'In many trades “construction quote” and “construction estimate” describe the same priced PDF—parties, scope, line items, tax, deposit, and a validity window. Some shops use “quote” when the price is firmer and “estimate” when allowances remain. Either way, measurable lines beat a one-line lump sum.\n\nThis page is the remodel-oriented construction estimate generator on Docuklin (GSC also shows “construction quote generator” for this intent). For a lighter mixed-service quote without remodel allowances, use /tools/quote-estimate-generator/. Trade presets with product-specific defaults: /tools/roofing-estimate/, /tools/painting-estimate/, /tools/landscaping-estimate/, /tools/flooring-estimate/, /tools/handyman-estimate/, /tools/pressure-washing-estimate/, /tools/cleaning-estimate/.',
+      },
+      {
+        heading: 'After the client accepts: invoice, then receipt',
+        body: 'Accepted estimates become invoices—do not reuse the estimate PDF as a request for payment. Open /tools/contractor-invoice/ (or Convert to invoice from the free estimate generator) and keep the same line labels. When a deposit or progress payment clears, send a payment receipt from /tools/receipt-generator/. That quote → invoice → receipt chain is what AP and job folders expect.',
       },
     ],
     workedExample: {
       heading: 'Worked example: kitchen remodel estimate',
-      body: 'The sample estimate totals demolition ($850), cabinets ($4,200 + 24 hrs × $75), and flooring (220 sq ft materials and labor). Subtotal is calculated from line items, tax at 8.31% is applied, and a 30% deposit is shown. Change any rate and the preview updates immediately.',
+      body: 'The sample estimate totals demolition ($850), cabinets ($4,200 + 24 hrs × $75), and flooring (220 sq ft materials and labor). Subtotal is calculated from line items, tax at 8.31% is applied, and a 30% deposit is shown. Change any rate and the preview updates immediately. After Jordan accepts, bill the 30% deposit on /tools/contractor-invoice/ and email a receipt from /tools/receipt-generator/ when the ACH clears.',
     },
     commonMistakes: [
       'Omitting a validity date so prices drift while the client delays.',
@@ -103,6 +108,7 @@ export const constructionEstimate: ToolDefinition = {
       'Photograph existing conditions and attach notes before you price.',
       'After acceptance, bill draws with the free invoice generator for contractors at /tools/contractor-invoice/.',
       'For a lighter service quote without remodel allowances, use the free quote generator at /tools/quote-estimate-generator/.',
+      'No signup and no watermark—export PDF or Word from the live preview.',
     ],
     faq: [
       {
@@ -114,6 +120,11 @@ export const constructionEstimate: ToolDefinition = {
         question: 'What should a construction estimate include?',
         answer:
           'Job address, dated scope with exclusions, measurable line items (labor vs materials), allowances, tax, deposit or draw schedule, validity window, and assumptions about access, permits, and owner-supplied items.',
+      },
+      {
+        question: 'Is this a free construction estimate generator?',
+        answer:
+          'Yes. Fill the form in your browser, preview live, and download PDF or DOCX with no account and no watermark. Optional drafts stay in localStorage on your device only.',
       },
       {
         question: 'Is a construction estimate legally binding?',
@@ -156,9 +167,12 @@ export const constructionEstimate: ToolDefinition = {
     'painting-estimate',
     'landscaping-estimate',
     'flooring-estimate',
+    'handyman-estimate',
+    'pressure-washing-estimate',
+    'receipt-generator',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-25',
+  updatedAt: '2026-11-29',
 };
 
 export const contractorInvoice: ToolDefinition = {
@@ -178,7 +192,7 @@ export const contractorInvoice: ToolDefinition = {
     'Create a contractor invoice with line items, tax, deposit and payment terms. Free PDF, no signup. Progress billing and lien waiver links.',
   h1: 'Free Invoice Generator for Contractors',
   answerFirst:
-    'A contractor invoice bills for completed or progress-billed work: invoice number, dates, client, line items, tax, amount due, and payment instructions. Generate yours here in the browser, preview it live, and download PDF or DOCX without uploading data.',
+    'Create a free contractor invoice with no signup: invoice number, dates, client, line items, tax, amount due, and payment instructions. Preview it live and download PDF or DOCX in your browser—nothing is uploaded. Pair accepted estimates with this invoice, then send a receipt when payment clears.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Invoice',
@@ -232,12 +246,20 @@ export const contractorInvoice: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'Invoice essentials for contractors',
-        body: 'Include a unique invoice number, service dates or period, reference to the estimate or contract, taxable vs non-taxable amounts, balance due, and how to pay. Progress invoices should state the percent complete or milestone billed.',
+        body: 'Include a unique invoice number, service dates or period, reference to the estimate or contract (or PO), taxable vs non-taxable amounts, amount already paid, balance due, and how to pay. Progress invoices should state the percent complete or milestone billed.\n\nThe live preview on this page is the document clients see—check line labels against the accepted estimate before you export. No signup and no watermark on the PDF.',
+      },
+      {
+        heading: 'Quote → invoice → receipt (next steps)',
+        body: 'Price first with /tools/quote-estimate-generator/ or /tools/construction-estimate-template/. After acceptance, bill here so AP sees the same descriptions. When money clears, send a payment receipt from /tools/receipt-generator/ instead of editing the invoice into a “paid” stamp. Multi-draw jobs with retainage belong on /tools/progress-invoice/.',
+      },
+      {
+        heading: 'What to show for deposits and prior payments',
+        body: 'Put prior deposits in Amount already paid so Amount due is honest. Mirror the deposit percent from the estimate notes. If a client asks for proof of payment later, the receipt PDF—not a highlighted invoice—is the cleaner paper trail.',
       },
     ],
     workedExample: {
-      heading: 'Worked example: progress invoice',
-      body: 'Sample INV-2026-088 bills $3,500 labor progress plus $715 materials, applies 8.31% tax, subtracts a $2,500 deposit, and shows the remaining balance with Net 14 terms.',
+      heading: 'Worked example: progress invoice after an accepted estimate',
+      body: 'Sample INV-2026-088 bills $3,500 labor progress plus $715 materials from kitchen remodel estimate CE-2026-014, applies 8.31% tax, subtracts a $2,500 deposit, and shows the remaining balance with Net 14 terms. After Jordan pays, Summit Build sends a receipt from /tools/receipt-generator/ with the same invoice number in the notes.',
     },
     commonMistakes: [
       'Reusing invoice numbers across jobs.',
@@ -247,9 +269,10 @@ export const contractorInvoice: ToolDefinition = {
     tips: [
       'Keep invoice numbers sequential and year-prefixed.',
       'Send PDF plus a plain-text payment reminder.',
-      'Price the job first with the free quote generator at /tools/quote-estimate-generator/ or the construction estimate template at /tools/construction-estimate-template/.',
+      'Price the job first with the free quote generator at /tools/quote-estimate-generator/ or the construction estimate generator at /tools/construction-estimate-template/.',
       'For contract draws with retainage and balance-to-finish, use /tools/progress-invoice/.',
       'When a deposit clears, issue a payment receipt from /tools/receipt-generator/.',
+      'Free PDF export—no signup, no watermark; drafts stay in this browser only.',
     ],
     faq: [
       {
@@ -287,6 +310,11 @@ export const contractorInvoice: ToolDefinition = {
         answer:
           'Many GCs ask for a conditional waiver with each pay app and an unconditional waiver after funds clear. Build the form at /tools/lien-waiver-generator/; state rules vary, and this is not legal advice.',
       },
+      {
+        question: 'Is this contractor invoice generator free with no signup?',
+        answer:
+          'Yes. Fill the form, preview live, and export PDF or DOCX with no account and no watermark. Optional drafts stay in localStorage on your device only.',
+      },
     ],
     sources: estimateSources,
   },
@@ -297,9 +325,10 @@ export const contractorInvoice: ToolDefinition = {
     'quote-estimate-generator',
     'construction-estimate-template',
     'receipt-generator',
+    'work-order',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-11-29',
 };
 
 export const cleaningInvoice: ToolDefinition = {
@@ -314,7 +343,7 @@ export const cleaningInvoice: ToolDefinition = {
     'Cleaning invoice template: rooms, hourly or flat rate, recurring schedule, supplies and tax. Fill online, download PDF.',
   h1: 'Free Cleaning Service Invoice Template',
   answerFirst:
-    'A cleaning service invoice spells out the property, service frequency, rooms or square footage, add-ons, rate, tax, and total due. Build one free here with a live preview and PDF or DOCX export; your entries stay on your device.',
+    'A cleaning service invoice spells out the property, service frequency, rooms or square footage, add-ons, rate, tax, and total due. Build one free here with a live preview and PDF or DOCX export; your entries stay on your device. Price the visit first with /tools/cleaning-estimate/.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Cleaning Invoice',
@@ -423,13 +452,14 @@ export const cleaningInvoice: ToolDefinition = {
     sources: estimateSources,
   },
   relatedSlugs: [
+    'cleaning-estimate',
     'invoice-late-fee-calculator',
     'quote-estimate-generator',
     'receipt-generator',
     'catering-quote',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-11-29',
 };
 
 export const cateringQuote: ToolDefinition = {
@@ -684,12 +714,16 @@ export const quoteEstimate: ToolDefinition = {
       },
       {
         heading: 'By trade: when to switch to a dedicated template',
-        body: 'Painting interiors with prep, primer, and sq ft coats: /tools/painting-estimate/. Roof tear-off and shingles by the square: /tools/roofing-estimate/. Multi-trade remodel bids with allowances: /tools/construction-estimate-template/. Per-guest catering with service fee: /tools/catering-quote/. Stay on this page for mixed services, consulting, and light single-trade scopes that do not need those niche fields.',
+        body: 'Painting interiors with prep, primer, and sq ft coats: /tools/painting-estimate/. Roof tear-off and shingles by the square: /tools/roofing-estimate/. Handyman punch lists: /tools/handyman-estimate/. Pressure washing by the sq ft or building face: /tools/pressure-washing-estimate/. Recurring house cleans before you invoice: /tools/cleaning-estimate/. Multi-trade remodel bids with allowances: /tools/construction-estimate-template/. Per-guest catering with service fee: /tools/catering-quote/. Stay on this page for mixed services, consulting, and light single-trade scopes that do not need those niche fields.',
+      },
+      {
+        heading: 'Next step after acceptance: invoice, then receipt',
+        body: 'When the client accepts, use Convert to invoice (or open /tools/contractor-invoice/) so line items match what they approved. After a deposit or final payment clears, send a payment receipt from /tools/receipt-generator/. Keep estimate number → invoice number → receipt notes in the same job folder.',
       },
     ],
     workedExample: {
       heading: 'Worked example: free instant quote',
-      body: 'Sample estimate E-901 prices a half-day assessment at $450 plus four hours of documentation at $95/hr for an $830 pre-tax total, valid 14 days. Change the label to Quote for a free instant quote PDF the client can approve by email.\n\nIllustrative light construction variant (not a rate recommendation): fence repair with 16 linear feet of board replacement at your unit rate, two hours labor, haul-away as a lump sum, tax if you collect it, and a seven-day validity window. For multi-room remodel packages with allowances, switch to /tools/construction-estimate-template/.',
+      body: 'Sample estimate E-901 prices a half-day assessment at $450 plus four hours of documentation at $95/hr for an $830 pre-tax total, valid 14 days. Change the label to Quote for a free instant quote PDF the client can approve by email.\n\nIllustrative light construction variant (not a rate recommendation): fence repair with 16 linear feet of board replacement at your unit rate, two hours labor, haul-away as a lump sum, tax if you collect it, and a seven-day validity window. For multi-room remodel packages with allowances, switch to /tools/construction-estimate-template/.\n\nAfter Taylor accepts, Convert to invoice carries the lines into /tools/contractor-invoice/; when the deposit clears, /tools/receipt-generator/ confirms payment.',
     },
     commonMistakes: [
       'No validity date',
@@ -754,11 +788,14 @@ export const quoteEstimate: ToolDefinition = {
     'painting-estimate',
     'landscaping-estimate',
     'flooring-estimate',
+    'handyman-estimate',
+    'pressure-washing-estimate',
+    'cleaning-estimate',
     'catering-quote',
     'receipt-generator',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-11-29',
 };
 
 export const receiptGenerator: ToolDefinition = {
@@ -2455,4 +2492,424 @@ export const flooringEstimate: ToolDefinition = {
   ],
   publishedAt: '2026-11-25',
   updatedAt: '2026-11-25',
+};
+
+/** Trade preset — handyman / odd-job estimate. */
+export const handymanEstimate: ToolDefinition = {
+  slug: 'handyman-estimate',
+  name: 'Handyman Estimate Template',
+  shortName: 'Handyman Estimate',
+  category: 'estimates-invoices',
+  primaryKeyword: 'handyman estimate template',
+  secondaryKeywords: [
+    'handyman estimate',
+    'handyman quote template',
+    'handyman job estimate PDF',
+    'odd job estimate',
+  ],
+  title: 'Handyman Estimate Template (Free Quote PDF)',
+  metaDescription:
+    'Handyman estimate with punch-list labor, materials, trip fee, tax and deposit. Free PDF/Word—no signup. Live preview in your browser.',
+  h1: 'Free Handyman Estimate Template',
+  answerFirst:
+    'A handyman estimate prices a punch list: labor hours or flat tasks, materials, trip fee, tax, and how long the price holds. Fill those lines here, preview live, and export PDF or DOCX with no signup. Sample rates are illustrative—use your own costs.',
+  applicationCategory: 'BusinessApplication',
+  isLegalAdjacent: false,
+  documentTitle: 'Handyman Estimate',
+  toolVersion: '1.0',
+  formulaNote:
+    'Line-item amount = quantity × rate. Subtotal = sum of line amounts. Tax = subtotal × (tax rate ÷ 100). Deposit = total × (deposit % ÷ 100).',
+  fields: [
+    { id: 'companyName', label: 'Company name', type: 'text', required: true, section: 'Your business' },
+    { id: 'companyAddress', label: 'Company address', type: 'textarea', rows: 2, section: 'Your business' },
+    { id: 'companyPhone', label: 'Phone', type: 'tel', section: 'Your business' },
+    { id: 'companyEmail', label: 'Email', type: 'email', section: 'Your business' },
+    { id: 'estimateNumber', label: 'Estimate #', type: 'text', required: true, section: 'Estimate details' },
+    { id: 'estimateDate', label: 'Date', type: 'date', required: true, section: 'Estimate details' },
+    { id: 'validUntil', label: 'Valid until', type: 'date', section: 'Estimate details' },
+    { id: 'clientName', label: 'Client name', type: 'text', required: true, section: 'Client' },
+    { id: 'clientAddress', label: 'Job / client address', type: 'textarea', rows: 2, section: 'Client' },
+    { id: 'projectName', label: 'Project name', type: 'text', required: true, section: 'Project' },
+    { id: 'scope', label: 'Scope of work', type: 'textarea', rows: 4, required: true, section: 'Project' },
+    { id: 'lineItems', label: 'Line items', type: 'lineItems', required: true, section: 'Pricing' },
+    { id: 'taxRate', label: 'Tax rate (%)', type: 'number', inputMode: 'decimal', min: 0, max: 100, step: 0.01, section: 'Pricing' },
+    { id: 'depositPercent', label: 'Deposit required (%)', type: 'number', inputMode: 'decimal', min: 0, max: 100, section: 'Pricing' },
+    { id: 'notes', label: 'Notes / exclusions', type: 'textarea', rows: 3, section: 'Notes' },
+  ],
+  defaults: {
+    companyName: 'FixRight Handyman Co.',
+    companyAddress: '14 Alley Way\nMadison, WI 53703',
+    companyPhone: '(608) 555-0177',
+    companyEmail: 'jobs@fixright.example',
+    estimateNumber: 'HM-2026-118',
+    estimateDate: '2026-11-29',
+    validUntil: '2026-12-13',
+    clientName: 'Casey Morgan',
+    clientAddress: '902 Maple St, Madison, WI 53704',
+    projectName: 'Punch list – doors, shelves, faucet',
+    scope:
+      'Replace two interior door hinges and adjust latch; install four floating shelves (client-supplied brackets); replace kitchen faucet (client-supplied fixture); caulk around tub surround. Drywall patching, painting, and electrical beyond swapping the faucet supply lines not included.',
+    lineItems: [
+      { description: 'Trip / minimum service fee', quantity: 1, unit: 'ls', rate: 75 },
+      { description: 'Door hinge & latch adjust (2 doors)', quantity: 2, unit: 'hr', rate: 85 },
+      { description: 'Floating shelf install (4 shelves)', quantity: 2.5, unit: 'hr', rate: 85 },
+      { description: 'Kitchen faucet swap (labor)', quantity: 1.5, unit: 'hr', rate: 95 },
+      { description: 'Hardware & consumables (screws, caulk, tape)', quantity: 1, unit: 'ls', rate: 42 },
+    ],
+    taxRate: 5.5,
+    depositPercent: 0,
+    notes:
+      'Sample rates only—replace with your crew costs. Client supplies shelves, brackets, and faucet. Extra parts billed at cost with receipts. Excludes permits, painting, and drywall repair.',
+  },
+  content: {
+    howToUse: [
+      'Enter company and job address, then name the punch-list project.',
+      'Write each task in scope and note what the client supplies.',
+      'Price trip fee, labor hours or flat tasks, and materials separately.',
+      'Set tax and any deposit, preview totals, then export PDF or DOCX.',
+    ],
+    whatToInclude: [
+      {
+        heading: 'What belongs on a handyman estimate',
+        body: 'List each task so the client can check them off on job day. Separate trip or minimum fees from labor hours. Call out client-supplied parts versus materials you buy. State access notes (pets, locked rooms) and a short validity window—hardware prices move.\n\nFor full remodel bids with allowances, use /tools/construction-estimate-template/. For a mixed-service quote without a punch list, use /tools/quote-estimate-generator/. After acceptance, bill on /tools/contractor-invoice/ and send a receipt from /tools/receipt-generator/.',
+      },
+      {
+        heading: 'Hourly vs flat task lines',
+        body: 'Hourly fits discovery work and unknown wall conditions. Flat task lines fit faucet swaps and shelf installs when you have done the same job before. Mixing both on one PDF is fine when Notes say which tasks are T&M.\n\nWhen the client adds three more rooms mid-visit, use /tools/change-order-template/ or a revised estimate before you buy extras.',
+      },
+    ],
+    workedExample: {
+      heading: 'Worked example: doors, shelves, faucet (illustrative)',
+      body: 'FixRight prices Casey Morgan’s punch list with a $75 trip fee, door and shelf labor at $85/hr, faucet labor at $95/hr, and a $42 consumables lump. Tax at a local rate you confirm; no deposit on this small job. Swap every rate for your costs before you send the PDF.',
+    },
+    commonMistakes: [
+      'One “handyman labor” lump with no task list.',
+      'Silent trip fee that surprises the client on the invoice.',
+      'Forgetting to mark client-supplied fixtures.',
+      'No note on drywall or paint exclusions after hardware installs.',
+    ],
+    tips: [
+      'Photo existing hinges and supply lines before you price.',
+      'Match line labels on the later contractor invoice.',
+      'For pressure-washing or cleaning-only bids, use the matching trade presets instead.',
+    ],
+    faq: [
+      {
+        question: 'What should a handyman estimate include?',
+        answer:
+          'Job address, task list, trip or minimum fee, labor or flat task lines, materials, tax, validity date, and clear exclusions such as painting or permits.',
+      },
+      {
+        question: 'Should handyman work be hourly or flat rate?',
+        answer:
+          'Flat rates work when the task is familiar. Hourly fits unknown conditions—cap hours or note T&M in Notes. You can mix both on one estimate.',
+      },
+      {
+        question: 'Is this handyman estimate template free?',
+        answer:
+          'Yes. Edit in the browser, preview live, and download PDF or DOCX with no account. Entries stay on your device.',
+      },
+      {
+        question: 'Handyman estimate vs construction estimate?',
+        answer:
+          'Use this page for punch lists and small repairs. For multi-trade remodels with allowances, start at /tools/construction-estimate-template/.',
+      },
+      {
+        question: 'Do I need a deposit on a handyman estimate?',
+        answer:
+          'Small same-week jobs often skip deposits. Material-heavy visits may take enough to cover parts. State the rule on the PDF.',
+      },
+    ],
+    sources: estimateSources,
+  },
+  relatedSlugs: [
+    'quote-estimate-generator',
+    'construction-estimate-template',
+    'pressure-washing-estimate',
+    'cleaning-estimate',
+    'contractor-invoice',
+    'work-order',
+    'receipt-generator',
+  ],
+  publishedAt: '2026-11-29',
+  updatedAt: '2026-11-29',
+};
+
+/** Trade preset — pressure washing estimate. */
+export const pressureWashingEstimate: ToolDefinition = {
+  slug: 'pressure-washing-estimate',
+  name: 'Pressure Washing Estimate Template',
+  shortName: 'Pressure Washing Estimate',
+  category: 'estimates-invoices',
+  primaryKeyword: 'pressure washing estimate template',
+  secondaryKeywords: [
+    'pressure washing estimate',
+    'pressure washing quote',
+    'power washing estimate PDF',
+    'house wash estimate',
+  ],
+  title: 'Pressure Washing Estimate Template (Free)',
+  metaDescription:
+    'Pressure washing estimate with house wash, driveway, deck, soft wash and tax. Free PDF/Word—no signup. Live preview.',
+  h1: 'Free Pressure Washing Estimate Template',
+  answerFirst:
+    'A pressure washing estimate prices surfaces by the square foot or elevation: house wash, driveway, deck, soft wash, and any detergent or travel fee. Build yours here with a live preview and free PDF or DOCX export—no signup. Sample rates are illustrative.',
+  applicationCategory: 'BusinessApplication',
+  isLegalAdjacent: false,
+  documentTitle: 'Pressure Washing Estimate',
+  toolVersion: '1.0',
+  formulaNote:
+    'Line-item amount = quantity × rate. Subtotal = sum of line amounts. Tax = subtotal × (tax rate ÷ 100). Deposit = total × (deposit % ÷ 100).',
+  fields: [
+    { id: 'companyName', label: 'Company name', type: 'text', required: true, section: 'Your business' },
+    { id: 'companyAddress', label: 'Company address', type: 'textarea', rows: 2, section: 'Your business' },
+    { id: 'companyPhone', label: 'Phone', type: 'tel', section: 'Your business' },
+    { id: 'companyEmail', label: 'Email', type: 'email', section: 'Your business' },
+    { id: 'estimateNumber', label: 'Estimate #', type: 'text', required: true, section: 'Estimate details' },
+    { id: 'estimateDate', label: 'Date', type: 'date', required: true, section: 'Estimate details' },
+    { id: 'validUntil', label: 'Valid until', type: 'date', section: 'Estimate details' },
+    { id: 'clientName', label: 'Client name', type: 'text', required: true, section: 'Client' },
+    { id: 'clientAddress', label: 'Job / client address', type: 'textarea', rows: 2, section: 'Client' },
+    { id: 'projectName', label: 'Project name', type: 'text', required: true, section: 'Project' },
+    { id: 'scope', label: 'Scope of work', type: 'textarea', rows: 4, required: true, section: 'Project' },
+    { id: 'lineItems', label: 'Line items', type: 'lineItems', required: true, section: 'Pricing' },
+    { id: 'taxRate', label: 'Tax rate (%)', type: 'number', inputMode: 'decimal', min: 0, max: 100, step: 0.01, section: 'Pricing' },
+    { id: 'depositPercent', label: 'Deposit required (%)', type: 'number', inputMode: 'decimal', min: 0, max: 100, section: 'Pricing' },
+    { id: 'notes', label: 'Notes / exclusions', type: 'textarea', rows: 3, section: 'Notes' },
+  ],
+  defaults: {
+    companyName: 'ClearJet Exterior Wash',
+    companyAddress: '77 Service Rd\nTampa, FL 33609',
+    companyPhone: '(813) 555-0144',
+    companyEmail: 'quotes@clearjet.example',
+    estimateNumber: 'PW-2026-052',
+    estimateDate: '2026-11-29',
+    validUntil: '2026-12-20',
+    clientName: 'Alex Rivera',
+    clientAddress: '415 Palm Court, Tampa, FL 33606',
+    projectName: 'House wash + driveway + rear deck',
+    scope:
+      'Soft wash two-story vinyl siding (approx. 2,400 sq ft wall surface). Pressure wash concrete driveway (~800 sq ft) and rear composite deck (~320 sq ft). Pre-treat mildew with house-wash detergent; rinse plants after. Gutters, roof, and window interiors not included. Water from client hose bib.',
+    lineItems: [
+      { description: 'House soft wash – vinyl siding', quantity: 2400, unit: 'sq ft', rate: 0.35 },
+      { description: 'Driveway pressure wash', quantity: 800, unit: 'sq ft', rate: 0.28 },
+      { description: 'Composite deck wash', quantity: 320, unit: 'sq ft', rate: 0.45 },
+      { description: 'Detergent / biocide package', quantity: 1, unit: 'ls', rate: 65 },
+      { description: 'Travel / setup (within service area)', quantity: 1, unit: 'ls', rate: 40 },
+    ],
+    taxRate: 7.5,
+    depositPercent: 25,
+    notes:
+      'Sample rates for the template only—replace with your production rates. Soft wash pressure kept below levels that lift vinyl. Excludes roof, gutters, window glass, oil-stain remediation, and HOA permit fees.',
+  },
+  content: {
+    howToUse: [
+      'Enter company and property address, then name the wash package.',
+      'Describe surfaces, soft-wash vs high-pressure areas, and water source.',
+      'Price each surface by sq ft or elevation, plus detergent and travel.',
+      'Set tax and deposit, check the preview, export PDF or DOCX.',
+    ],
+    whatToInclude: [
+      {
+        heading: 'What a pressure washing estimate should spell out',
+        body: 'Name every surface (siding, driveway, deck, fence) with approximate square footage or story count. Say soft wash versus high pressure so vinyl and painted wood are not treated like concrete. Note detergent, plant protection, water source, and what is out—roof, gutters, windows.\n\nValidity matters in rainy seasons. After acceptance, bill the deposit on /tools/contractor-invoice/. For landscaping that follows a wash day, see /tools/landscaping-estimate/.',
+      },
+      {
+        heading: 'Sq ft vs package pricing',
+        body: 'Square-foot lines help clients compare bids. Package prices work for small townhomes when Notes still list what is included. Oil stains, rust, and rusted furniture marks are common extras—put unit prices in Notes or on a change order.\n\nCrew tickets for the day can ride on /tools/work-order/.',
+      },
+    ],
+    workedExample: {
+      heading: 'Worked example: house, driveway, deck (illustrative)',
+      body: 'ClearJet quotes Alex Rivera for soft-wash siding at 2,400 × $0.35, driveway 800 × $0.28, deck 320 × $0.45, detergent $65, and travel $40. Tax at a local rate you confirm; 25% deposit to hold the calendar. Replace every figure with your production rates before you send it.',
+    },
+    commonMistakes: [
+      'Using high pressure on vinyl without saying soft wash.',
+      'Skipping plant rinse notes after detergent.',
+      'Bundling driveway oil stains into the base wash.',
+      'No water-source note when the hose bib is locked.',
+    ],
+    tips: [
+      'Photo mildew and oil stains before you lock a price.',
+      'Match surface labels on the later invoice.',
+      'For handyman punch lists the same day, use /tools/handyman-estimate/.',
+    ],
+    faq: [
+      {
+        question: 'What should a pressure washing estimate include?',
+        answer:
+          'Property address, surfaces and approx. sq ft, soft wash vs high pressure, detergent, travel, tax, deposit, validity date, water source, and exclusions such as roof or gutters.',
+      },
+      {
+        question: 'Soft wash or pressure wash on house siding?',
+        answer:
+          'Many vinyl and painted surfaces use a soft wash (lower pressure plus detergent). Concrete driveways often take higher pressure. Say which method applies to each surface on the PDF.',
+      },
+      {
+        question: 'Is this pressure washing estimate template free?',
+        answer:
+          'Yes. Fill it in the browser, preview live, and download PDF or DOCX with no signup.',
+      },
+      {
+        question: 'How do I price a house wash?',
+        answer:
+          'Measure or estimate wall surface, choose soft wash or high pressure, add detergent and travel, then apply tax. Show each surface as its own line so clients can drop the deck without rewriting the whole bid.',
+      },
+      {
+        question: 'Pressure washing estimate vs cleaning estimate?',
+        answer:
+          'Use this page for exterior wash bids. Interior house cleaning belongs on /tools/cleaning-estimate/ before the visit and /tools/cleaning-service-invoice/ after.',
+      },
+    ],
+    sources: estimateSources,
+  },
+  relatedSlugs: [
+    'handyman-estimate',
+    'cleaning-estimate',
+    'landscaping-estimate',
+    'quote-estimate-generator',
+    'contractor-invoice',
+    'work-order',
+  ],
+  publishedAt: '2026-11-29',
+  updatedAt: '2026-11-29',
+};
+
+/** Trade preset — cleaning estimate (pre-visit quote; invoice after). */
+export const cleaningEstimate: ToolDefinition = {
+  slug: 'cleaning-estimate',
+  name: 'Cleaning Estimate Template',
+  shortName: 'Cleaning Estimate',
+  category: 'estimates-invoices',
+  primaryKeyword: 'cleaning estimate template',
+  secondaryKeywords: [
+    'cleaning estimate',
+    'house cleaning estimate',
+    'cleaning quote template',
+    'maid service estimate PDF',
+  ],
+  title: 'Cleaning Estimate Template (Free Quote PDF)',
+  metaDescription:
+    'Cleaning estimate with rooms, flat or hourly rates, add-ons, tax and deposit. Free PDF/Word—no signup. Switch to invoice after the visit.',
+  h1: 'Free Cleaning Estimate Template',
+  answerFirst:
+    'A cleaning estimate proposes price before the visit: property size, rooms or hours, add-ons, tax, and validity. Build yours here with a live preview and free PDF or DOCX export—no signup. After the clean, bill with the cleaning service invoice tool.',
+  applicationCategory: 'BusinessApplication',
+  isLegalAdjacent: false,
+  documentTitle: 'Cleaning Estimate',
+  toolVersion: '1.0',
+  formulaNote:
+    'Line-item amount = quantity × rate. Subtotal = sum of line amounts. Tax = subtotal × (tax rate ÷ 100). Deposit = total × (deposit % ÷ 100).',
+  fields: [
+    { id: 'companyName', label: 'Company name', type: 'text', required: true, section: 'Your business' },
+    { id: 'companyAddress', label: 'Company address', type: 'textarea', rows: 2, section: 'Your business' },
+    { id: 'companyPhone', label: 'Phone', type: 'tel', section: 'Your business' },
+    { id: 'companyEmail', label: 'Email', type: 'email', section: 'Your business' },
+    { id: 'estimateNumber', label: 'Estimate #', type: 'text', required: true, section: 'Estimate details' },
+    { id: 'estimateDate', label: 'Date', type: 'date', required: true, section: 'Estimate details' },
+    { id: 'validUntil', label: 'Valid until', type: 'date', section: 'Estimate details' },
+    { id: 'clientName', label: 'Client name', type: 'text', required: true, section: 'Client' },
+    { id: 'clientAddress', label: 'Job / client address', type: 'textarea', rows: 2, section: 'Client' },
+    { id: 'projectName', label: 'Project name', type: 'text', required: true, section: 'Project' },
+    { id: 'scope', label: 'Scope of work', type: 'textarea', rows: 4, required: true, section: 'Project' },
+    { id: 'lineItems', label: 'Line items', type: 'lineItems', required: true, section: 'Pricing' },
+    { id: 'taxRate', label: 'Tax rate (%)', type: 'number', inputMode: 'decimal', min: 0, max: 100, step: 0.01, section: 'Pricing' },
+    { id: 'depositPercent', label: 'Deposit required (%)', type: 'number', inputMode: 'decimal', min: 0, max: 100, section: 'Pricing' },
+    { id: 'notes', label: 'Notes / exclusions', type: 'textarea', rows: 3, section: 'Notes' },
+  ],
+  defaults: {
+    companyName: 'BrightSide Home Cleaning',
+    companyAddress: '220 Laundry Lane\nAustin, TX 78702',
+    companyPhone: '(512) 555-0190',
+    companyEmail: 'book@brightside.example',
+    estimateNumber: 'CL-EST-2026-077',
+    estimateDate: '2026-11-29',
+    validUntil: '2026-12-13',
+    clientName: 'Jordan Hale',
+    clientAddress: '18 Barton Springs Rd, Austin, TX 78704',
+    projectName: 'Biweekly clean – 3 bed / 2 bath',
+    scope:
+      'Biweekly standard clean for a 3-bed, 2-bath home (~1,650 sq ft). Kitchen (counters, sink, appliance exteriors), baths (sinks, toilets, tub/shower), floors vacuum/mop, dust reachable surfaces. Inside oven, fridge, and windows not included unless add-on lines are accepted.',
+    lineItems: [
+      { description: 'Standard biweekly clean – 3bd/2ba', quantity: 1, unit: 'visit', rate: 165 },
+      { description: 'Inside oven (add-on)', quantity: 1, unit: 'ea', rate: 45 },
+      { description: 'Inside fridge (add-on)', quantity: 1, unit: 'ea', rate: 40 },
+      { description: 'Eco supply kit surcharge', quantity: 1, unit: 'visit', rate: 12 },
+    ],
+    taxRate: 8.25,
+    depositPercent: 0,
+    notes:
+      'Sample rates only—replace with your package pricing. First visit may need a deep-clean rate if the home has not been serviced recently. Excludes laundry, dishes, and inside cabinets.',
+  },
+  content: {
+    howToUse: [
+      'Enter company and property details, then name the clean package.',
+      'List rooms or square footage and which add-ons are included.',
+      'Price the visit (flat or hours) plus add-ons; set tax and validity.',
+      'Export the estimate PDF; after the visit, bill with /tools/cleaning-service-invoice/.',
+    ],
+    whatToInclude: [
+      {
+        heading: 'What belongs on a cleaning estimate',
+        body: 'Property size or room count, frequency (one-time, weekly, biweekly), what is in a “standard” clean, priced add-ons, tax, and how long the quote holds. Say whether supplies are included.\n\nThis page is the pre-visit quote. After you clean, send /tools/cleaning-service-invoice/ so AP sees an invoice—not a reused estimate. Line-item habits: /guides/cleaning-invoice-rates-line-items/.',
+      },
+      {
+        heading: 'Estimate vs invoice for cleaning',
+        body: 'Estimates propose; invoices request payment. Keep package names identical across both PDFs so recurring clients recognize the charge. Deposits for move-out cleans belong on the estimate; balance due belongs on the invoice. Receipts for card payments: /tools/receipt-generator/.',
+      },
+    ],
+    workedExample: {
+      heading: 'Worked example: biweekly 3-bed clean (illustrative)',
+      body: 'BrightSide quotes Jordan Hale $165 for a biweekly standard clean, plus optional oven ($45) and fridge ($40) add-ons and a $12 eco-supply surcharge. Tax at a local rate you confirm. After the first visit, BrightSide invoices the accepted lines from /tools/cleaning-service-invoice/.',
+    },
+    commonMistakes: [
+      'Sending an estimate labeled as an invoice after the clean.',
+      'Vague “standard clean” with no room list.',
+      'Add-ons mentioned verbally but missing from the PDF.',
+      'No first-visit deep-clean note for neglected homes.',
+    ],
+    tips: [
+      'Walk through once before locking a recurring rate.',
+      'Match package names on the later cleaning invoice.',
+      'For exterior washes, use /tools/pressure-washing-estimate/.',
+    ],
+    faq: [
+      {
+        question: 'What should a cleaning estimate include?',
+        answer:
+          'Property size or rooms, frequency, standard-clean checklist, add-on prices, tax, validity date, supply policy, and exclusions such as laundry or inside oven.',
+      },
+      {
+        question: 'Cleaning estimate vs cleaning invoice?',
+        answer:
+          'Use this estimate before the visit to propose price. After the clean, bill with /tools/cleaning-service-invoice/. Do not reuse the estimate PDF as a request for payment.',
+      },
+      {
+        question: 'Is this cleaning estimate template free?',
+        answer:
+          'Yes. Edit in the browser, preview live, and download PDF or DOCX with no account.',
+      },
+      {
+        question: 'Flat rate or hourly for house cleaning?',
+        answer:
+          'Flat packages suit recurring homes you know. Hourly fits first visits and deep cleans with unknown clutter—cap hours in Notes when you use T&M.',
+      },
+      {
+        question: 'Should I take a deposit on a cleaning estimate?',
+        answer:
+          'Recurring biweekly jobs often skip deposits. Move-out and deep cleans may take a booking deposit. State the rule on the PDF.',
+      },
+    ],
+    sources: estimateSources,
+  },
+  relatedSlugs: [
+    'cleaning-service-invoice',
+    'quote-estimate-generator',
+    'pressure-washing-estimate',
+    'handyman-estimate',
+    'receipt-generator',
+    'contractor-invoice',
+  ],
+  publishedAt: '2026-11-29',
+  updatedAt: '2026-11-29',
 };

@@ -156,6 +156,24 @@ export const toolToGuides: Record<string, string[]> = {
     'how-to-price-a-job',
     'invoice-vs-estimate',
   ],
+  'handyman-estimate': [
+    'how-to-write-a-business-estimate',
+    'how-to-price-a-job',
+    'line-item-totals-explained',
+    'invoice-vs-estimate',
+  ],
+  'pressure-washing-estimate': [
+    'how-to-write-a-business-estimate',
+    'how-to-price-a-job',
+    'line-item-totals-explained',
+    'invoice-vs-estimate',
+  ],
+  'cleaning-estimate': [
+    'cleaning-invoice-rates-line-items',
+    'how-to-write-a-business-estimate',
+    'invoice-vs-estimate',
+    'line-item-totals-explained',
+  ],
   'wedding-videography-contract-template': [
     'wedding-videography-contract',
     'videography-contract-clauses',
