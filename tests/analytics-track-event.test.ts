@@ -35,4 +35,17 @@ describe('trackEvent', () => {
       ['event', 'tool_export_pdf', { tool_slug: 'contractor-invoice' }],
     ]);
   });
+
+  it('accepts copy-share and email-share event names', () => {
+    const gtag = vi.fn();
+    vi.stubGlobal('window', { gtag, dataLayer: [] });
+    trackEvent('tool_copy_share_link', { tool_slug: 'quote-estimate-generator' });
+    trackEvent('tool_share_email', { tool_slug: 'videography-contract' });
+    expect(gtag).toHaveBeenCalledWith('event', 'tool_copy_share_link', {
+      tool_slug: 'quote-estimate-generator',
+    });
+    expect(gtag).toHaveBeenCalledWith('event', 'tool_share_email', {
+      tool_slug: 'videography-contract',
+    });
+  });
 });

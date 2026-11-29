@@ -21,7 +21,7 @@ flowchart LR
   Form --> DOCX
 ```
 
-## Tools (30)
+## Tools (33)
 
 | Tool | Path |
 |------|------|
@@ -30,6 +30,9 @@ flowchart LR
 | Painting estimate | `/tools/painting-estimate/` |
 | Landscaping estimate | `/tools/landscaping-estimate/` |
 | Flooring estimate | `/tools/flooring-estimate/` |
+| Handyman estimate | `/tools/handyman-estimate/` |
+| Pressure washing estimate | `/tools/pressure-washing-estimate/` |
+| Cleaning estimate | `/tools/cleaning-estimate/` |
 | Contractor invoice | `/tools/contractor-invoice/` |
 | Progress invoice | `/tools/progress-invoice/` |
 | Invoice late fee calculator | `/tools/invoice-late-fee-calculator/` |
@@ -41,7 +44,7 @@ flowchart LR
 | Real estate flyer | `/tools/real-estate-flyer-template/` |
 | Tattoo consent form | `/tools/tattoo-consent-form-template/` |
 | Freelance / web design contract | `/tools/freelance-web-design-contract/` |
-| Cleaning invoice / estimate | `/tools/cleaning-service-invoice/` |
+| Cleaning invoice | `/tools/cleaning-service-invoice/` |
 | Catering quote | `/tools/catering-quote/` |
 | Event / wedding vendor contract | `/tools/event-wedding-vendor-contract/` |
 | Rental / lease application | `/tools/rental-lease-application/` |
@@ -159,9 +162,14 @@ PR / `main` CI: path-filtered parallel `build` + `test` jobs (npm cache, Astro/V
 
 Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR must refresh both files** (see `AGENTS.md`). Do not invent metrics.
 
+### Done (as of 2026-11-29)
+
+- **Growth SEO / analytics (this PR):** GA4 events `tool_copy_share_link` + `tool_share_email` (Copy share link + Email share link on generators); export events unchanged. Strengthened flagship `/tools/quote-estimate-generator/`, `/tools/videography-contract/`, `/tools/contractor-invoice/` (what-to-include, next-step quote→invoice→receipt, no-signup messaging). Retargeted near-page-1: construction estimate generator, ICA contract, work order vs purchase order. New trade presets `/tools/handyman-estimate/`, `/tools/pressure-washing-estimate/`, `/tools/cleaning-estimate/`. Videography guide clauses for walk-away / raw footage / music. Guide CTAs → “Generate this document.” Wired KEYWORD-MAP, hubs, toolGuideMap, llms, Vitest. Tool count 30 → 33. IndexNow post-deploy only.
+- Suggested GA4 **key events** (mark in GA4 admin, not code): `tool_export_pdf`, `tool_export_docx`, `tool_convert_to_invoice`, `tool_copy_share_link`, `tool_share_email`, `embed_snippet_copied`.
+
 ### Done (as of 2026-11-27)
 
-- **Sitemap completeness + quote-estimate SEO (this PR):** Confirmed live sitemap-index → 69 locs including canonical `/tools/quote-estimate-generator/`; robots already references sitemap-index. Added expected-path inventory + Vitest + stronger `audit:indexing` gate. Tightened flagship estimate title/meta/H1 and added contextual inbound links (hub, `/tools/`, related tools, invoice-vs-estimate). IndexNow post-deploy only.
+- **Sitemap completeness + quote-estimate SEO (merged #58):** Confirmed live sitemap-index → 69 locs including canonical `/tools/quote-estimate-generator/`; robots already references sitemap-index. Added expected-path inventory + Vitest + stronger `audit:indexing` gate. Tightened flagship estimate title/meta/H1 and added contextual inbound links (hub, `/tools/`, related tools, invoice-vs-estimate). IndexNow post-deploy only.
 - **SEO title fixes (merged #57):** `/tools/videography-contract/` title → `Videography Contract Template (Free)` (drops wedding bleed; KEYWORD-MAP primary stays videography contract; branded ≤60). `/guides/wedding-videography-contract/` title → `Wedding Videography Contract: What to Include` (branded ≤60). Bumped `updatedAt`. IndexNow not run.
 - **GA4 geo consent + reliability (merged #56):** Consent Mode v2 region defaults — EEA/UK/CH denied (ads + analytics) until CMP/Accept; elsewhere analytics (and ad storage) **granted** by default with Accept + **Reject / Do not sell or share** opt-out. GA loads promptly (no idle deferral). `trackEvent` queues via `dataLayer` when gtag is not ready. Cookies/privacy/rules updated. Owner decision (Sidney, 2026-11-27).
 - **Earlier — GA4 Consent Mode v2 (2026-11-25):** always-load with denied defaults; superseded by geo policy above.
@@ -201,13 +209,13 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Remaining
 
-- After merge/deploy of this sitemap/SEO PR: IndexNow (key unchanged) + GSC Request indexing for `/tools/quote-estimate-generator/` (confirm sitemap association). Also `/tools/videography-contract/` + `/guides/wedding-videography-contract/` if not done after #57.
-- After merge/deploy of geo-consent (#56): confirm GA4 Realtime counts non-EEA visits; IndexNow only if sitemap URLs changed.
-- After merge/deploy (earlier variants): IndexNow + GSC Request indexing for new variant tools and thickened pages; confirm cookies/privacy/terms noindex.
+- After merge/deploy of this growth PR: IndexNow (key unchanged) + GSC Request indexing for new trade presets, retargeted flagship/near-page-1 URLs, and thickened videography/WO-vs-PO pages. Mark suggested GA4 key events in admin.
+- After merge/deploy of sitemap/SEO (#58) if not done: IndexNow + GSC for `/tools/quote-estimate-generator/`. Also `/tools/videography-contract/` + `/guides/wedding-videography-contract/` if not done after #57.
+- After merge/deploy of geo-consent (#56): confirm GA4 Realtime counts non-EEA visits.
 - Owner: set `PUBLIC_AUTHOR_SAME_AS` / `PUBLIC_ORG_SAME_AS` / `PUBLIC_TWITTER_HANDLE` / longer `PUBLIC_AUTHOR_BIO` when LinkedIn/X profiles exist (defaults already include GitHub + Reddit).
 - Construction lien waiver basics guide still open; Bing verification unset; backlinks needed.
 - Pause Reddit promo until karma recovers; AdSense approval; Uneed / TinyLaunch (after 2026-12-07).
-- Weekly GSC check — record owner-reported deltas only. No geotargeting from country mix. Re-check GA4 users after geo consent ships (owner).
+- Weekly GSC check — record owner-reported deltas only. No geotargeting from country mix.
 
 GSC last 3 months (owner, 2026-11-25): **763** impressions, **1** click, avg pos **62.4**. Top queries include estimate generator / free, wedding videography contract, construction quote generator, video production contract. Top pages: videography-contract, contracts hub, quote-estimate-generator. Earlier 28d → 2026-11-17: **0** clicks, **486** impressions. GA4: **3** users (28d, pre–geo consent grant outside EEA/UK/CH).
 

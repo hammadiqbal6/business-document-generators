@@ -1894,10 +1894,10 @@ export const guides: Guide[] =
   {
     "slug": "videography-contract-clauses",
     "title": "Videography Contract Clauses: Rights & Delivery",
-    "metaDescription": "Delivery format, music rights, revision rounds, payment, and cancellation clauses for videography contracts. Free editable template. Not legal advice.",
-    "answerFirst": "Cover seven videography clauses before you book: shoot days and crew, deliverables and formats, revision rounds, music and third-party rights, raw footage policy, payment schedule, and cancellation. Price raw files and rush edits as add-ons when clients ask. Draft in the free videography contract template, then have counsel review. You'll keep the same labels when you bill.",
+    "metaDescription": "Videography contract clauses for walk-away, raw footage, music licensing, revisions, and payment. Free editable template. Not legal advice.",
+    "answerFirst": "Cover eight videography clauses before you book: shoot days and crew, deliverables, revisions, music licensing, raw footage policy, walk-away if the client ends early, payment, and cancellation. Price raw files and rush edits as add-ons when clients ask. Draft in the free videography contract template, then have counsel review.",
     "publishedAt": "2026-10-22",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-11-29",
     "relatedToolSlugs": [
       "videography-contract",
       "event-wedding-vendor-contract",
@@ -2011,14 +2011,34 @@ export const guides: Guide[] =
         }
       },
       {
+        "heading": "How should a walk-away clause work if the client ends early?",
+        "body": "A walk-away clause says what happens when the client ends coverage early or asks the crew to leave before booked hours finish. Many studios keep the full fee due and write that unused hours are not a free reshoot. Put the rule next to overtime so the client sees both clocks.\n\nI've watched day-of arguments start when a brand wrap ends two hours early and someone expects a credit for \"time not used.\" If you offer a courtesy credit, write the conditions—same-day written approval, not a later email fight.\n\nEdit the sample walk-away clause in /tools/videography-contract/. This is general information, not legal advice; counsel should review language that matters for your state and venues."
+      },
+      {
+        "heading": "How should raw footage policy be written?",
+        "body": "Say whether raw footage is included, sold as an add-on, or never delivered. Raw files are large, ungraded, and easy to misuse on social. State codec, drive or download method, archive window (for example 90 days), and whether project files come with the cameras originals.\n\nPrice storage and transfer when you sell raw. Silent \"we'll send everything\" promises create unpaid hard-drive weeks. Map the same words into the Raw footage clause on /tools/videography-contract/ before you book."
+      },
+      {
+        "heading": "Who clears music licensing for the finished film?",
+        "body": "Write who is responsible for clearing music for YouTube, paid social, broadcast, or internal training. Common patterns: the client supplies cleared tracks and warrants the license, or you provide a named stock track licensed only for listed channels.\n\nSilent music clauses cause takedowns. Corporate logos and client-supplied brand films need the same clarity—client warrants they have rights to marks and footage they hand you. Put music next to deliverables so editors see it before picture lock."
+      },
+      {
         "heading": "What insurance, permits, and approval chains matter?",
         "body": "File the PDF with the job.\n\nList general liability limits and whether you name the venue as additional insured when required. Drone and grip parking may need permits the client orders. Corporate clients may need brand legal to approve the contract and shot list. Build review days into the delivery timeline.\n\nOn my jobs, vague language always costs someone time.\n\nInterview releases for employees on camera should be collected before shoot day when HR requires them. Second shooters and editors should sign confidentiality terms matching your client contract. You remain the signatory to the couple or brand. Verify insurance and gear lists for anyone you add late. Ready to book? Start with the editable videography contract at /tools/videography-contract/, then ask a licensed attorney to review your final agreement for your state and project types.\n\nFile the PDF with the job.\n\nThe point isn't prettier prose - it's a paper trail that matches how you actually price, schedule, and collect so the next invoice doesn't restart the argument.\n\nKeep the copy.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
       }
     ],
     "faq": [
       {
+        "question": "What is a walk-away clause in a videography contract?",
+        "answer": "It states what happens if the client ends coverage early or asks the crew to leave before booked hours finish. Many agreements keep the full fee due and clarify that unused hours are not a free reshoot. Edit the sample on /tools/videography-contract/. Not legal advice."
+      },
+      {
         "question": "Should raw footage be sold?",
         "answer": "Price it as an add-on if offered. Raw files are large and not color-graded. Set expectations in writing. Specify codec, folder structure, and whether project files are included or only camera originals. Put the rule on the PDF. Keep the wording aligned with the matching estimate or invoice so nobody invents a third version of the story later. Make that explicit."
+      },
+      {
+        "question": "Who handles music licensing on a client video?",
+        "answer": "Put responsibility in writing. Either the client supplies cleared tracks for the intended channels, or you license a named stock track for listed uses. Silent music terms cause platform takedowns. Not legal advice."
       },
       {
         "question": "Who owns the final video?",
@@ -3681,11 +3701,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "work-order-vs-purchase-order-vs-invoice",
-    "title": "Work Order vs Purchase Order vs Invoice Explained",
-    "metaDescription": "Compare work orders, purchase orders, and invoices: who issues each, when to use them, and how PO numbers flow into contractor billing paperwork.",
-    "answerFirst": "A purchase order is the buyer's authorization to buy. A work order assigns your crew to perform the job. An invoice is your request for payment. Keep the three separate so procurement, field ops, and accounts payable each get the document they need. This compare is about PO versus work order versus invoice, not the estimate handoff covered elsewhere.",
+    "title": "Work Order vs Purchase Order: Key Differences",
+    "metaDescription": "Work order vs purchase order vs invoice: who issues each, when to use them, and how PO numbers flow into contractor billing. Free templates linked.",
+    "answerFirst": "A purchase order is the buyer's authorization to buy. A work order assigns your crew to perform the job. An invoice is your request for payment. Keep the three separate so procurement, field ops, and accounts payable each get the document they need. This compare is about work order vs purchase order (and the invoice that follows), not the estimate handoff covered elsewhere.",
     "publishedAt": "2026-11-19",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-11-29",
     "relatedToolSlugs": [
       "work-order",
       "purchase-order-template",
@@ -3779,11 +3799,19 @@ export const guides: Guide[] =
         "body": "Example: a property manager emails PO 7781 for quarterly filter changes on twelve rooftop units at ninety-five dollars each plus a filters lump sum that matches your earlier estimate. Your office opens work order WO-904 with the unit list, roof access notes, and a field that stores PO 7781.\n\nThe tech completes eleven units; unit twelve is offline for a remodel. You invoice eleven units and filters, print PO 7781 on the invoice header, and note unit twelve skipped per client instruction. AP matches invoice to PO and pays. You send a receipt and close WO-904.\n\nThat is the triangle: PO authorizes, work order directs, invoice collects. The IRS pages on what records to keep and how long to keep them are why the folder holds all three PDFs instead of only the paid invoice. In a small shop the owner often signs all three documents, so a simple three-column log with the PO, work order, and invoice numbers side by side catches a missing link faster than any software would."
       },
       {
+        "heading": "Work order vs purchase order in one sentence",
+        "body": "If you only remember one distinction for the query “work order vs purchase order,” use this: the purchase order authorizes the spend; the work order tells the crew what to do. The invoice that follows asks for payment and should repeat the PO number when the buyer issued one.\n\nGenerate a crew ticket in /tools/work-order/ and a buyer PO in /tools/purchase-order-template/. Bill completed work from /tools/contractor-invoice/. That three-tool path matches the table above without inventing a fourth document type."
+      },
+      {
         "heading": "How should offices train staff on the three documents?",
         "body": "Teach a one-line test. If the question is \"are we allowed to buy or sell this?\" think PO. If the question is \"what should the tech do Tuesday?\" think work order. If the question is \"please pay us\" think invoice.\n\nPut PO numbers on work orders and invoices. Put work-order numbers on invoices when the client requires them. Never ask AP to dig through a CMMS export to find what you're billing.\n\nFor building the work-order fields themselves, see /guides/how-to-create-a-work-order/. For progress invoice layout, see /guides/contractor-invoice-example/. The SBA's stay-legally-compliant guidance is a reminder that tidy records are part of running the business, not busywork. Review the log monthly."
       }
     ],
     "faq": [
+      {
+        "question": "What is the difference between a work order and a purchase order?",
+        "answer": "A purchase order is the buyer’s authorization to purchase goods or services. A work order assigns tasks, parts, and access notes to the people performing the job. Commercial accounts often need both; the invoice should cite the PO number."
+      },
       {
         "question": "Is a purchase order the same as a work order?",
         "answer": "No. A PO authorizes a purchase from the buyer's side. A work order assigns tasks to the people doing the work. Commercial jobs often need both."

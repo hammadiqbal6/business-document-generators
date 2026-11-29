@@ -90,9 +90,13 @@ function linkToolPaths(para: string): string {
     </div>
     {related[0] && (
       <p class="guide-cta">
-        Prefer a fillable version? Use the{' '}
-        <a href={`/tools/${related[0]!.slug}/`}>{related[0]!.name}</a>
-        {' '}— it runs in your browser and exports PDF or DOCX.
+        <a class="guide-cta__btn" href={`/tools/${related[0]!.slug}/`}>
+          Generate this document
+        </a>
+        <span class="guide-cta__note">
+          {' '}
+          Open the free {related[0]!.shortName || related[0]!.name} — no signup, free PDF/DOCX in your browser.
+        </span>
       </p>
     )}
     <p class="content-meta byline">
@@ -190,13 +194,36 @@ function linkToolPaths(para: string): string {
     color: var(--muted, #4a5c56);
   }
   .guide-cta {
-    margin: 0.75rem 0 1rem;
-    font-size: 1.05rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    margin: 0.85rem 0 1.15rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border, #d8e3de);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--accent, #1f6b5a) 8%, transparent);
+    font-size: 1.02rem;
   }
-  .guide-cta a {
-    display: inline;
+  .guide-cta__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.55rem 1.1rem;
+    border-radius: 6px;
+    background: var(--accent, #1f6b5a);
+    color: #fff !important;
     font-weight: 650;
-    text-underline-offset: 0.15em;
+    text-decoration: none !important;
+  }
+  .guide-cta__btn:hover,
+  .guide-cta__btn:focus-visible {
+    filter: brightness(1.06);
+  }
+  .guide-cta__note {
+    flex: 1 1 12rem;
+    color: var(--muted, #4a5c56);
   }
   .guide-howto {
     margin: 0 0 1.5rem;

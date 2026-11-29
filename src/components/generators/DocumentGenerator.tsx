@@ -155,13 +155,34 @@ export default function DocumentGenerator({ tool, embed = false }: Props) {
     setStatus('Draft cleared; sample defaults restored with today’s dates.');
   }
 
-  function shareUrl() {
+  function buildShareUrl(): string {
     const url = new URL(window.location.href);
     url.searchParams.set('d', serializeState(valuesForShare(values)));
-    navigator.clipboard?.writeText(url.toString()).then(
-      () => setStatus('Shareable link copied (logo omitted from URL). Canonical page stays unparameterized for SEO.'),
-      () => setStatus(url.toString()),
+    return url.toString();
+  }
+
+  function shareUrl() {
+    const href = buildShareUrl();
+    navigator.clipboard?.writeText(href).then(
+      () => {
+        trackEvent('tool_copy_share_link', { tool_slug: tool.slug });
+        setStatus('Shareable link copied (logo omitted from URL). Canonical page stays unparameterized for SEO.');
+      },
+      () => {
+        trackEvent('tool_copy_share_link', { tool_slug: tool.slug, method: 'fallback' });
+        setStatus(href);
+      },
     );
+  }
+
+  function shareEmail() {
+    const href = buildShareUrl();
+    const subject = encodeURIComponent(`${tool.documentTitle} from ${tool.shortName}`);
+    const body = encodeURIComponent(
+      `Here is a draft ${tool.documentTitle.toLowerCase()} (opens in the browser; nothing is uploaded):\n\n${href}\n`,
+    );
+    trackEvent('tool_share_email', { tool_slug: tool.slug });
+    window.location.href = `mailto:?subject=${subject}&body=${body}`;
   }
 
   function convertToInvoice() {
@@ -303,9 +324,14 @@ export default function DocumentGenerator({ tool, embed = false }: Props) {
               Reset
             </button>
             {!embed && (
-              <button type="button" className="btn btn--ghost" onClick={shareUrl}>
-                Copy share link
-              </button>
+              <>
+                <button type="button" className="btn btn--ghost" onClick={shareUrl}>
+                  Copy share link
+                </button>
+                <button type="button" className="btn btn--ghost" onClick={shareEmail}>
+                  Email share link
+                </button>
+              </>
             )}
           </div>
           <p className="generator__status" role="status" aria-live="polite" aria-atomic="true">

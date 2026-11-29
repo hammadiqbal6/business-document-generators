@@ -127,6 +127,9 @@ export function buildDocumentBlocks(
     case 'painting-estimate':
     case 'landscaping-estimate':
     case 'flooring-estimate':
+    case 'handyman-estimate':
+    case 'pressure-washing-estimate':
+    case 'cleaning-estimate':
     case 'contractor-invoice':
     case 'cleaning-service-invoice':
     case 'catering-quote':
