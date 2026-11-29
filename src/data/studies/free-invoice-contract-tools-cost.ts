@@ -189,7 +189,7 @@ export const freeInvoiceContractToolsCostStudy: StudyDefinition = {
       name: 'HoneyBook',
       category: 'client-mgmt',
       freeTier: 'no',
-      freeTierNote: '30-day free trial; FAQ: plans start as low as $18/mo.',
+      freeTierNote: 'Pricing page: all plans start with a free trial (length not stated); 60-day money-back guarantee. FAQ: plans start as low as $18/mo.',
       signupRequired: 'yes',
       documentLimits: 'Unlimited projects/clients on all plans (FAQ).',
       freeBrandingOrWatermark: 'Remove “Powered by HoneyBook” listed on Essentials (and higher), not on Starter bullets.',
@@ -197,7 +197,8 @@ export const freeInvoiceContractToolsCostStudy: StudyDefinition = {
       eSignNote: 'Interactive contracts/invoices/proposals are core product features.',
       pdfExport: 'yes',
       contractsFreeVsPaid: 'Contracts and invoices available on paid plans after trial (template gallery).',
-      cheapestPaid: 'Starter shown at $29/mo; FAQ states plans start as low as $18/mo (annual). Essentials $49/mo billed yearly on page.',
+      cheapestPaid:
+        'Starter $18/mo billed yearly ($36 monthly); Essentials $29.50/mo billed yearly ($59 monthly), includes remove “Powered by HoneyBook”.',
       cheapestPaidUsdMonthly: 18,
       sourceUrl: 'https://www.honeybook.com/pricing',
       checkedAt: CHECKED,
@@ -214,7 +215,7 @@ export const freeInvoiceContractToolsCostStudy: StudyDefinition = {
       eSignNote: 'Starter includes proposals, quotes, and contracts.',
       pdfExport: 'yes',
       contractsFreeVsPaid: 'Contracts included from Starter paid plan.',
-      cheapestPaid: 'Starter $10/mo when billed annually ($120/yr); $19/mo monthly listing on page.',
+      cheapestPaid: 'Starter $10/mo when billed annually ($120/yr); $12/mo on monthly billing.',
       cheapestPaidUsdMonthly: 10,
       sourceUrl: 'https://www.withmoxie.com/pricing',
       checkedAt: CHECKED,
@@ -248,10 +249,12 @@ export const freeInvoiceContractToolsCostStudy: StudyDefinition = {
       eSignNote: 'In-app digital signatures listed in plan comparison.',
       pdfExport: 'yes',
       contractsFreeVsPaid: 'Custom client contracts appear in higher-plan comparison rows; estimates/invoices from Basics.',
-      cheapestPaid: 'Basics about $7.50–$8.34/mo on annual promo pricing ($10–$12/mo monthly listed).',
+      cheapestPaid:
+        'Basics list $10/mo billed monthly; temporary Holiday Sale 25% off shows $7.50/mo (promo at check). Annual toggle: switch to annual for 2 months free (page copy).',
       cheapestPaidUsdMonthly: 7.5,
       sourceUrl: 'https://www.joist.com/pricing',
       checkedAt: CHECKED,
+      notes: '$7.50 is a temporary holiday promo on the monthly Basics price, not an annual rate; regular monthly list is $10.',
     },
     {
       name: 'Invoice Ninja',
@@ -286,6 +289,7 @@ export const freeInvoiceContractToolsCostStudy: StudyDefinition = {
       cheapestPaidUsdMonthly: 27,
       sourceUrl: 'https://www.xero.com/us/pricing-plans/',
       checkedAt: CHECKED,
+      notes: 'Promo price ($2.70/mo for first 6 months) ends Nov 30, 2026 per pricing page at check.',
     },
     {
       name: 'Stripe Invoicing',
@@ -369,11 +373,12 @@ export const freeInvoiceContractToolsCostStudy: StudyDefinition = {
       eSignNote: 'Native Docs is not a dedicated e-sign product; Workspace/eSignature add-ons may apply separately (not priced on Docs alone).',
       pdfExport: 'yes',
       contractsFreeVsPaid: 'You can draft contract/invoice text free in Docs; no vendor contract pack priced on Docs itself.',
-      cheapestPaid: 'Google Workspace Business Starter commonly listed around low tens of USD/user/mo (confirm on workspace.google.com/pricing for your region); Docs file editing itself stays free on personal accounts.',
+      cheapestPaid:
+        'Google Workspace Business Starter $7/user/mo on an annual plan (workspace.google.com/pricing at check); Docs file editing itself stays free on personal accounts.',
       cheapestPaidUsdMonthly: 0,
       sourceUrl: 'https://workspace.google.com/products/docs/',
       checkedAt: CHECKED,
-      notes: 'Treated as template DIY, not SaaS invoicing. Workspace seat prices vary; DIY Docs path is $0.',
+      notes: 'Treated as template DIY, not SaaS invoicing. DIY Docs path is $0; Workspace Business Starter listed at $7/user/mo annual.',
     },
   ],
   faqs: [
@@ -385,7 +390,7 @@ export const freeInvoiceContractToolsCostStudy: StudyDefinition = {
     {
       question: 'What is the cheapest paid invoice or contract app in this set?',
       answer:
-        'Among seat/subscription products with a clear monthly (or annual-equivalent) price, Invoice Simple’s Essentials promo (~$4.89/mo) and Joist Basics (~$7.50/mo annual promo) were the lowest entry paid tiers we recorded. Stripe Invoicing has no seat fee but charges 0.4%+ per paid invoice. Client CRMs (HoneyBook, Bonsai Essentials, Dubsado) generally start closer to $18–$28/mo.',
+        'Among seat/subscription products with a clear monthly (or annual-equivalent) price, Invoice Simple’s Essentials promo (~$4.89/mo) and Joist Basics (~$7.50/mo holiday promo on monthly; list $10/mo) were the lowest entry paid tiers we recorded. Stripe Invoicing has no seat fee but charges 0.4%+ per paid invoice. Client CRMs (HoneyBook Starter $18/mo annual, Bonsai Essentials, Dubsado) generally start closer to $18–$28/mo.',
     },
     {
       question: 'Which free tiers still print vendor branding?',
@@ -432,6 +437,7 @@ export const freeInvoiceContractToolsCostStudy: StudyDefinition = {
       checkedAt: CHECKED,
     },
     { label: 'Google Docs product page', url: 'https://workspace.google.com/products/docs/', checkedAt: CHECKED },
+    { label: 'Google Workspace pricing', url: 'https://workspace.google.com/pricing', checkedAt: CHECKED },
     { label: 'Docuklin home', url: '/', checkedAt: CHECKED },
   ],
 };

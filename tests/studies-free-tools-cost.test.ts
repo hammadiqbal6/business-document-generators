@@ -48,4 +48,26 @@ describe('free invoice/contract tools cost study', () => {
     expect(row?.signupRequired).toBe('no');
     expect(row?.freeBrandingOrWatermark.toLowerCase()).toMatch(/no .*watermark|no docuklin watermark/);
   });
+
+  it('keeps Nov 29 2026 re-verified pricing facts', () => {
+    expect(study.updatedAt).toBe('2026-11-29');
+    const honey = study.tools.find((t) => t.name === 'HoneyBook');
+    expect(honey?.cheapestPaidUsdMonthly).toBe(18);
+    expect(honey?.cheapestPaid).toMatch(/\$18\/mo billed yearly/);
+    expect(honey?.cheapestPaid).toMatch(/\$29\.50\/mo billed yearly/);
+    expect(honey?.cheapestPaid).not.toMatch(/\$29\/mo/);
+    expect(honey?.freeTierNote.toLowerCase()).not.toMatch(/30-day/);
+    const moxie = study.tools.find((t) => t.name === 'Moxie');
+    expect(moxie?.cheapestPaid).toMatch(/\$12\/mo on monthly/);
+    expect(moxie?.cheapestPaid).not.toMatch(/\$19\/mo/);
+    const joist = study.tools.find((t) => t.name === 'Joist');
+    expect(joist?.cheapestPaid).toMatch(/list \$10\/mo/);
+    expect(joist?.cheapestPaid).toMatch(/\$7\.50\/mo/);
+    expect(joist?.cheapestPaid).not.toMatch(/\$12/);
+    const google = study.tools.find((t) => t.name === 'Google Docs / Drive templates');
+    expect(google?.cheapestPaid).toMatch(/\$7\/user\/mo/);
+    expect(google?.cheapestPaid).not.toMatch(/low tens/);
+    const xero = study.tools.find((t) => t.name === 'Xero');
+    expect(xero?.notes).toMatch(/Nov 30, 2026/);
+  });
 });
