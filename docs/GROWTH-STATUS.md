@@ -30,11 +30,14 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
-- **2026-11-29 — Free invoice/contract tools cost study (this PR):**
+- **2026-11-29 — Study pricing re-verification (this PR):**
+  - Corrected `/studies/free-invoice-contract-tools-cost/` from attached Nov 29 2026 re-verification CSV (no live competitor fetches in this PR): HoneyBook Starter $18/mo yearly / $36 monthly, Essentials $29.50 yearly / $59 monthly; softened free-trial length (not stated on pricing page); Moxie Starter monthly $12 (annual $10/$120 unchanged); Joist Basics list $10/mo monthly with temporary $7.50 holiday promo (removed $12 figure); Google Workspace Business Starter $7/user/mo annual; Xero note that promo ends Nov 30 2026. Last verified / `updatedAt` remains **2026-11-29**. Vitest asserts these facts.
+  - IndexNow / GSC Request indexing: post-deploy only (not run in this PR).
+- **2026-11-29 — Free invoice/contract tools cost study (merged #60):**
   - New indexable study `/studies/free-invoice-contract-tools-cost/` (+ `/studies/` index): original 20-tool pricing snapshot from live public pages (check date 2026-11-29), sortable comparison table, key findings with counts, methodology, cite-this block (canonical docuklin.com URL), embeddable chart SVG under `/studies/…-chart.svg`, FAQ, Article + Dataset + FAQPage + BreadcrumbList JSON-LD.
   - Discovery: KEYWORD-MAP, `expected-sitemap-paths` + `content-dates` lastmod, llms.txt / llms-full question maps + Studies section, footer Company link, methodology changelog, inbound link from `/guides/invoice-vs-estimate/`, Vitest coverage.
   - Rules/skills followed: AGENTS.md §4–5/8, add-seo-page, content-quality, legal-disclaimers (fair competitor facts; no defamation), page-seo/seo-guardrails, pre-merge-seo-aeo-checklist, WRITING-GUIDE voice.
-  - IndexNow / GSC Request indexing: post-deploy only (not run in this PR).
+  - IndexNow / GSC Request indexing: post-deploy only (not run in study PR).
 - **2026-11-29 — Growth SEO + analytics events (earlier PR):**
   - **Analytics:** `tool_copy_share_link` and `tool_share_email` via existing `trackEvent` helper; Copy share link + Email share link buttons on generators; PDF/DOCX export events unchanged (already fire after successful export).
   - **Suggested GA4 key events (admin only):** `tool_export_pdf`, `tool_export_docx`, `tool_convert_to_invoice`, `tool_copy_share_link`, `tool_share_email`, `embed_snippet_copied` (also keep `tool_opened` for funnel, usually not a key event).
@@ -169,7 +172,7 @@ In-repo and confirmed off-repo completions.
 
 Prioritized open work. Owner-confirmed gaps preferred over guesses.
 
-1. **After merge/deploy of the free-tools cost study PR:** run IndexNow (`npm run indexnow` / Workers Builds) — do not change the key; then GSC URL Inspection → Request indexing for `/studies/free-invoice-contract-tools-cost/` and `/studies/`. Re-check study rows if vendors change promo pricing.
+1. **After merge/deploy of the study pricing correction (+ #60 if not done):** run IndexNow (`npm run indexnow` / Workers Builds) — do not change the key; then GSC URL Inspection → Request indexing for `/studies/free-invoice-contract-tools-cost/` and `/studies/`. Re-check Xero after Nov 30 2026 promo end; Joist holiday promo may expire.
 1a. **After merge/deploy of growth SEO/analytics PR (if not done):** IndexNow + GSC for new/changed tool/guide URLs (handyman/pressure-washing/cleaning estimates, construction estimate, quote-estimate, videography, contractor invoice, ICA, videography clauses, WO vs PO). Mark suggested GA4 key events in GA4 admin.
 1b. **After merge/deploy of sitemap/SEO (#58) if not done:** IndexNow + GSC for `/tools/quote-estimate-generator/`; also `/tools/videography-contract/` and `/guides/wedding-videography-contract/` if not done after #57.
 1c. **After merge/deploy of earlier variant PR (if not done):** IndexNow + GSC Request indexing for new tools (`wedding-videography-contract-template`, `video-production-contract`, `landscaping-estimate`, `flooring-estimate`) and substantially thickened pages. Confirm cookies/privacy/terms stay noindex and out of sitemap; embeds/404 stay intentional noindex.

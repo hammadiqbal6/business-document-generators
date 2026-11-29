@@ -165,7 +165,8 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Done (as of 2026-11-29)
 
-- **Original data study (this PR):** `/studies/free-invoice-contract-tools-cost/` — “What free invoice, estimate and contract tools really cost in 2026.” Manual check of **20** public pricing/product pages (2026-11-29): free tier, signup, caps, branding, e-sign, PDF, contracts free vs paid, cheapest paid; sortable table; methodology; cite block; embeddable chart SVG; FAQ + Article/Dataset/FAQPage JSON-LD. Wired `/studies/` index, sitemap expected paths + lastmod, KEYWORD-MAP, llms/llms-full, footer, methodology changelog, inbound from invoice-vs-estimate. Vitest `tests/studies-free-tools-cost.test.ts`. IndexNow post-deploy only.
+- **Study pricing re-verification (this PR):** Corrected `/studies/free-invoice-contract-tools-cost/` rows from Nov 29 2026 CSV re-check — HoneyBook Starter/Essentials annual vs monthly, softened trial wording; Moxie monthly $12; Joist $7.50 holiday monthly promo (list $10, no $12); Google Workspace Business Starter $7/user/mo annual; Xero promo ends Nov 30 2026. Check date remains 2026-11-29. Vitest asserts corrected facts.
+- **Original data study (merged #60):** `/studies/free-invoice-contract-tools-cost/` — “What free invoice, estimate and contract tools really cost in 2026.” Manual check of **20** public pricing/product pages (2026-11-29): free tier, signup, caps, branding, e-sign, PDF, contracts free vs paid, cheapest paid; sortable table; methodology; cite block; embeddable chart SVG; FAQ + Article/Dataset/FAQPage JSON-LD. Wired `/studies/` index, sitemap expected paths + lastmod, KEYWORD-MAP, llms/llms-full, footer, methodology changelog, inbound from invoice-vs-estimate. Vitest `tests/studies-free-tools-cost.test.ts`. IndexNow post-deploy only.
 - **Growth SEO / analytics (earlier same-day PR):** GA4 events `tool_copy_share_link` + `tool_share_email`; flagship tool/guide strengthening; trade presets handyman/pressure-washing/cleaning estimate; tool count 30 → 33. Suggested GA4 **key events** (admin): `tool_export_pdf`, `tool_export_docx`, `tool_convert_to_invoice`, `tool_copy_share_link`, `tool_share_email`, `embed_snippet_copied`.
 
 ### Done (as of 2026-11-27)
@@ -210,7 +211,8 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Remaining
 
-- After merge/deploy of this growth PR: IndexNow (key unchanged) + GSC Request indexing for new trade presets, retargeted flagship/near-page-1 URLs, and thickened videography/WO-vs-PO pages. Mark suggested GA4 key events in admin.
+- After merge/deploy of this study pricing correction (+ #60 if needed): IndexNow (key unchanged) + GSC Request indexing for `/studies/free-invoice-contract-tools-cost/` and `/studies/`. Re-check Xero after Nov 30 2026 promo end; Joist holiday promo may expire.
+- After merge/deploy of growth SEO/analytics PR if not done: IndexNow + GSC for new trade presets, retargeted flagship/near-page-1 URLs, and thickened videography/WO-vs-PO pages. Mark suggested GA4 key events in admin.
 - After merge/deploy of sitemap/SEO (#58) if not done: IndexNow + GSC for `/tools/quote-estimate-generator/`. Also `/tools/videography-contract/` + `/guides/wedding-videography-contract/` if not done after #57.
 - After merge/deploy of geo-consent (#56): confirm GA4 Realtime counts non-EEA visits.
 - Owner: set `PUBLIC_AUTHOR_SAME_AS` / `PUBLIC_ORG_SAME_AS` / `PUBLIC_TWITTER_HANDLE` / longer `PUBLIC_AUTHOR_BIO` when LinkedIn/X profiles exist (defaults already include GitHub + Reddit).
