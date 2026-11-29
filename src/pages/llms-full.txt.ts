@@ -98,6 +98,8 @@ export const GET: APIRoute = () => {
     `- Independent contractor agreement contract? → ${origin}/tools/independent-contractor-agreement/`,
     `- Work order vs purchase order? → ${origin}/guides/work-order-vs-purchase-order-vs-invoice/`,
     `- Videography walk-away, raw footage, or music licensing clauses? → ${origin}/guides/videography-contract-clauses/`,
+    `- What do free invoice, estimate, and contract tools really cost in 2026? → ${origin}/studies/free-invoice-contract-tools-cost/`,
+    `- Which free invoice apps still add branding or document caps? → ${origin}/studies/free-invoice-contract-tools-cost/`,
   ];
 
   const citedFigures = [
@@ -108,6 +110,7 @@ export const GET: APIRoute = () => {
     '- Deposit % and 30/40/30 milestone splits on Docuklin pages are working patterns in examples, not official federal rules.',
     '- FTC small-business scams PDF (July 2023): verify invoices before paying; watch fake invoices and unordered merchandise.',
     '- 16 CFR Part 255: disclose material connections clearly for endorsements and sponsor reads.',
+    '- Docuklin study 2026-11-29 (20 tools): 11 forever-free document paths; QuickBooks Free 2 invoices/mo (unless Payments); PandaDoc Free 5 docs/mo; Zoho Invoice 500 invoices/year + Powered by branding; Wave Starter keeps footer branding until Pro.',
   ];
 
   const body = [
@@ -134,6 +137,10 @@ export const GET: APIRoute = () => {
     ...guideBlocks.flatMap((b) => [b, '']),
     '## Hubs',
     ...hubLines,
+    '',
+    '## Studies',
+    `- [Studies index](${origin}/studies/)`,
+    `- [What free invoice, estimate and contract tools really cost (2026)](${origin}/studies/free-invoice-contract-tools-cost/)`,
     '',
     '## Policies',
     `- [About](${origin}/about/)`,

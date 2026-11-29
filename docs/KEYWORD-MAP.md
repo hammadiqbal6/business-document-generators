@@ -65,6 +65,8 @@
 | `/guides/how-to-price-a-job/` | how to price a job | job markup, labor materials markup | quote-estimate-generator, construction-estimate-template |
 | `/guides/what-to-include-in-a-service-agreement/` | what to include in a service agreement | service agreement checklist | service-agreement-template |
 | `/guides/service-agreement-vs-contract/` | service agreement vs contract | is a service agreement a contract | service-agreement-template, independent-contractor-agreement |
+| `/studies/` | document tool studies | original pricing research, invoice software comparison | hub for data studies |
+| `/studies/free-invoice-contract-tools-cost/` | free invoice tools cost | free invoice generator cost, free estimate software branding, contract tool pricing 2026 | original data study; not a generator |
 
 Retired (301): `/guides/how-to-create-a-contractor-estimate/` → `/guides/construction-estimate-that-wins-jobs/` (Word/Docs + bid-vs-estimate content folded into construction guide).
 

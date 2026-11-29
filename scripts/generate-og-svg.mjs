@@ -234,6 +234,23 @@ fs.writeFileSync(
   path.join(outDir, 'home.svg'),
   svgFor('Invoice, estimate & contract templates', brandEyebrow),
 );
+
+const studiesDir = path.join(root, 'src/data/studies');
+let studyCount = 0;
+if (fs.existsSync(studiesDir)) {
+  for (const file of fs.readdirSync(studiesDir)) {
+    if (!file.endsWith('.ts') || file === 'index.ts' || file === 'types.ts') continue;
+    const body = fs.readFileSync(path.join(studiesDir, file), 'utf8');
+    const slug = body.match(/slug:\s*['"]([^'"]+)['"]/)?.[1];
+    const title = body.match(/title:\s*['"]([^'"]+)['"]/)?.[1];
+    if (slug && title) {
+      fs.writeFileSync(path.join(outDir, `study-${slug}.svg`), svgFor(title, 'DATA STUDY'));
+      studyCount += 1;
+    }
+  }
+}
+fs.writeFileSync(path.join(outDir, 'studies.svg'), svgFor('Original document tool studies', 'STUDIES'));
+
 fs.writeFileSync(path.join(root, 'public/og-default.svg'), defaultOgSvg());
 writeWebManifest();
 
@@ -298,7 +315,7 @@ async function rasterizeOgPngs() {
 }
 
 console.log(
-  `OG SVGs: ${toolPairs.length} tools, ${guidePairs.length} guides, ${hubs.length} hubs → ${outDir} (${siteName})`,
+  `OG SVGs: ${toolPairs.length} tools, ${guidePairs.length} guides, ${hubs.length} hubs, ${studyCount} studies → ${outDir} (${siteName})`,
 );
 
 await rasterizeOgPngs();

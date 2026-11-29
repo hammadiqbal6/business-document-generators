@@ -34,6 +34,7 @@ export const STATIC_INDEXABLE_PATHS = [
   '/about/',
   '/contact/',
   '/methodology/',
+  '/studies/',
   '/hubs/estimates-invoices/',
   '/hubs/contracts/',
   '/hubs/forms/',
@@ -92,15 +93,37 @@ export function expectedIndexablePaths() {
     ]),
   ].filter((s) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s));
 
+  const studiesSrc = fs.readFileSync(path.join(root, 'src/data/studies/index.ts'), 'utf8');
+  // Study slugs come from dedicated study modules imported by index; also read the studies folder.
+  /** @type {string[]} */
+  const studySlugs = [];
+  const studiesDir = path.join(root, 'src/data/studies');
+  for (const file of fs.readdirSync(studiesDir)) {
+    if (!file.endsWith('.ts') || file === 'index.ts' || file === 'types.ts') continue;
+    const body = fs.readFileSync(path.join(studiesDir, file), 'utf8');
+    const m = body.match(/slug:\s*['"]([^'"]+)['"]/);
+    if (m && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(m[1]) && !studySlugs.includes(m[1])) {
+      studySlugs.push(m[1]);
+    }
+  }
+  // Fallback: any kebab slug string in index import graph text
+  for (const slug of extractSlugs(studiesSrc)) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) continue;
+    if (slug === 'string') continue;
+    if (!studySlugs.includes(slug)) studySlugs.push(slug);
+  }
+
   /** @type {string[]} */
   const paths = [...STATIC_INDEXABLE_PATHS];
   for (const slug of toolSlugs) paths.push(`/tools/${slug}/`);
   for (const slug of cleanedGuides) paths.push(`/guides/${slug}/`);
+  for (const slug of studySlugs) paths.push(`/studies/${slug}/`);
 
   return {
     paths: [...new Set(paths)].sort(),
     toolSlugs: [...toolSlugs].sort(),
     guideSlugs: [...cleanedGuides].sort(),
+    studySlugs: [...studySlugs].sort(),
   };
 }
 

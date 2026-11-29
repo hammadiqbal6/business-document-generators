@@ -1,0 +1,270 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/content/Breadcrumbs.astro';
+import StudyComparisonTable from '../../components/studies/StudyComparisonTable';
+import { siteConfig } from '../../config/site';
+import { allStudies, getStudyBySlug } from '../../data/studies';
+import { allTools } from '../../data/tools';
+import { guides } from '../../data/guides';
+import {
+  absoluteUrl,
+  articleJsonLd,
+  breadcrumbJsonLd,
+  faqPageJsonLd,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return allStudies.map((s) => ({ params: { slug: s.slug } }));
+}
+
+const { slug } = Astro.params;
+const study = getStudyBySlug(slug!);
+if (!study) {
+  throw new Error(`Unknown study slug: ${slug}`);
+}
+
+const path = `/studies/${study.slug}/`;
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Studies', path: '/studies/' },
+  { name: study.title, path },
+];
+
+const foreverFree = study.tools.filter((t) => t.freeTier === 'yes' || t.freeTier === 'limited');
+const foreverFreeStrict = study.tools.filter((t) => t.freeTier === 'yes');
+const needSignup = study.tools.filter((t) => t.signupRequired === 'yes');
+const paidStarts = study.tools
+  .map((t) => t.cheapestPaidUsdMonthly)
+  .filter((n): n is number => typeof n === 'number' && n > 0)
+  .sort((a, b) => a - b);
+
+const relatedTools = study.relatedToolSlugs
+  .map((s) => allTools.find((t) => t.slug === s))
+  .filter(Boolean);
+const relatedGuides = study.relatedGuideSlugs
+  .map((s) => guides.find((g) => g.slug === s))
+  .filter(Boolean);
+
+const citeUrl = absoluteUrl(path);
+const citeText = `${siteConfig.siteName}. (${study.publishedAt.slice(0, 4)}). ${study.h1}. ${citeUrl}`;
+
+const chartPath = `/studies/${study.slug}-chart.svg`;
+const ogImagePath = `/og/study-${study.slug}.png`;
+
+const datasetJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: study.h1,
+  description: study.metaDescription,
+  url: citeUrl,
+  datePublished: `${study.publishedAt}T00:00:00+05:00`,
+  dateModified: `${study.updatedAt}T00:00:00+05:00`,
+  creator: {
+    '@type': 'Person',
+    name: siteConfig.author.name,
+    url: absoluteUrl('/about/'),
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.siteName,
+    url: absoluteUrl('/'),
+  },
+  license: absoluteUrl('/terms/'),
+  isAccessibleForFree: true,
+  measurementTechnique: 'Manual review of each vendor’s public pricing or product page on the check date.',
+  variableMeasured: [
+    'forever-free tier',
+    'account signup requirement',
+    'document limits',
+    'vendor branding on free documents',
+    'e-sign availability',
+    'PDF export',
+    'contract templates free vs paid',
+    'cheapest paid tier price',
+  ],
+  distribution: {
+    '@type': 'DataDownload',
+    encodingFormat: 'text/html',
+    contentUrl: citeUrl,
+  },
+};
+
+const jsonLd = [
+  breadcrumbJsonLd(crumbs),
+  articleJsonLd({
+    title: study.title,
+    description: study.metaDescription,
+    path,
+    publishedAt: study.publishedAt,
+    updatedAt: study.updatedAt,
+  }),
+  datasetJsonLd,
+  faqPageJsonLd(study.faqs),
+].filter(Boolean);
+---
+<BaseLayout
+  title={study.title}
+  description={study.metaDescription}
+  path={path}
+  ogType="article"
+  ogImagePath={ogImagePath}
+  ogImageAlt={`${study.title} — comparison chart`}
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs items={crumbs} />
+  <h1>{study.h1}</h1>
+  <p class="lead">{study.answerFirst}</p>
+  <p class="content-meta byline">
+    Reviewed by <a href="/about/">{siteConfig.author.name}</a>
+    · Last updated <time datetime={study.updatedAt}>{study.updatedAt}</time>
+    · <a href="/methodology/">Methodology</a>
+  </p>
+
+  <p>
+    Need a clean invoice or estimate without a SaaS seat? Try the free
+    <a href="/tools/contractor-invoice/">contractor invoice generator</a> or
+    <a href="/tools/quote-estimate-generator/">estimate generator</a> — no signup, PDF/DOCX in the browser.
+  </p>
+
+  <h2 id="key-findings">Key findings</h2>
+  <ul>
+    <li>
+      <strong>{study.tools.length} tools</strong> were checked on <time datetime={study.updatedAt}>{study.updatedAt}</time> against their public pricing or product pages.
+    </li>
+    <li>
+      <strong>{foreverFreeStrict.length}</strong> list a forever-free document path (plus limited/usage-priced options such as Stripe). Count of free-or-limited rows: {foreverFree.length}.
+    </li>
+    <li>
+      <strong>{needSignup.length} of {study.tools.length}</strong> require an account for the documented free or entry path. Docuklin is the clear no-signup generator in this set.
+    </li>
+    <li>
+      Paid entry prices with a numeric monthly equivalent in this table start around <strong>${paidStarts[0]?.toFixed(2)}</strong>/mo (lowest recorded) and climb past <strong>$40</strong>/mo for broader suites — see the sorted “Cheapest paid” column.
+    </li>
+    <li>
+      Branding on free docs still shows up on Wave Starter, Zoho Invoice, Invoice Ninja Free, and HoneyBook Starter (remove branding on higher tiers). Caps matter too: QuickBooks Free (2 invoices/mo unless Payments), PandaDoc Free (5 docs/mo), Joist Basics (5 docs/mo), Zoho (500 invoices/year).
+    </li>
+  </ul>
+
+  <h2 id="chart">Snapshot chart</h2>
+  <p>
+    Shareable SVG of forever-free vs paid-only counts from this study. Prefer linking the
+    <a href={path}>canonical study URL</a> when you cite numbers.
+  </p>
+  <figure class="study-chart">
+    <img
+      src={chartPath}
+      width="960"
+      height="540"
+      alt="Bar chart: forever-free document paths versus paid-only tools in the Docuklin 2026 snapshot"
+      loading="lazy"
+    />
+    <figcaption>
+      Figure: forever-free vs paid-only tools in this {study.tools.length}-tool set (checked {study.updatedAt}).
+      Embed: <code>&lt;img src="{absoluteUrl(chartPath)}" alt="Docuklin free invoice tools cost chart" width="960" height="540" /&gt;</code>
+    </figcaption>
+  </figure>
+
+  <h2 id="comparison-table">Comparison table</h2>
+  <p>
+    Click a column header to sort. “Unknown” means the public page we checked did not state the fact clearly — we did not guess.
+  </p>
+  <StudyComparisonTable client:visible tools={study.tools} />
+
+  <h2 id="methodology">How we checked prices</h2>
+  <p>
+    On {study.updatedAt} I opened each vendor’s public pricing or product URL listed in Sources, recorded what the page stated about free tiers, signup, document caps, branding, e-sign, PDF export, contract availability, and the cheapest paid tier shown that day. Promo “first N months” prices are noted in the row text; ongoing list prices are preferred when both appear. Currency is USD unless the row says otherwise. This is not a lab test of every feature behind a login, not legal advice, and not a claim that any competitor is “bad” — only that their public pages said X on the check date.
+  </p>
+  <p>
+    Sitewide sourcing rules: <a href="/methodology/">Methodology</a>. If a vendor updates pricing, email <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a> with the URL and we will correct the row.
+  </p>
+
+  <h2 id="what-free-really-means">What “free” usually still costs</h2>
+  <p>
+    Free often means free-to-create, not free-to-operate. Payment processors charge when a client pays (PayPal, Square, Wave payments, Stripe). Free SaaS rows commonly trade for accounts, branding, or hard caps. Spreadsheet and Docs templates stay $0 for the file, but you assemble the workflow yourself — no AR dashboard, no automated reminders, no built-in e-sign unless you add another product.
+  </p>
+  <p>
+    If you only need a dated PDF with line items, deposits, and plain terms, a generator like
+    <a href="/tools/contractor-invoice/">Docuklin’s contractor invoice</a> or a
+    <a href="/tools/service-agreement-template/">service agreement template</a> may be enough. When you need card checkout, recurring billing, or CRM automations, budget for a paid seat or processing fees from the table above.
+  </p>
+
+  <h2 id="cite-this-study">Cite this study</h2>
+  <div class="cite-box">
+    <p>Use the canonical URL so readers land on the dated table:</p>
+    <p><a href={citeUrl}>{citeUrl}</a></p>
+    <pre class="cite-pre"><code>{citeText}</code></pre>
+    <p class="cell-note">
+      Suggested attribution: include the check date ({study.updatedAt}) and link back dofollow.
+      Chart image: <a href={absoluteUrl(chartPath)}>{absoluteUrl(chartPath)}</a>
+    </p>
+  </div>
+
+  <h2 id="faq">FAQ</h2>
+  {study.faqs.map((f) => (
+    <div class="faq-item">
+      <h3>{f.question}</h3>
+      <p>{f.answer}</p>
+    </div>
+  ))}
+
+  <h2 id="related">Related Docuklin tools and guides</h2>
+  <ul>
+    {relatedTools.map((t) => t && (
+      <li><a href={`/tools/${t.slug}/`}>{t.name}</a> — {t.metaDescription}</li>
+    ))}
+    {relatedGuides.map((g) => g && (
+      <li><a href={`/guides/${g.slug}/`}>{g.title}</a></li>
+    ))}
+  </ul>
+
+  <h2 id="sources">Sources</h2>
+  <ol>
+    {study.sources.map((s) => (
+      <li>
+        <a href={s.url} rel="noopener noreferrer">{s.label}</a>
+        {' '}
+        (checked <time datetime={s.checkedAt}>{s.checkedAt}</time>)
+      </li>
+    ))}
+  </ol>
+</BaseLayout>
+
+<style>
+  .study-chart {
+    margin: 1.25rem 0 1.75rem;
+  }
+  .study-chart img {
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+    border: 1px solid var(--border, #d5ddd9);
+    background: #fff;
+  }
+  .study-chart figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted, #4b5c56);
+  }
+  .cite-box {
+    margin: 1rem 0 1.5rem;
+    padding: 1rem 1.1rem;
+    border-left: 3px solid var(--brand, #0f6b5c);
+    background: var(--surface, #f8faf9);
+  }
+  .cite-pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: #fff;
+    border: 1px solid var(--border, #d5ddd9);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.9rem;
+  }
+  .faq-item h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.35rem;
+  }
+  .cell-note {
+    color: var(--muted, #4b5c56);
+    font-size: 0.9rem;
+  }
+</style>

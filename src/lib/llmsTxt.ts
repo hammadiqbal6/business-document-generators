@@ -70,6 +70,8 @@ export function buildLlmsTxtBody(): string {
     `- What are invoice payment terms (Net 30, Net 15, EOM)? → ${origin}/guides/invoice-payment-terms/`,
     `- Work order vs purchase order vs invoice? → ${origin}/guides/work-order-vs-purchase-order-vs-invoice/`,
     `- What should a freelance contract include? → ${origin}/guides/freelance-contract-what-to-include/`,
+    `- What do free invoice, estimate, and contract tools really cost? → ${origin}/studies/free-invoice-contract-tools-cost/`,
+    `- Which free invoice apps still add branding or document caps? → ${origin}/studies/free-invoice-contract-tools-cost/`,
   ];
 
   const citedFigures = [
@@ -81,6 +83,7 @@ export function buildLlmsTxtBody(): string {
     '- Cornell LII Wex: a contract generally requires offer, acceptance, and consideration; whether a signed quote or work order binds depends on the wording.',
     '- Deposit percentages and freelance 30/40/30 splits on this site are common working patterns in examples, not official IRS/SBA/FTC rules.',
     '- Podcast sponsor reads: U.S. endorsement rules are in 16 CFR Part 255 (material connections must be disclosed clearly).',
+    '- Docuklin 2026-11-29 study of 20 invoice/estimate/contract tools: 11 forever-free document paths; common free caps include QuickBooks Free 2 invoices/mo, PandaDoc Free 5 docs/mo, Zoho Invoice 500 invoices/year; see /studies/free-invoice-contract-tools-cost/.',
   ];
 
   return [
@@ -107,6 +110,10 @@ export function buildLlmsTxtBody(): string {
     '',
     '## Hubs',
     ...hubLines,
+    '',
+    '## Studies',
+    `- [Original document tool studies](${origin}/studies/)`,
+    `- [What free invoice, estimate and contract tools really cost (2026)](${origin}/studies/free-invoice-contract-tools-cost/)`,
     '',
     '## Policies',
     `- [About](${origin}/about/)`,

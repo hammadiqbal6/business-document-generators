@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Free vs paid invoice and contract tools (Docuklin 2026)</title>
+  <desc id="desc">Bar chart of 20 tools checked 2026-11-29: 11 forever-free paths, 1 usage-priced limited free, 8 paid-only after trial.</desc>
+  <rect width="960" height="540" fill="#f8faf9"/>
+  <text x="48" y="52" fill="#0a4a40" font-family="Georgia, serif" font-size="28" font-weight="700">What free invoice tools really cost (2026)</text>
+  <text x="48" y="84" fill="#4b5c56" font-family="system-ui, sans-serif" font-size="16">Docuklin original snapshot · 20 tools · checked 2026-11-29 · /studies/free-invoice-contract-tools-cost/</text>
+
+  <!-- axes -->
+  <line x1="120" y1="140" x2="120" y2="430" stroke="#9aaba4" stroke-width="2"/>
+  <line x1="120" y1="430" x2="880" y2="430" stroke="#9aaba4" stroke-width="2"/>
+
+  <!-- y ticks 0..12 -->
+  <text x="108" y="434" text-anchor="end" fill="#4b5c56" font-family="system-ui, sans-serif" font-size="13">0</text>
+  <text x="108" y="334" text-anchor="end" fill="#4b5c56" font-family="system-ui, sans-serif" font-size="13">4</text>
+  <text x="108" y="234" text-anchor="end" fill="#4b5c56" font-family="system-ui, sans-serif" font-size="13">8</text>
+  <text x="108" y="154" text-anchor="end" fill="#4b5c56" font-family="system-ui, sans-serif" font-size="13">12</text>
+  <line x1="120" y1="330" x2="880" y2="330" stroke="#e2e8e5" stroke-width="1"/>
+  <line x1="120" y1="230" x2="880" y2="230" stroke="#e2e8e5" stroke-width="1"/>
+  <line x1="120" y1="150" x2="880" y2="150" stroke="#e2e8e5" stroke-width="1"/>
+
+  <!-- bars: scale 25px per count; max 12 → 300px -->
+  <!-- forever-free 11 → 275 -->
+  <rect x="200" y="155" width="140" height="275" fill="#0f6b5c"/>
+  <text x="270" y="145" text-anchor="middle" fill="#0a4a40" font-family="system-ui, sans-serif" font-size="18" font-weight="700">11</text>
+  <text x="270" y="458" text-anchor="middle" fill="#243530" font-family="system-ui, sans-serif" font-size="14">Forever-free</text>
+  <text x="270" y="478" text-anchor="middle" fill="#4b5c56" font-family="system-ui, sans-serif" font-size="12">document path</text>
+
+  <!-- limited 1 → 25 -->
+  <rect x="410" y="405" width="140" height="25" fill="#2a9d8f"/>
+  <text x="480" y="395" text-anchor="middle" fill="#0a4a40" font-family="system-ui, sans-serif" font-size="18" font-weight="700">1</text>
+  <text x="480" y="458" text-anchor="middle" fill="#243530" font-family="system-ui, sans-serif" font-size="14">Usage-priced</text>
+  <text x="480" y="478" text-anchor="middle" fill="#4b5c56" font-family="system-ui, sans-serif" font-size="12">no seat fee</text>
+
+  <!-- paid-only 8 → 200 -->
+  <rect x="620" y="230" width="140" height="200" fill="#c45c26"/>
+  <text x="690" y="220" text-anchor="middle" fill="#0a4a40" font-family="system-ui, sans-serif" font-size="18" font-weight="700">8</text>
+  <text x="690" y="458" text-anchor="middle" fill="#243530" font-family="system-ui, sans-serif" font-size="14">Paid-only</text>
+  <text x="690" y="478" text-anchor="middle" fill="#4b5c56" font-family="system-ui, sans-serif" font-size="12">after trial</text>
+
+  <text x="48" y="520" fill="#4b5c56" font-family="system-ui, sans-serif" font-size="13">Source: public vendor pricing pages · Cite: /studies/free-invoice-contract-tools-cost/</text>
+</svg>
