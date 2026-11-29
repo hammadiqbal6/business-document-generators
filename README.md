@@ -86,7 +86,8 @@ Every tool page has an **Embed this tool** section with a copy-paste iframe snip
 src/config/site.ts       # Owner placeholders (domain, AdSense, GA4)
 src/data/tools/          # Tool definitions + SEO content
 src/components/generators/
-src/pages/               # Routes, hubs, guides, trust pages
+src/pages/               # Routes, hubs, guides, studies, trust pages
+src/data/studies/        # Original data studies (pricing snapshots, etc.)
 docs/                    # DEPLOYMENT, SEO-GUIDE, ADSENSE, research
 scripts/audit/           # npm run audit
 ```
@@ -164,8 +165,8 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Done (as of 2026-11-29)
 
-- **Growth SEO / analytics (this PR):** GA4 events `tool_copy_share_link` + `tool_share_email` (Copy share link + Email share link on generators); export events unchanged. Strengthened flagship `/tools/quote-estimate-generator/`, `/tools/videography-contract/`, `/tools/contractor-invoice/` (what-to-include, next-step quote→invoice→receipt, no-signup messaging). Retargeted near-page-1: construction estimate generator, ICA contract, work order vs purchase order. New trade presets `/tools/handyman-estimate/`, `/tools/pressure-washing-estimate/`, `/tools/cleaning-estimate/`. Videography guide clauses for walk-away / raw footage / music. Guide CTAs → “Generate this document.” Wired KEYWORD-MAP, hubs, toolGuideMap, llms, Vitest. Tool count 30 → 33. IndexNow post-deploy only.
-- Suggested GA4 **key events** (mark in GA4 admin, not code): `tool_export_pdf`, `tool_export_docx`, `tool_convert_to_invoice`, `tool_copy_share_link`, `tool_share_email`, `embed_snippet_copied`.
+- **Original data study (this PR):** `/studies/free-invoice-contract-tools-cost/` — “What free invoice, estimate and contract tools really cost in 2026.” Manual check of **20** public pricing/product pages (2026-11-29): free tier, signup, caps, branding, e-sign, PDF, contracts free vs paid, cheapest paid; sortable table; methodology; cite block; embeddable chart SVG; FAQ + Article/Dataset/FAQPage JSON-LD. Wired `/studies/` index, sitemap expected paths + lastmod, KEYWORD-MAP, llms/llms-full, footer, methodology changelog, inbound from invoice-vs-estimate. Vitest `tests/studies-free-tools-cost.test.ts`. IndexNow post-deploy only.
+- **Growth SEO / analytics (earlier same-day PR):** GA4 events `tool_copy_share_link` + `tool_share_email`; flagship tool/guide strengthening; trade presets handyman/pressure-washing/cleaning estimate; tool count 30 → 33. Suggested GA4 **key events** (admin): `tool_export_pdf`, `tool_export_docx`, `tool_convert_to_invoice`, `tool_copy_share_link`, `tool_share_email`, `embed_snippet_copied`.
 
 ### Done (as of 2026-11-27)
 

@@ -62,6 +62,30 @@ export function buildPathLastmodMap() {
     if (iso) out.set(`/guides/${slug}/`, iso);
   }
 
+  const studiesDir = path.join(root, 'src/data/studies');
+  if (fs.existsSync(studiesDir)) {
+    let studiesIndexLastmod = null;
+    for (const file of fs.readdirSync(studiesDir)) {
+      if (!file.endsWith('.ts') || file === 'index.ts' || file === 'types.ts') continue;
+      const body = fs.readFileSync(path.join(studiesDir, file), 'utf8');
+      const slugMatch = body.match(/slug:\s*['"]([^'"]+)['"]/);
+      const updatedMatch = body.match(/updatedAt:\s*['"](\d{4}-\d{2}-\d{2})['"]/);
+      if (slugMatch && updatedMatch) {
+        const iso = toIsoDate(updatedMatch[1]);
+        if (iso) {
+          out.set(`/studies/${slugMatch[1]}/`, iso);
+          if (!studiesIndexLastmod || updatedMatch[1] > studiesIndexLastmod) {
+            studiesIndexLastmod = updatedMatch[1];
+          }
+        }
+      }
+    }
+    if (studiesIndexLastmod) {
+      const iso = toIsoDate(studiesIndexLastmod);
+      if (iso) out.set('/studies/', iso);
+    }
+  }
+
   // Static / index pages: use launchedAt (or omit later if unknown)
   const staticPaths = [
     '/',
@@ -70,6 +94,7 @@ export function buildPathLastmodMap() {
     '/about/',
     '/contact/',
     '/methodology/',
+    '/studies/',
     '/privacy/',
     '/terms/',
     '/cookies/',

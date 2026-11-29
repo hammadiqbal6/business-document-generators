@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/content/Breadcrumbs.astro';
+import { siteConfig } from '../../config/site';
+import { allStudies } from '../../data/studies';
+import { breadcrumbJsonLd, collectionPageJsonLd } from '../../lib/seo';
+
+const path = '/studies/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Studies', path },
+];
+const title = 'Original Document Tool Studies';
+const description =
+  'Original Docuklin data studies on invoice, estimate, and contract software: dated comparison tables with sources, not recycled listicles.';
+const jsonLd = [
+  breadcrumbJsonLd(crumbs),
+  collectionPageJsonLd({
+    name: title,
+    description,
+    path,
+    items: allStudies.map((s) => ({ name: s.title, path: `/studies/${s.slug}/` })),
+  }),
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  ogImagePath="/og/studies.png"
+  ogImageAlt="Original Docuklin document tool studies"
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs items={crumbs} />
+  <h1>Studies</h1>
+  <p class="lead">
+    Dated, source-linked comparisons of business document tools. Each study records what public pricing pages said on the check date — including unknowns.
+  </p>
+  <ul class="study-list">
+    {allStudies.map((s) => (
+      <li>
+        <a href={`/studies/${s.slug}/`}>{s.h1}</a>
+        <p>
+          Updated <time datetime={s.updatedAt}>{s.updatedAt}</time> · {s.tools.length} tools
+        </p>
+      </li>
+    ))}
+  </ul>
+  <p>
+    Built by <a href="/about/">{siteConfig.author.name}</a>. Process notes live on
+    <a href="/methodology/">Methodology</a>.
+  </p>
+</BaseLayout>
+
+<style>
+  .study-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 2rem;
+  }
+  .study-list li {
+    margin: 0 0 1.1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border, #d5ddd9);
+  }
+  .study-list p {
+    margin: 0.35rem 0 0;
+    color: var(--muted, #4b5c56);
+  }
+</style>

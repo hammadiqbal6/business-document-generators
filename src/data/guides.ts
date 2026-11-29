@@ -798,7 +798,7 @@ export const guides: Guide[] =
     "metaDescription": "Invoice vs estimate vs quote: what each document does, when to send it, and how to turn an accepted estimate into an invoice. Free templates.",
     "answerFirst": "An estimate or quote proposes price before work. An invoice requests payment for work done or due. Quotes are often treated as firmer fixed offers; estimates may leave more room for discovery. Keep matching line items when you convert an accepted offer into billing, and use separate document titles so AP never confuses an offer with a demand for payment.",
     "publishedAt": "2026-10-20",
-    "updatedAt": "2026-11-27",
+    "updatedAt": "2026-11-29",
     "legalNote": "This article is not legal or tax advice. Recordkeeping and tax rules vary by jurisdiction. Confirm requirements with a qualified professional for your situation.",
     "relatedToolSlugs": [
       "quote-estimate-generator",
@@ -844,7 +844,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "How do bookkeeping habits prevent client confusion?",
-        "body": "Name every room in scope.\n\nMixing estimate and invoice language on one PDF without a clear document type confuses clients and your own books, so use separate templates for selling and billing. Use /tools/quote-estimate-generator/ for offers and /tools/contractor-invoice/ for payment requests, and never email a screenshot of an estimate labeled as an invoice. Train staff never to email a screenshot of an estimate as an invoice.\n\nWrite it on the PDF so you're not renegotiating later.\n\nMobile photos lose line detail and look unprofessional when finance teams file vendor records. Teach clients that signed estimates authorize deposits while invoices trigger due dates in their accounting system. When a job spans months, send progress invoices that show contract total, billed to date, and retainage if applicable. Match memo lines to estimate sections so commercial AP clerks approve faster.\n\nName every room in scope.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
+        "body": "Name every room in scope.\n\nMixing estimate and invoice language on one PDF without a clear document type confuses clients and your own books, so use separate templates for selling and billing. Use /tools/quote-estimate-generator/ for offers and /tools/contractor-invoice/ for payment requests, and never email a screenshot of an estimate labeled as an invoice. Train staff never to email a screenshot of an estimate as an invoice.\n\nWrite it on the PDF so you're not renegotiating later.\n\nMobile photos lose line detail and look unprofessional when finance teams file vendor records. Teach clients that signed estimates authorize deposits while invoices trigger due dates in their accounting system. When a job spans months, send progress invoices that show contract total, billed to date, and retainage if applicable. Match memo lines to estimate sections so commercial AP clerks approve faster.\n\nIf you're picking SaaS invoicing next, our dated cost snapshot at /studies/free-invoice-contract-tools-cost/ records free-tier caps and branding from public pricing pages — useful before you promise a client a clean PDF.\n\nName every room in scope.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
       },
       {
         "heading": "What is the difference between an estimate and a quote?",
