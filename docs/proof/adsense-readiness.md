@@ -17,8 +17,7 @@ Generated: 2026-10-23T11:18:06.318Z UTC
 
 ## ads.txt
 ```
-# AdSense publisher line intentionally omitted until approval.
-# When approved, add: google.com, pub-YOUR_PUBLISHER_ID, DIRECT, f08c47fec0942fa0
+google.com, pub-9917549241084882, DIRECT, f08c47fec0942fa0
 ```
 
 ## CMP / consent banner

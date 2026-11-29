@@ -30,7 +30,13 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
-- **2026-11-29 — Study pricing re-verification (this PR):**
+- **2026-11-29 — Static ads.txt (this PR):**
+  - Committed `public/ads.txt` with exact seller line `google.com, pub-9917549241084882, DIRECT, f08c47fec0942fa0` (no BOM; single trailing newline).
+  - Removed `src/pages/ads.txt.ts` so `/ads.txt` is not build-env dependent and cannot collide with a static file. `src/lib/adsTxt.ts` now holds the expected-line constant for tests/audit only.
+  - AdSense audit always requires that line in `public/` + `dist/`; Vitest covers body/BOM; `_headers` adds `Cache-Control` for `/ads.txt`.
+  - Live probe before change: apex `/ads.txt` already 200 `text/plain` with the seller line when env was set; `www` 301 → apex (same path); AdsBot/Mediapartners UAs 200; `/ads.txt/` is 404 (FILE_EXT skips slash redirect — expected).
+  - Likely AdSense “ads.txt not found” cause: earlier builds without `PUBLIC_ADSENSE_PUBLISHER_ID` (or the pre–PR #18 comment-only static file) served no `google.com, …` seller line, so the crawler treated ads.txt as missing/unauthorized.
+- **2026-11-29 — Study pricing re-verification (earlier PR):**
   - Corrected `/studies/free-invoice-contract-tools-cost/` from attached Nov 29 2026 re-verification CSV (no live competitor fetches in this PR): HoneyBook Starter $18/mo yearly / $36 monthly, Essentials $29.50 yearly / $59 monthly; softened free-trial length (not stated on pricing page); Moxie Starter monthly $12 (annual $10/$120 unchanged); Joist Basics list $10/mo monthly with temporary $7.50 holiday promo (removed $12 figure); Google Workspace Business Starter $7/user/mo annual; Xero note that promo ends Nov 30 2026. Last verified / `updatedAt` remains **2026-11-29**. Vitest asserts these facts.
   - IndexNow / GSC Request indexing: post-deploy only (not run in this PR).
 - **2026-11-29 — Free invoice/contract tools cost study (merged #60):**
@@ -172,6 +178,7 @@ In-repo and confirmed off-repo completions.
 
 Prioritized open work. Owner-confirmed gaps preferred over guesses.
 
+0. **After merge/deploy of static ads.txt:** confirm AdSense “ads.txt not found” clears (allow crawler lag); keep Workers Builds `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882` for `adsbygoogle.js` (ads.txt no longer reads it).
 1. **After merge/deploy of the study pricing correction (+ #60 if not done):** run IndexNow (`npm run indexnow` / Workers Builds) — do not change the key; then GSC URL Inspection → Request indexing for `/studies/free-invoice-contract-tools-cost/` and `/studies/`. Re-check Xero after Nov 30 2026 promo end; Joist holiday promo may expire.
 1a. **After merge/deploy of growth SEO/analytics PR (if not done):** IndexNow + GSC for new/changed tool/guide URLs (handyman/pressure-washing/cleaning estimates, construction estimate, quote-estimate, videography, contractor invoice, ICA, videography clauses, WO vs PO). Mark suggested GA4 key events in GA4 admin.
 1b. **After merge/deploy of sitemap/SEO (#58) if not done:** IndexNow + GSC for `/tools/quote-estimate-generator/`; also `/tools/videography-contract/` and `/guides/wedding-videography-contract/` if not done after #57.
@@ -182,6 +189,6 @@ Prioritized open work. Owner-confirmed gaps preferred over guesses.
 5. **Backlinks / directory / embed outreach** — ongoing off-page; site still has essentially none beyond minor listings.
 6. **Reddit:** pause promo/launch posts until karma recovers.
 7. **Uneed re-review** / **TinyLaunch resubmit** after YardTally **2026-12-07** (owner).
-8. **AdSense** — status **Getting ready**; keep publishing.
+8. **AdSense** — status **Getting ready**; static `ads.txt` fixed in-repo — wait for crawler recheck after deploy; keep publishing.
 9. **Weekly GSC check** — record deltas in Baseline (do not invent numbers). No geotargeting from country mix. After geo-consent deploy, re-check GA4 users (owner); IndexNow only if deploy includes sitemap URL changes.
 10. **Sister-site defaults** — YardTally already `https://getyardtally.com` on main; FeeCalc/FiberCalc/PetCalc still workers.dev until their custom domains exist (owner).

@@ -1,20 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildAdsTxt } from '../src/lib/adsTxt';
+import { ADS_TXT_BODY, ADS_TXT_GOOGLE_LINE } from '../src/lib/adsTxt';
 
-describe('buildAdsTxt', () => {
-  it('emits a comment placeholder when publisher id is empty', () => {
-    const body = buildAdsTxt('');
-    expect(body).toContain('intentionally omitted');
-    expect(body).not.toMatch(/^google\.com,/m);
+const publicAdsTxt = path.resolve('public/ads.txt');
+
+describe('public/ads.txt', () => {
+  it('is committed with the exact Google seller line (no BOM, single trailing newline)', () => {
+    const buf = fs.readFileSync(publicAdsTxt);
+    expect(buf[0]).not.toBe(0xef); // no UTF-8 BOM
+    const body = buf.toString('utf8');
+    expect(body).toBe(ADS_TXT_BODY);
+    expect(body.trimEnd()).toBe(ADS_TXT_GOOGLE_LINE);
+    expect(body.endsWith('\n')).toBe(true);
+    expect(body.includes('\r')).toBe(false);
   });
 
-  it('normalizes ca-pub-… to the ads.txt pub-… line', () => {
-    expect(buildAdsTxt('ca-pub-1234567890123456')).toBe(
-      'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n',
+  it('matches the constant used by the AdSense audit', () => {
+    expect(ADS_TXT_GOOGLE_LINE).toBe(
+      'google.com, pub-9917549241084882, DIRECT, f08c47fec0942fa0',
     );
-  });
-
-  it('accepts pub-… ids unchanged', () => {
-    expect(buildAdsTxt('pub-999')).toBe('google.com, pub-999, DIRECT, f08c47fec0942fa0\n');
   });
 });

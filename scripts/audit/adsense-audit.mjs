@@ -57,19 +57,30 @@ if (headersPath) {
   }
 }
 
+const expectedAdsLine = 'google.com, pub-9917549241084882, DIRECT, f08c47fec0942fa0';
 const adsTxtPath = path.join(dist, 'ads.txt');
+const publicAdsTxtPath = path.resolve('public', 'ads.txt');
+if (!fs.existsSync(publicAdsTxtPath)) {
+  errors.push('Missing committed public/ads.txt');
+} else {
+  const publicBody = fs.readFileSync(publicAdsTxtPath, 'utf8');
+  if (publicBody.charCodeAt(0) === 0xfeff || publicBody.startsWith('\uFEFF')) {
+    errors.push('public/ads.txt must not start with a BOM');
+  }
+  if (publicBody.trim() !== expectedAdsLine) {
+    errors.push(`public/ads.txt must be exactly: ${expectedAdsLine}`);
+  }
+}
 if (!fs.existsSync(adsTxtPath)) {
-  errors.push('Missing ads.txt in dist');
+  errors.push('Missing ads.txt in dist (public/ads.txt should copy on build)');
 } else {
   const adsTxt = fs.readFileSync(adsTxtPath, 'utf8');
-  const pub = (process.env.PUBLIC_ADSENSE_PUBLISHER_ID || '').trim();
-  if (pub) {
-    const pubId = pub.startsWith('ca-pub-') ? pub.slice(3) : pub.startsWith('pub-') ? pub : `pub-${pub}`;
-    if (!adsTxt.includes(`google.com, ${pubId}, DIRECT, f08c47fec0942fa0`)) {
-      errors.push('ads.txt missing Google publisher line for PUBLIC_ADSENSE_PUBLISHER_ID');
-    }
-  } else if (!/omitted until approval|PUBLIC_ADSENSE_PUBLISHER_ID/i.test(adsTxt)) {
-    errors.push('ads.txt should keep a comment placeholder when publisher ID is unset');
+  if (adsTxt.trim() !== expectedAdsLine) {
+    errors.push(`dist/ads.txt must be exactly: ${expectedAdsLine}`);
+  }
+  // Guard against accidental reintroduction of src/pages/ads.txt.ts alongside public/.
+  if (fs.existsSync(path.resolve('src', 'pages', 'ads.txt.ts'))) {
+    errors.push('Remove src/pages/ads.txt.ts — ads.txt is served only from public/ads.txt');
   }
 }
 

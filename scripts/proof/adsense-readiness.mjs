@@ -45,7 +45,7 @@ lines.push(
   '',
   '## ads.txt',
   '```',
-  adsTxt.trim() || '(empty template — fill publisher ID before launch)',
+  adsTxt.trim() || '(missing — commit public/ads.txt)',
   '```',
   '',
   '## CMP / consent banner',
