@@ -6,6 +6,9 @@ export const GET: APIRoute = () => {
   const origin = siteConfig.siteUrl.replace(/\/$/, '');
   // No Disallow on embeds: they carry noindex + canonical to the tool page.
   // Avoid per-bot Allow-only groups that would cancel Disallows for Googlebot/Bingbot.
+  // Do not Disallow hidden/noindex URLs — Google must crawl them to see noindex.
+  // Googlebot / Bingbot inherit User-agent: * Allow. AI bots listed explicitly.
+  // GPTBot + Google-Extended remain Allow (owner can flip later; note in AGENTS.md).
   const body = `User-agent: *
 Allow: /
 
@@ -18,8 +21,14 @@ User-agent: PerplexityBot
 Allow: /
 User-agent: Claude-SearchBot
 Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Applebot
+Allow: /
+User-agent: Bingbot
+Allow: /
 
-# AI model training — allowed (including CCBot / Common Crawl); see docs/SEO-GUIDE.md
+# AI model training — allowed (including CCBot / Common Crawl); see AGENTS.md AI search
 User-agent: GPTBot
 Allow: /
 User-agent: ClaudeBot

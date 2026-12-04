@@ -33,15 +33,15 @@ const hubCopy: Record<
   'estimates-invoices': {
     title: 'Free Estimate & Invoice Templates (PDF)',
     description:
-      'Free contractor estimate, quote, invoice, receipt and work order templates—construction, roofing, painting, landscaping, flooring and more. PDF/Word, no signup.',
+      'Free contractor estimate, quote, invoice and work order templates—construction, roofing, painting, landscaping, flooring and more. PDF/Word, no signup.',
     intro:
-      'Start with the free quote & estimate generator when you need a priced PDF today, then move to invoices, receipts, and work orders as the job progresses. Also here: construction quotes/estimates, roofing, painting, landscaping, and flooring presets, change orders, purchase orders, timesheets, progress invoices, cleaning and catering quotes—all with live preview and PDF/DOCX export for contractors and freelancers.',
+      'Start with the free quote & estimate generator when you need a priced PDF today, then move to invoices and work orders as the job progresses. Also here: construction quotes/estimates, roofing, painting, landscaping, and flooring presets, change orders, purchase orders, timesheets, progress invoices, cleaning and catering quotes—all with live preview and PDF/DOCX export for contractors and freelancers.',
     whenToUse:
-      'Lead with the free quote & estimate generator for mixed service scopes. Use the construction estimate template as your construction quote generator for remodel bids with allowances; roofing, painting, landscaping, or flooring presets for trade-specific line items; the change-order template when scope shifts after approval; the purchase-order template when buying materials; the timesheet when tracking hours; the free invoice generator for contractors for deposits and line-item billing; the progress invoice generator for contract draws with retainage; cleaning or catering tools when line items are service packages; and the receipt or work order when you need a simple confirmation or job ticket.',
+      'Lead with the free quote & estimate generator for mixed service scopes. Use the construction estimate template as your construction quote generator for remodel bids with allowances; roofing, painting, landscaping, or flooring presets for trade-specific line items; the change-order template when scope shifts after approval; the purchase-order template when buying materials; the timesheet when tracking hours; the free invoice generator for contractors for deposits and line-item billing; the progress invoice generator for contract draws with retainage; cleaning or catering tools when line items are service packages; and the work order when you need a job ticket for the crew.',
     whatFor: [
       'An estimate or quote proposes price and scope before work starts so the client can approve (or revise) before you mobilize—critical for contractors comparing labor and materials across bids.',
       'An invoice requests payment for a deposit, progress draw, or completed work and should match what was previously agreed on the estimate or quote.',
-      'A receipt confirms money already received; a work order tells the crew what to do on site without doubling as a tax invoice.',
+      'A work order tells the crew what to do on site without doubling as a tax invoice; after payment clears, mark the invoice paid and keep a payment receipt with the job file.',
       'Trade presets (roofing, painting, landscaping, flooring) reuse the same commercial math with product-specific defaults so freelancers and specialty crews are not starting from a blank kitchen remodel sample.',
     ],
     whatToInclude: [
@@ -57,7 +57,7 @@ const hubCopy: Record<
       'Using one generic remodel sample for a specialty trade when a roofing, flooring, or landscaping preset would show the right units.',
     ],
     workedExample:
-      'A remodeler sends a construction estimate (also labeled as a construction quote) with allowances for tile, then a contractor invoice for a 30% deposit after acceptance, and later a receipt when the deposit clears. A landscaper or flooring crew can start from the matching trade preset so plant counts or waste square footage already sit on the PDF. Each document reuses the same party names and job address so the paper trail stays consistent.',
+      'A remodeler sends a construction estimate (also labeled as a construction quote) with allowances for tile, then a contractor invoice for a 30% deposit after acceptance, and marks that invoice paid when the deposit clears. A landscaper or flooring crew can start from the matching trade preset so plant counts or waste square footage already sit on the PDF. Each document reuses the same party names and job address so the paper trail stays consistent.',
     whichTable: {
       headers: ['Need', 'Use this tool', 'Why'],
       rows: [
@@ -78,7 +78,6 @@ const hubCopy: Record<
         { need: 'Overdue invoice late fee', toolLabel: 'Invoice late fee calculator', toolSlug: 'invoice-late-fee-calculator', why: 'Days late, fee, reminder wording' },
         { need: 'House cleaning invoice', toolLabel: 'Cleaning service invoice', toolSlug: 'cleaning-service-invoice', why: 'Room/package line items' },
         { need: 'Event food package', toolLabel: 'Catering quote', toolSlug: 'catering-quote', why: 'Per-guest math and deposit notes' },
-        { need: 'Proof of payment', toolLabel: 'Free receipt generator', toolSlug: 'receipt-generator', why: 'Amount paid, method, balance' },
         { need: 'Assign the job to crew', toolLabel: 'Work order', toolSlug: 'work-order', why: 'Tasks, parts, sign-off' },
       ],
     },
@@ -96,7 +95,7 @@ const hubCopy: Record<
       {
         question: 'What goes on each document?',
         answer:
-          'Estimates and quotes need parties, dated scope, line items, tax/deposit notes, and a validity window. Invoices add invoice number, due date, amount due, and payment instructions. Receipts confirm amount paid and method; work orders list tasks for the crew.',
+          'Estimates and quotes need parties, dated scope, line items, tax/deposit notes, and a validity window. Invoices add invoice number, due date, amount due, and payment instructions. Work orders list tasks for the crew. After payment clears, mark the invoice paid and keep a payment receipt with the job file.',
       },
       {
         question: 'Where do I start for a free estimate generator?',
@@ -146,7 +145,7 @@ const hubCopy: Record<
         { need: 'Wedding / event vendor', toolLabel: 'Event vendor contract', toolSlug: 'event-wedding-vendor-contract', why: 'Date, overtime, force majeure' },
         { need: 'Hire a 1099 contractor', toolLabel: 'Independent contractor agreement', toolSlug: 'independent-contractor-agreement', why: 'Scope, payment, IP starting point' },
         { need: 'Ongoing services retainer', toolLabel: 'Service agreement template', toolSlug: 'service-agreement-template', why: 'Term, fees, termination' },
-        { need: 'Share confidential info', toolLabel: 'Simple NDA', toolSlug: 'simple-nda', why: 'Mutual vs one-way starting point' },
+        { need: 'Share confidential info before a deal', toolLabel: 'Free simple NDA template', toolSlug: 'simple-nda', why: 'Mutual or one-way confidentiality draft' },
         { need: 'Release lien rights with a pay app', toolLabel: 'Lien waiver generator', toolSlug: 'lien-waiver-generator', why: 'Conditional/unconditional × partial/final' },
       ],
     },
@@ -155,6 +154,11 @@ const hubCopy: Record<
         question: 'Which contract do I need?',
         answer:
           'Match the job: photography for stills; wedding videography for ceremony-to-reception films; video production for brand/commercial work; general videography when the job spans both; service agreement or independent contractor for broader B2B scopes; freelance web design for site builds; event/wedding vendor for date-bound gigs; NDA for confidentiality only; lien waiver for construction pay apps.',
+      },
+      {
+        question: 'Where is the free simple NDA template?',
+        answer:
+          'Open /tools/simple-nda/ for a mutual or one-way non-disclosure draft with editable definitions, exclusions, term, and return clauses. Pair it with /guides/nda-basics-for-freelancers/ for a reading checklist. Not legal advice—laws vary by jurisdiction.',
       },
       {
         question: 'What is the difference between a contract and an agreement?',
@@ -369,7 +373,7 @@ function linkInternalPaths(para: string): string {
     <p>
       Need a priced PDF today? Open the{' '}
       <a href="/tools/quote-estimate-generator/">free estimate generator</a>
-      {' '}(quote estimate generator)—no signup, no watermark—then move to invoices and receipts as the job progresses.
+      {' '}(quote estimate generator)—no signup, no watermark—then move to invoices and work orders as the job progresses.
     </p>
   )}
 

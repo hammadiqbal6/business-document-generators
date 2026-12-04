@@ -110,10 +110,18 @@ export const photographyContract: ToolDefinition = {
         heading: 'Usage rights in plain English',
         body: 'Clients often need print rights and social sharing; photographers typically keep copyright for portfolio use. Spell out commercial bans (stock, billboards, resale) unless licensed separately. Cite U.S. Copyright Office guidance for creators when explaining ownership basics to clients.',
       },
+      {
+        heading: 'Wedding-day logistics photographers fight about',
+        body: 'List ceremony vs reception locations, meal break on long days, second-shooter ownership, and overtime hourly rate before the couple books another vendor. Shot lists belong in an addendum so the fee clause stays short.\n\nWhen a videographer shares the day, keep stills usage here and point video terms to /tools/wedding-videography-contract-template/ or /tools/videography-contract/ so deliverables do not collide.',
+      },
+      {
+        heading: 'Portrait and brand sessions',
+        body: 'Headshots and product days need turnaround days, selection limits (“client picks 15 finals”), and studio vs on-location fees in Deliverables. Commercial usage is a separate license line—do not bury “social only” inside a wedding-style personal-use paragraph.',
+      },
     ],
     workedExample: {
-      heading: 'Worked example: wedding photography agreement',
-      body: 'Sample Lumen Studio contract covers an 8-hour wedding for $3,200 with an $800 retainer, 45-day gallery delivery, personal-use print release, and editable cancellation/copyright clauses. Adjust hours and fee for portrait or brand sessions.',
+      heading: 'Worked example: Lumen Studio wedding day (illustrative)',
+      body: 'Lumen Studio contracts Casey & Morgan Ellis for wedding day coverage 2026-06-14: eight hours from 1:00 PM at River House Conservatory, $3,200 total with $800 retainer due on signing, balance seven days before the event. Deliverables: minimum 400 edited high-res images, online gallery twelve months, personal print release. Turnaround forty-five days. Copyright stays with the photographer; portfolio use unless opted out in writing.\n\nClauses cover overtime, cancellation (retainer retained as liquidated damages except where law says otherwise), force majeure, and liability capped at fees paid. Swap hours, fee, and deliverables for portrait work—do not reuse wedding defaults on a two-hour headshot without editing usage lines.',
     },
     commonMistakes: [
       'Leaving usage rights vague (“you can use the photos”).',
@@ -155,12 +163,17 @@ export const photographyContract: ToolDefinition = {
         answer:
           'Often yes when images will be used in advertising or third-party promotion. The service contract covers the shoot; a model or property release covers publicity use of likeness or locations.',
       },
+      {
+        question: 'How should overtime read on a wedding photography contract?',
+        answer:
+          'State hourly overtime past sold coverage hours and what clock ends the day (reception end, package hours, or venue curfew). Couples assume “until dancing stops” unless you price extra hours in writing.',
+      },
     ],
     sources: contractSources,
   },
   relatedSlugs: ['videography-contract', 'event-wedding-vendor-contract', 'freelance-web-design-contract'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-04',
 };
 
 export const videographyContract: ToolDefinition = {
@@ -173,13 +186,14 @@ export const videographyContract: ToolDefinition = {
     'videographer contract template',
     'video contract template',
     'freelance videographer agreement',
+    'corporate videography contract',
   ],
-  title: 'Videography Contract Template (Free)',
+  title: 'Corporate Videography Contract Template',
   metaDescription:
-    'Videography contract with shoot details, deliverables, deposit, copyright, revisions and cancellation. Free PDF/Word, wedding and corporate presets.',
-  h1: 'Free Videography Contract Template',
+    'Corporate and commercial videography contract: shoot days, deliverables, deposit, licensing, revisions and cancellation. Free PDF/Word. Not legal advice.',
+  h1: 'Corporate & Commercial Videography Contract',
   answerFirst:
-    'A videography contract defines filming dates, crew, deliverable formats, revision rounds, payment, and licensing for footage. Customize clauses in this free browser tool and export PDF or DOCX. Not legal advice—get local counsel before use.',
+    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Customize clauses here and export PDF or DOCX. For wedding-day coverage, use the wedding videography template instead. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Videography Services Agreement',
@@ -236,29 +250,29 @@ export const videographyContract: ToolDefinition = {
     ],
     whatToInclude: [
       {
-        heading: 'What to include in a videography contract',
-        body: 'Name the parties, shoot date(s), locations, crew size if it matters, deliverable formats and runtimes, included revision rounds, total fee, deposit, remaining balance timing, and who owns or licenses the finished film. Add music licensing responsibility, talent or location releases, overtime, walk-away rules if the client ends early, and how cancellations or weather holds work.\n\nWedding coverage and corporate brand films use the same skeleton with different deliverables. For a wedding-day preset (ceremony-to-reception hours, highlight length, rain plan), use /tools/wedding-videography-contract-template/. For commercial / brand video production (hero runtime, social cutdowns, channel licenses, milestone billing), use /tools/video-production-contract/. This page stays the general videography starting point. Free PDF/DOCX—no signup.',
+        heading: 'What to include in a corporate videography contract',
+        body: 'Name the parties, shoot date(s), locations, crew size if it matters, deliverable formats and runtimes, included revision rounds, total fee, deposit, remaining balance timing, and who owns or licenses the finished film. Add music licensing responsibility, talent or location releases, overtime, walk-away rules if the client ends early, and how cancellations or weather holds work.\n\nThis page is for corporate, commercial, and mixed brand-video jobs—not wedding-day coverage. For ceremony-to-reception hours, highlight length, and rain plans, use /tools/wedding-videography-contract-template/ (that URL owns wedding videography contract searches). For milestone-heavy brand productions with channel licenses, you can also start at /tools/video-production-contract/. Free PDF/DOCX—no signup.',
       },
       {
         heading: 'Deposit and payment schedule',
-        body: 'Spell out the deposit amount, when it is due, and whether it is refundable. Many videographers take roughly one-third on signing to hold the calendar, with the balance due on delivery or a few days before the shoot. Put the same numbers in the fee fields and the payment clause so the client is not reading two stories.\n\nIf the job has milestones (rough cut, picture lock, final files), tie each invoice to a deliverable. Late-payment pauses on non-critical edits are fine when you state them up front. Bill retainers on /tools/contractor-invoice/ and confirm cleared payments with /tools/receipt-generator/.',
+        body: 'Spell out the deposit amount, when it is due, and whether it is refundable. Many commercial videographers take roughly one-third on signing to hold the calendar, with the balance due on delivery or a few days before the shoot. Put the same numbers in the fee fields and the payment clause so the client is not reading two stories.\n\nIf the job has milestones (rough cut, picture lock, final files), tie each invoice to a deliverable. Late-payment pauses on non-critical edits are fine when you state them up front. Bill retainers on /tools/contractor-invoice/ and confirm cleared payments by marking the invoice paid and filing a payment receipt.',
       },
       {
         heading: 'Copyright, licence, and portfolio use',
-        body: 'In many freelance U.S. arrangements the videographer keeps copyright and grants the client a license for listed channels. Say whether the license is perpetual, worldwide, and limited to owned sites and paid social—or broader. Commercial resale, stock, or white-label reuse usually needs a separate written license.\n\nPortfolio and showreel use is common; give the client a clear opt-out in writing before the shoot if they need confidentiality. Credits on YouTube or the project page help when both sides want the work shown. This is general information, not legal advice—confirm ownership rules for your country and any work-for-hire facts.',
+        body: 'In many freelance U.S. arrangements the videographer keeps copyright and grants the client a license for listed channels. Say whether the license is perpetual, worldwide, and limited to owned sites and paid social—or broader. Commercial resale, stock, or white-label reuse usually needs a separate written license.\n\nPortfolio and showreel use is common; give the client a clear opt-out in writing before the shoot if they need confidentiality (common on unreleased product launches). Credits on YouTube or the project page help when both sides want the work shown. This is general information, not legal advice—confirm ownership rules for your country and any work-for-hire facts.',
       },
       {
         heading: 'Raw footage, music licensing, and walk-away clauses',
-        body: 'Raw footage is often excluded unless the client buys an add-on. Say how long project files stay archived (for example 90 days) and what a revision round means versus a new cut. Two included rounds is a common working pattern for brand films and wedding highlights; price extras hourly before post starts.\n\nMusic licensing: write who clears tracks for YouTube, ads, or broadcast—client-supplied cleared music versus a stock track you license for named channels. Walk-away / early end of day: if the client ends coverage early, state whether the full fee still applies and that unused hours are not a free reshoot. Longer clause examples live in /guides/videography-contract-clauses/.',
+        body: 'Raw footage is often excluded unless the client buys an add-on. Say how long project files stay archived (for example 90 days) and what a revision round means versus a new cut. Two included rounds is a common working pattern for brand films; price extras hourly before post starts.\n\nMusic licensing: write who clears tracks for YouTube, ads, or broadcast—client-supplied cleared music versus a stock track you license for named channels. Walk-away / early end of day: if the client ends coverage early, state whether the full fee still applies and that unused hours are not a free reshoot. Longer clause examples live in /guides/videography-contract-clauses/.',
       },
       {
-        heading: 'Permits and weather',
-        body: 'State who books city film permits, venue permissions, and drone authorizations. Outdoor shoots need a weather hold or backup indoor plan so a washout does not turn into an unpaid reshoot fight.',
+        heading: 'Permits, brand assets, and weather',
+        body: 'State who books city film permits, venue permissions, and drone authorizations. Require the client to supply logos, fonts, and product samples by a hard date so post does not stall. Outdoor shoots need a weather hold or backup indoor plan so a washout does not turn into an unpaid reshoot fight.',
       },
     ],
     workedExample: {
-      heading: 'Worked example: corporate brand film (and a wedding variant)',
-      body: 'Frame & Field Films prices North Shore Wellness a $5,400 brand story: one 90-second 4K hero, three 15-second cutdowns, two revision rounds, and a worldwide license for owned channels and paid social. Deposit $1,800 on signing; balance on final delivery. Raw footage stays with the company unless the client buys an addendum. Weather hold sits on the outdoor plaza day.\n\nWedding variant (illustrative): same generator, swap project title to “Wedding day film,” list 8 hours of coverage, a 5–7 minute highlight, speech cutdowns, and personal-use sharing. Pair the signed video agreement with /tools/photography-contract-template/ when a stills photographer is on the same day, and with /tools/event-wedding-vendor-contract/ for other vendors.',
+      heading: 'Worked example: corporate brand film (illustrative)',
+      body: 'Frame & Field Films prices North Shore Wellness a $5,400 brand story: one 90-second 4K hero, three 15-second cutdowns, two revision rounds, and a worldwide license for owned channels and paid social. Deposit $1,800 on signing; balance on final delivery. Raw footage stays with the company unless the client buys an addendum. Weather hold sits on the outdoor plaza day. Numbers are samples—swap your own rates.\n\nNeed a wedding-day film instead? Open /tools/wedding-videography-contract-template/ for ceremony-to-reception coverage, highlight length, and rain-plan defaults. Pair commercial stills with /tools/photography-contract-template/ when a photographer shares the same brand shoot.',
     },
     commonMistakes: [
       'Unlimited revisions with no hourly overflow',
@@ -300,7 +314,7 @@ export const videographyContract: ToolDefinition = {
       {
         question: 'How many revision rounds should a videography contract include?',
         answer:
-          'Two rounds is a common default for branded films and wedding highlights. Spell out what counts as a revision versus a new cut, and set an hourly rate for extra rounds before post begins.',
+          'Two rounds is a common default for branded films. Spell out what counts as a revision versus a new cut, and set an hourly rate for extra rounds before post begins.',
       },
       {
         question: 'What cancellation terms are typical for video shoots?',
@@ -323,6 +337,11 @@ export const videographyContract: ToolDefinition = {
           'Put it in writing. Common patterns: the client supplies cleared tracks for commercial use, or the videographer licenses a named stock track for listed channels. Silent music clauses cause takedowns. See /guides/videography-contract-clauses/.',
       },
       {
+        question: 'Should I use this page for a wedding videography contract?',
+        answer:
+          'No—use /tools/wedding-videography-contract-template/ for wedding-day timeline, highlight film, speech cutdowns, and rain plans. Keep this page for corporate and commercial video jobs. How-to narrative for couples lives at /guides/wedding-videography-contract/.',
+      },
+      {
         question: 'Is this videography contract template free?',
         answer:
           'Yes. Edit clauses in the browser, preview live, and export PDF or DOCX with no signup. Not legal advice—have counsel review before you rely on it.',
@@ -334,12 +353,11 @@ export const videographyContract: ToolDefinition = {
     'wedding-videography-contract-template',
     'video-production-contract',
     'photography-contract-template',
-    'event-wedding-vendor-contract',
     'simple-nda',
     'contractor-invoice',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-04',
 };
 
 /** Wedding-day preset of the videography contract fields — GSC: wedding videography / wedding videographer. */
@@ -350,17 +368,17 @@ export const weddingVideographyContract: ToolDefinition = {
   category: 'contracts',
   primaryKeyword: 'wedding videography contract template',
   secondaryKeywords: [
+    'wedding videography contract',
     'contract for wedding videographer',
     'wedding video agreement',
     'wedding videographer contract',
-    'freelance videographer contract template',
   ],
   title: 'Wedding Videography Contract Template (Free)',
   metaDescription:
-    'Wedding videography contract with day timeline, highlight film, ceremony audio, deposit, rain plan and cancellation. Free PDF/Word. Not legal advice.',
+    'Free wedding videography contract: day timeline, highlight film, ceremony audio, deposit, rain plan and cancellation. PDF/Word export. Not legal advice.',
   h1: 'Free Wedding Videography Contract Template',
   answerFirst:
-    'A wedding videography contract locks the day timeline, coverage hours, highlight and speech deliverables, deposit, rain or venue-change plan, and usage rights before the date is held. Fill those fields here, preview live, and export PDF or DOCX. Not legal advice—have counsel review before you rely on it.',
+    'A wedding videography contract locks the day timeline, coverage hours, highlight and speech deliverables, deposit, rain or venue-change plan, and usage rights before the date is held. This is Docuklin’s main page for wedding videography contract searches—fill the fields, preview live, and export PDF or DOCX. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Wedding Videography Services Agreement',
@@ -440,20 +458,24 @@ export const weddingVideographyContract: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'What a wedding videography contract should lock',
-        body: 'Wedding-day video fights usually start with timeline, overtime, and deliverable length—not with fancy legalese. Write getting-ready start, ceremony call time, reception end, and travel between venues. Name crew count (lead + second). State highlight runtime, ceremony edit policy, speech cutdowns, and delivery window in days.\n\nRetainer amount, balance due date, rain or venue-change plan, music licensing responsibility, and personal-vs-commercial usage belong on the same PDF. For general clause vocabulary across wedding and commercial jobs, see /tools/videography-contract/ and /guides/videography-contract-clauses/. For wedding logistics narrative, see /guides/wedding-videography-contract/.',
+        body: 'Wedding-day video fights usually start with timeline, overtime, and deliverable length—not with fancy legalese. Write getting-ready start, ceremony call time, reception end, and travel between venues. Name crew count (lead + second). State highlight runtime, ceremony edit policy, speech cutdowns, and delivery window in days.\n\nRetainer amount, balance due date, rain or venue-change plan, music licensing responsibility, and personal-vs-commercial usage belong on the same PDF. How-to narrative for couples: /guides/wedding-videography-contract/. Clause vocabulary that also applies to commercial shoots: /guides/videography-contract-clauses/. Corporate brand films (not nuptials) belong on /tools/videography-contract/.',
       },
       {
         heading: 'Retainer, overtime, and rain plans',
-        body: 'Many wedding studios take about 40% on signing to hold the calendar, with balance due about 30 days before the event—treat those percents as a working pattern, not a rule. Put overtime hourly rates in writing before the reception runs late. Outdoor vows need a rain plan so a washout does not become an unpaid reshoot.\n\nWhen a stills photographer is on the same day, pair this video agreement with /tools/photography-contract-template/. Other vendors can use /tools/event-wedding-vendor-contract/.',
+        body: 'Many wedding studios take about 40% on signing to hold the calendar, with balance due about 30 days before the event—treat those percents as a working pattern, not a rule. Put overtime hourly rates in writing before the reception runs late. Outdoor vows need a rain plan so a washout does not become an unpaid reshoot.\n\nWhen a stills photographer is on the same day, pair this video agreement with /tools/photography-contract-template/. Other vendors can use /tools/event-wedding-vendor-contract/. Bill the retainer on /tools/contractor-invoice/ and confirm cleared payments by marking the invoice paid and filing a payment receipt.',
       },
       {
         heading: 'Rights for couples vs commercial reuse',
         body: 'Couples usually need personal sharing rights for family and social posts. Commercial reuse (ads, stock, white-label) should be excluded unless priced. Portfolio use is common; give a written opt-out before the day if the couple needs privacy. This is general information, not legal advice.',
       },
+      {
+        heading: 'Music, speeches, and guest privacy',
+        body: 'Say who clears reception playlist tracks if the film will go on YouTube. Note whether speeches are recorded and how many toast cutdowns are included. If the couple wants faces blurred for portfolio clips, write that before the day—do not invent a privacy rule after the fact.',
+      },
     ],
     workedExample: {
       heading: 'Worked example: 8-hour wedding highlight package (illustrative)',
-      body: 'Evergreen Wedding Films books Jordan & Avery Patel for 8 hours with a lead and second shooter. Sample package: $4,200 total, $1,680 retainer (~40%), balance 30 days before 12 Sep 2026. Deliverables: 5–7 minute highlight within 90 days, two speech cutdowns, two revision rounds. Rain plan moves patio vows indoors. Raw footage sold only as an add-on. Swap every number for your own rates before you send the PDF.',
+      body: 'Evergreen Wedding Films books Jordan & Avery Patel for 8 hours with a lead and second shooter. Sample package: $4,200 total, $1,680 retainer (~40%), balance 30 days before 12 Sep 2026. Timeline: Harbor Inn getting-ready 10:00–13:00, Lakeside Pavilion ceremony 15:30, reception to 11:00. Deliverables: 5–7 minute highlight within 90 days, two speech cutdowns, two revision rounds. Rain plan moves patio vows indoors. Raw footage sold only as an add-on. Swap every number for your own rates before you send the PDF.\n\nCorporate brand films and multi-day commercial shoots use different defaults—start at /tools/videography-contract/ or /tools/video-production-contract/ instead of stretching this wedding preset.',
     },
     commonMistakes: [
       'Coverage hours without ceremony and reception end times.',
@@ -493,9 +515,14 @@ export const weddingVideographyContract: ToolDefinition = {
           'Yes. Edit in the browser, preview live, and download PDF or DOCX with no account. Not attorney-reviewed.',
       },
       {
-        question: 'Wedding video contract vs general videography contract?',
+        question: 'Wedding video contract vs corporate videography contract?',
         answer:
-          'This preset ships with wedding-day timeline, rain plan, and personal-use defaults. For mixed or commercial brand films, start at /tools/videography-contract/ or /tools/video-production-contract/.',
+          'This page owns wedding-day timeline, rain plan, and personal-use defaults. For corporate or commercial brand films, start at /tools/videography-contract/ or /tools/video-production-contract/.',
+      },
+      {
+        question: 'Where is the wedding videography how-to guide?',
+        answer:
+          'Read /guides/wedding-videography-contract/ for day-of logistics and deliverable checklists, then draft the signed PDF here. The guide answers “what to include”; this tool is the fillable template.',
       },
     ],
     sources: contractSources,
@@ -507,7 +534,7 @@ export const weddingVideographyContract: ToolDefinition = {
     'event-wedding-vendor-contract',
   ],
   publishedAt: '2026-11-25',
-  updatedAt: '2026-11-25',
+  updatedAt: '2026-12-04',
 };
 
 /** Commercial / brand video preset — GSC: video production contract. */
@@ -732,12 +759,20 @@ export const freelanceWebContract: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'Web project clauses that prevent scope creep',
-        body: 'Define page count, browser support, revision rounds, content deadlines, hosting responsibilities, and what “launch” means (DNS cutover vs staging handoff).',
+        body: 'Define page count, browser support, revision rounds, content deadlines, hosting responsibilities, and what “launch” means (DNS cutover vs staging handoff).\n\nName what is out—copywriting, SEO retainers, third-party SaaS fees, and photography—so “website redesign” does not swallow a catalog shoot.',
+      },
+      {
+        heading: 'Milestones tied to approvals',
+        body: 'Wireframe, design comp, and launch payments should each name the deliverable that unlocks the next invoice. Client feedback SLAs (e.g. five business days) belong in Client responsibilities so delays are documented.\n\nKill-fee or termination clauses should say the client pays for work completed through the termination date, not an arbitrary percent of the whole project.',
+      },
+      {
+        heading: 'IP, fonts, and portfolio',
+        body: 'Assign rights in final unique deliverables after full payment while excluding stock, fonts, frameworks, and your reusable components. Portfolio use is standard unless the client requests confidentiality before launch—mark that in writing.\n\nWarranty windows (e.g. thirty days for defects in approved scope) are separate from new feature requests billed as change orders.',
       },
     ],
     workedExample: {
-      heading: 'Worked example',
-      body: 'A $6,800 redesign with 30/40/30 milestones and a 6-week timeline shows how deposit and IP transfer after full payment can be stated simply.',
+      heading: 'Worked example: Pine & Co. eight-page redesign (illustrative)',
+      body: 'Rivercode Studio agrees with Pine & Co. Retail on an eight-to-ten-page marketing redesign for $6,800 over about six weeks. Scope: responsive pages (home, about, three services, blog index, contact), one hour CMS training; excludes copy, photos, SEO retainer. Milestones: 30% ($2,040) on signing for wireframes, 40% on design approval, 30% on launch. Deposit $2,040 on signing.\n\nIP transfers on full payment for client-specific deliverables; Rivercode keeps third-party tools and pre-existing frameworks. Portfolio display allowed unless Pine requests confidentiality in writing before launch. Numbers are samples—have counsel tune IP and termination language for your state.',
     },
     commonMistakes: ['IP transfer before final payment', 'No feedback-turnaround SLA'],
     tips: [legalNotice],
@@ -767,12 +802,17 @@ export const freelanceWebContract: ToolDefinition = {
         answer:
           'Content delivery, timely feedback, hosting or DNS access, and who provides copy or photos. Missing client-duty language is a common cause of “the site is late” disputes.',
       },
+      {
+        question: 'Should hosting and DNS sit in a web design contract?',
+        answer:
+          'Say who owns the registrar account, who pays hosting after launch, and whether launch means DNS cutover or handing off a staging URL. Ambiguous “go live” language causes week-three arguments.',
+      },
     ],
     sources: contractSources,
   },
   relatedSlugs: ['independent-contractor-agreement', 'simple-nda', 'service-agreement-template'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-04',
 };
 
 export const eventVendorContract: ToolDefinition = {
@@ -837,12 +877,20 @@ export const eventVendorContract: ToolDefinition = {
       },
       {
         heading: 'Match the contract to the quote and deposit receipt',
-        body: 'Compare hours, fees, and deposit dollars to the vendor quote before signing. Catering price math belongs in /tools/catering-quote/. When the deposit clears, issue a payment receipt from /tools/receipt-generator/ and keep the field list in /guides/what-to-include-on-a-receipt/.',
+        body: 'Compare hours, fees, and deposit dollars to the vendor quote before signing. Catering price math belongs in /tools/catering-quote/. When the deposit clears, keep proof of payment with the signed contract and note what the deposit covers in /guides/what-to-include-on-a-receipt/.',
+      },
+      {
+        heading: 'Florist vs DJ vs officiant specifics',
+        body: 'Florists need load-in dock access, water source, teardown responsibility, and guest-count lock date. DJs need power, stage dimensions, and noise curfew. Officiants need ceremony start time and filing rules for licenses—each service type gets its own inclusions paragraph, not “full wedding package.”',
+      },
+      {
+        heading: 'Insurance, meals, and vendor stacking',
+        body: 'Venue certificates of insurance (COI) requirements belong in Setup notes or an exhibit. Long service windows should say whether the client provides a hot meal for vendors. When multiple vendors share load-in, list order and table responsibility so florists and caterers do not fight over the same six-foot table.',
       },
     ],
     workedExample: {
-      heading: 'Worked example',
-      body: 'A $2,100 floral package with $700 deposit and explicit setup window shows how to prevent day-of access disputes. After the deposit clears, send receipt RCPT-style PDF referencing this contract so refund fights have a paper trail.',
+      heading: 'Worked example: Petal & Pine florals (illustrative)',
+      body: 'Petal & Pine Florals contracts wedding floral design for Casey & Morgan Ellis on 2026-06-14 at River House Conservatory: $2,100 package, $700 deposit on signing, balance fourteen days before the event. Service window setup 9:00 AM–12:00 PM, event 1:00–9:00 PM, strike by 10:00 PM. Inclusions: bridal bouquet, six boutonnieres, ten centerpieces, ceremony arch; delivery/setup included, teardown excluded unless added.\n\nSetup notes require loading-dock access, one six-foot prep table, and no open flame per venue rules. Cancellation clause keeps deposit after seven days from signing except where law requires otherwise; force majeure allows one reschedule within twelve months when venue or government action blocks the date. Figures are samples—not legal advice.',
     },
     commonMistakes: ['No strike/teardown responsibility', 'Vague “full service” inclusions'],
     tips: [
@@ -875,6 +923,11 @@ export const eventVendorContract: ToolDefinition = {
         answer:
           'Exact deliverables (e.g. bouquet counts, hours of DJ play), what the client must supply (tables, power, meals), overtime fees, and outdoor rain plans when relevant.',
       },
+      {
+        question: 'When should wedding vendors use this vs a photo or video contract?',
+        answer:
+          'Use this agreement for florists, DJs, officiants, and similar event services. Dedicated photo and film terms belong in /tools/photography-contract-template/ and /tools/wedding-videography-contract-template/ so usage rights stay with the right medium.',
+      },
     ],
     sources: contractSources,
   },
@@ -883,10 +936,9 @@ export const eventVendorContract: ToolDefinition = {
     'videography-contract',
     'wedding-videography-contract-template',
     'catering-quote',
-    'receipt-generator',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-25',
+  updatedAt: '2026-12-04',
 };
 
 export const simpleNda: ToolDefinition = {
@@ -898,14 +950,14 @@ export const simpleNda: ToolDefinition = {
   secondaryKeywords: ['NDA template free', 'non disclosure agreement template', 'mutual NDA generator'],
   title: 'Simple NDA Template: Free Mutual or One-Way Generator',
   metaDescription:
-    'Generate a simple mutual or one-way NDA with editable definitions and term. Free PDF/Word, not legal advice.',
+    'Free simple NDA template: mutual or one-way, definitions, exclusions, term and return rules. PDF/Word. Not legal advice—laws vary by jurisdiction.',
   h1: 'Simple NDA (Non-Disclosure Agreement) Generator',
   answerFirst:
-    'A simple NDA (non-disclosure agreement) defines confidential information, permitted use, exclusions, and how long secrecy lasts between parties. Draft a mutual or one-way NDA here with editable clauses and export PDF or DOCX. Not legal advice.',
+    'A simple NDA defines confidential information, permitted use, exclusions, and how long secrecy lasts. Draft a mutual or one-way NDA here, preview live, and export PDF or DOCX. Not legal advice and no attorney-client relationship—laws vary by jurisdiction; consult a licensed attorney before you rely on it.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Non-Disclosure Agreement',
-  toolVersion: '1.0',
+  toolVersion: '1.1',
   fields: [
     { id: 'ndaType', label: 'NDA type', type: 'select', section: 'Type', options: [
       { value: 'Mutual', label: 'Mutual' },
@@ -937,42 +989,50 @@ export const simpleNda: ToolDefinition = {
   },
   content: {
     howToUse: [
-      'Choose mutual or one-way.',
-      'State the purpose narrowly.',
-      'Set term and governing law; edit clauses; export.',
+      'Choose Mutual or One-way so both parties know who is bound.',
+      'Name the parties, effective date, and a narrow purpose (for example evaluating a website redesign).',
+      'Set the confidentiality term in years and governing law / state or country.',
+      'Edit the definition, exclusions, use-and-care, term, and return clauses to match your deal.',
+      'Export PDF or DOCX and have a licensed attorney review before you rely on the sample.',
     ],
     whatToInclude: [
       {
-        heading: 'NDA clause explanations',
-        body: 'Definitions and exclusions prevent overreach. Purpose limits use. Term sets duration. Return/destruction handles offboarding. Non-solicit and IP assignment are separate issues—don’t overload a “simple” NDA unless counsel recommends it.',
+        heading: 'Clause-by-clause: what each section does',
+        body: 'Definition of confidential information draws the boundary—marked secrets plus information a reasonable person would treat as secret. Exclusions keep public facts, independent development, lawful third-party receipt, and compelled disclosure (with notice where allowed) outside the duty. Use and care limits the recipient to the stated purpose and a reasonable care standard. Term sets how many years after disclosure the duty lasts, while trade secrets may need longer treatment under applicable law. Return or destruction covers offboarding, with ordinary backups still bound.\n\nDo not overload a simple NDA with non-compete, non-solicit, or IP assignment unless counsel says those belong here. Payment and deliverables belong in /tools/freelance-web-design-contract/, /tools/service-agreement-template/, or /tools/independent-contractor-agreement/.',
       },
       {
-        heading: 'Freelancer / simple one-page checklist',
-        body: 'For a short freelance discovery call or proposal review, keep the NDA to one page when you can: parties, effective date, narrow purpose (“evaluating a website redesign”), definition of confidential information, exclusions, care standard, term in years, and return-or-destruction. Skip non-compete language unless counsel says you need it.\n\nOne-way fits when only the client shares brand strategy or pricing. Mutual fits when you also disclose your process docs, rates, or unreleased work. Mark the type at the top so nobody signs the wrong flavor.',
+        heading: 'Jurisdiction and governing-law note',
+        body: 'Fill Governing law with the state or country your counsel recommends. Enforceability of confidentiality, trade-secret survival, and injunctive-relief language varies by jurisdiction. This generator does not verify that any clause is valid where you live or where the other party sits. Docuklin is not a law firm and does not create an attorney-client relationship.\n\nFor a plain-English reading checklist before you sign a client paper, see /guides/nda-basics-for-freelancers/. Start the editable draft here on the contracts hub path /hubs/contracts/ → Simple NDA.',
       },
       {
-        heading: 'Exclusions that keep the NDA fair',
-        body: 'Carve out information that is already public, independently developed without use of the disclosure, rightfully received from a third party without a duty, or required by law (with notice where legally permitted). Without those exclusions, everyday industry knowledge gets trapped and the other side may refuse to sign.',
+        heading: 'Freelancer one-page checklist',
+        body: 'Keep discovery NDAs short when you can: parties, effective date, narrow purpose, definition, exclusions, care standard, term in years, return-or-destruction. One-way fits when only the client shares brand strategy or pricing. Mutual fits when you also disclose process docs, rates, or unreleased work. Mark the type at the top so nobody signs the wrong flavor.',
+      },
+      {
+        heading: 'When a simple NDA is the wrong tool',
+        body: 'Investors often refuse broad NDAs. Employees usually need invention-assignment and confidentiality inside employment documents. Paid build work needs a services or freelance contract for fees and IP—pair confidentiality here, then open the matching services template. Unreleased product films may also need /tools/video-production-contract/ for licenses once the NDA is signed.',
       },
     ],
     workedExample: {
-      heading: 'Worked example: mutual NDA before a web redesign',
-      body: 'Rivercode Studio and Pine & Co. Retail sign a mutual 3-year NDA to evaluate a website redesign. Purpose stays narrow so marketing email lists are not swept in. Exclusions cover public info and independent development. After the engagement starts, the parties move fee and IP language into a freelance web design contract rather than stretching the NDA into a full services agreement.',
+      heading: 'Worked example: mutual NDA before a web redesign (illustrative)',
+      body: 'Effective 2026-10-19, Rivercode Studio and Pine & Co. Retail execute a mutual NDA with a three-year confidentiality term under Oregon governing law. Purpose: “Evaluating a potential website redesign engagement and exchanging brand strategy materials.” Party A and Party B may disclose roadmap decks, pricing models, and unreleased UI—not customer PII or full email lists unless a later SOW permits it.\n\nStandard exclusions apply (public domain, independent development, lawful third-party receipt, compelled disclosure with notice). On written request, each side returns or destroys materials except ordinary backups still bound by the NDA. When Pine hires Rivercode, fee, milestones, and IP move into /tools/freelance-web-design-contract/ instead of bloating the NDA. Figures and Oregon choice-of-law are samples—consult a licensed attorney for your jurisdiction.',
     },
     commonMistakes: [
       'Eternal NDAs with no exclusions',
       'Using NDAs instead of employment/IP agreements',
       'A purpose so broad that ordinary business chat becomes “confidential”',
+      'Skipping governing-law review for multi-state deals',
     ],
     tips: [
       legalNotice,
       'Pair a signed NDA with the service or freelance contract that actually describes the paid work.',
+      'Read /guides/nda-basics-for-freelancers/ before you send the booking link.',
     ],
     faq: [
       {
         question: 'How do I write a simple NDA?',
         answer:
-          'Name the parties, choose mutual or one-way, state a narrow purpose, define confidential information with exclusions, set the term, and add return-or-destruction. Export PDF from this generator and have counsel review before you rely on it.',
+          'Name the parties, choose mutual or one-way, state a narrow purpose, define confidential information with exclusions, set the term and governing law, and add return-or-destruction. Export PDF from this generator and have a licensed attorney review before you rely on it.',
       },
       {
         question: 'What is the difference between a mutual and one-way NDA?',
@@ -982,7 +1042,12 @@ export const simpleNda: ToolDefinition = {
       {
         question: 'How long should an NDA last?',
         answer:
-          'Many freelance NDAs use a 2–5 year term after disclosure, with trade secrets protected longer while they remain secrets under applicable law. Eternal terms without exclusions are often hard to negotiate.',
+          'Many freelance NDAs use a 2–5 year term after disclosure, with trade secrets protected longer while they remain secrets under applicable law. Eternal terms without exclusions are often hard to negotiate. Confirm for your jurisdiction.',
+      },
+      {
+        question: 'Do NDA rules vary by state or country?',
+        answer:
+          'Yes. Governing law, trade-secret definitions, and remedy language differ. Fill the governing-law field with counsel’s advice for your deal. This page is general information, not legal advice.',
       },
       {
         question: 'Is an NDA enforceable without a signature?',
@@ -999,16 +1064,22 @@ export const simpleNda: ToolDefinition = {
         answer:
           'Often no. Investors may refuse broad NDAs; employees usually need invention-assignment and confidentiality in employment docs. Seek counsel.',
       },
+      {
+        question: 'Where do I start on Docuklin for a free simple NDA?',
+        answer:
+          'This page is the fillable simple NDA template. Open it from /hubs/contracts/ (Share confidential info → Simple NDA), or continue from /guides/nda-basics-for-freelancers/ after you read the clause checklist.',
+      },
     ],
     sources: contractSources,
   },
   relatedSlugs: [
     'freelance-web-design-contract',
-    'photography-contract-template',
     'independent-contractor-agreement',
+    'service-agreement-template',
+    'video-production-contract',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-04',
 };
 
 export const independentContractorAgreement: ToolDefinition = {
@@ -1110,7 +1181,7 @@ export const independentContractorAgreement: ToolDefinition = {
       },
       {
         heading: 'Payment, expenses, and records',
-        body: 'Spell out fixed fees versus hourly rates, milestone triggers, Net terms, and whether expenses need pre-approval. Keep signed agreements with invoices and payment records. IRS small-business recordkeeping guidance treats invoices and related papers as support for gross receipts and expenses; retention periods vary with the type of tax record.\n\nBill milestones with /tools/contractor-invoice/ and confirm cleared payments with /tools/receipt-generator/. For creative scopes with revision rounds, cross-check /tools/freelance-web-design-contract/ or /guides/freelance-contract-what-to-include/.',
+        body: 'Spell out fixed fees versus hourly rates, milestone triggers, Net terms, and whether expenses need pre-approval. Keep signed agreements with invoices and payment records. IRS small-business recordkeeping guidance treats invoices and related papers as support for gross receipts and expenses; retention periods vary with the type of tax record.\n\nBill milestones with /tools/contractor-invoice/ and confirm cleared payments by marking the invoice paid and filing a payment receipt. For creative scopes with revision rounds, cross-check /tools/freelance-web-design-contract/ or /guides/freelance-contract-what-to-include/.',
       },
       {
         heading: 'IP, confidentiality, and change orders',
@@ -1345,9 +1416,14 @@ export const serviceAgreementTemplate: ToolDefinition = {
     ],
     sources: contractSources,
   },
-  relatedSlugs: ['independent-contractor-agreement', 'freelance-web-design-contract', 'quote-estimate-generator'],
+  relatedSlugs: [
+    'independent-contractor-agreement',
+    'freelance-web-design-contract',
+    'simple-nda',
+    'quote-estimate-generator',
+  ],
   publishedAt: '2026-11-13',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-04',
 };
 
 export const lienWaiverGenerator: ToolDefinition = {

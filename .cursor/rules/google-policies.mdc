@@ -1,0 +1,32 @@
+---
+description: Google Search spam, helpful content, AdSense/Publisher, and AI-search hard rules for Docuklin
+alwaysApply: true
+---
+
+# Google policies (Docuklin)
+
+Before any content, SEO, ads, schema, or generator change:
+
+1. Read **[`docs/google-policy-brief.md`](docs/google-policy-brief.md)** (researched **2026-12-04**).
+2. Run the **stay-current** check in section 8 of that brief (Search Status Dashboard, Search docs changelog, spam policies “Last updated”, AdSense/Publisher policy pages). If anything is newer than the brief date, update the brief + **`AGENTS.md`** in the same PR and cite URL + date.
+3. Follow the pre-merge checklist in brief §7 and **`AGENTS.md`**.
+4. Skill: **`.cursor/skills/google-policy-check/SKILL.md`**.
+
+## Hard rules (must not)
+
+- No scaled / low-effort templated farms; no city/state/industry doorway variants.
+- Generators must actually deliver the document (no bait Download → ads).
+- No keyword stuffing, hidden text/links, cloaking, sneaky redirects, back-button hijacking.
+- No invented stats, credentials, reviews, ratings, “lawyer-reviewed”, or fake authors.
+- **Fake/dishonest docs** (doctor’s notes, pay stubs, forgeable receipts, IDs, diplomas, fake references, bank statements): **hide** (`gone` → 404) per `src/data/hidden-pages.ts` + `docs/hidden-pages.md` — do not delete source; owner decides restore.
+- Do **not** alter AdSense snippet or `ads.txt` unless the owner asks. Keep ads away from inputs and Generate/Download. No click encouragement.
+- Structured data must match **visible** content. BreadcrumbList every ListItem needs a real `name` + URL. Do not invent `aggregateRating`. FAQPage/HowTo no longer produce Google rich results — do not add them hoping for rich results; visible FAQs/steps as HTML are fine.
+- Legal/YMYL templates: visible **not legal advice**, laws vary by jurisdiction, consult a licensed attorney. Never claim attorney review.
+
+## AI search
+
+Answer-first leads, question H2s, comparison tables, server-rendered clause/examples, real sources, accurate sitemap `lastmod`. Allow listed AI bots in `robots.txt`. Keep `/llms.txt` for non-Google AI tools (Google does not use it). IndexNow already wired for Bing/Copilot — do not add a second submitter.
+
+## Recurring SEO issue types
+
+Track findings in **`docs/seo-issues.md`**. Avoid reintroducing: cannibalization, thin near-duplicates, orphan/unindexed URLs, Breadcrumb “Unnamed item”, missing lastmod/disclaimers, policy-risk generators left public.

@@ -10,6 +10,23 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '../..');
 
+/** Slugs in HIDDEN_TOOLS_GONE (src/data/hidden-pages.ts) — must not be in sitemap. */
+function hiddenToolSlugsGone() {
+  const src = fs.readFileSync(path.join(root, 'src/data/hidden-pages.ts'), 'utf8');
+  /** @type {string[]} */
+  const slugs = [];
+  const block = src.match(/HIDDEN_TOOLS_GONE[\s\S]*?^=\s*\[([\s\S]*?)^\]/m);
+  const body = block ? block[1] : src;
+  const re = /slug:\s*['"]([^'"]+)['"]/g;
+  let m;
+  while ((m = re.exec(body)) !== null) {
+    if (!slugs.includes(m[1])) slugs.push(m[1]);
+  }
+  // Fallback: known policy hide if parse fails
+  if (!slugs.includes('receipt-generator')) slugs.push('receipt-generator');
+  return new Set(slugs);
+}
+
 function extractSlugs(src) {
   /** @type {string[]} */
   const slugs = [];
@@ -52,12 +69,14 @@ export function expectedIndexablePaths() {
   ];
   /** @type {string[]} */
   const toolSlugs = [];
+  const gone = hiddenToolSlugsGone();
   for (const rel of toolFiles) {
     const src = fs.readFileSync(path.join(root, rel), 'utf8');
     // Prefer exported ToolDefinition objects: take slug near updatedAt/publishedAt
     // by reading every slug: '…' that looks like a route slug (kebab-case).
     for (const slug of extractSlugs(src)) {
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) continue;
+      if (gone.has(slug)) continue;
       if (!toolSlugs.includes(slug)) toolSlugs.push(slug);
     }
   }

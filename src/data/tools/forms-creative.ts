@@ -15,10 +15,10 @@ export const tattooConsent: ToolDefinition = {
   ],
   title: 'Tattoo Consent Form Template (Free PDF)',
   metaDescription:
-    'Tattoo consent and release form: client details, design, health disclosure, aftercare and signature. Free printable PDF.',
+    'Free tattoo consent and release form: ID check, design, health disclosure, aftercare and signature. Printable PDF/Word. Not legal or medical advice.',
   h1: 'Free Tattoo Consent Form Template',
   answerFirst:
-    'A tattoo consent form records client identity, design placement, acknowledgements about risks and aftercare, and permission to proceed. Customize this template in your browser and export PDF or DOCX. It is not legal or medical advice—follow your local licensing rules.',
+    'A tattoo consent form records client identity, design placement, health disclosures, risk and aftercare acknowledgements, and permission to proceed. Customize this studio template in your browser and export PDF or DOCX. Not legal or medical advice—follow your local body-art licensing rules.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Tattoo Consent & Release',
@@ -69,26 +69,37 @@ export const tattooConsent: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'What a tattoo consent form should cover',
-        body: 'Identity/age verification, design and placement, health disclosures, risk acknowledgements, aftercare, photo permission, and a signature block. Adapt language to your state/country health codes—do not treat this as a licensed medical or legal form.',
+        body: 'Identity and age verification, design description and placement, health disclosures, risk acknowledgements, aftercare confirmation, photo/portfolio permission, and a signature block with date and artist name. Adapt language to your state or county body-art codes—do not treat this as a licensed medical or attorney-reviewed form.\n\nStudio checklist narrative lives at /guides/tattoo-consent-documentation/. Generate the fillable PDF here so intake fields match what artists actually ask before the stencil goes on.',
       },
       {
-        heading: 'Hygiene and client education',
-        body: 'Studios should pair consent with sterile technique and clear aftercare. Follow your local health department body-art rules and any OSHA bloodborne-pathogens requirements that apply to your studio. Do not treat a general healthcare infection-control overview as a tattoo regulation.',
+        heading: 'ID check and age / guardian rules',
+        body: 'Record that government photo ID was verified (and the ID type where regulations allow) before any stencil. Minors need guardian consent only where local law allows tattooing minors; many areas prohibit certain placements or require notarized guardian forms. Write an expired-ID policy so the front desk does not invent one under pressure.\n\nPhotocopy only what regulations permit—full ID images may be restricted in your state. Keep copies per local retention rules in an access-controlled folder; this site does not store client forms.',
+      },
+      {
+        heading: 'Health disclosures and risk acknowledgements',
+        body: 'Ask about allergies to inks or metals, skin conditions, bleeding disorders, pregnancy or nursing, immunosuppression, and recent sunburn on the site before you start. Prefer yes/no questions with space for medication names over open-ended boxes clients skip. The form should state that the client answered truthfully and understands risks including infection, scarring, and allergic reaction.\n\nRefuse service when medical risk is unclear and refer clients to a physician when appropriate. Follow your local health department rules and any OSHA bloodborne-pathogen requirements that apply to your studio—national education pages are not a substitute for the body-art regulations that license your shop.',
+      },
+      {
+        heading: 'Design approval, aftercare, and photos',
+        body: 'Describe the design and placement in plain language and confirm stencil approval (many shops keep a phone photo of the placed stencil). Document that written aftercare was provided and acknowledged; hand the client a separate aftercare sheet they can take home. Portfolio photography should be a separate allow/decline checkbox so marketing use is optional and faces can be obscured when requested.\n\nRelease language must stay within what local law allows—do not invent irreversible waivers that your board or counsel would reject. Pair sterile technique with the signed form; paperwork never replaces hygiene.',
       },
     ],
     workedExample: {
-      heading: 'Worked example',
-      body: 'The sample form captures a blackwork forearm session with ID verified and aftercare provided, plus editable risk and release acknowledgements the studio can tailor. Fill this free tattoo consent form template, then export PDF for wet-ink or e-sign.',
+      heading: 'Worked example: blackwork forearm session (illustrative)',
+      body: 'InkHarbor Studio / artist R. Nguyen books Jordan Avery (DOB 1994-03-12) for a left-forearm blackwork botanical band about 4 inches wide, based on an approved stencil, on 2026-10-25. Staff check government ID, mark ID verified and aftercare provided, and leave the risk, health, design, aftercare, release, and photo acknowledgement clauses editable for studio policy.\n\nBefore needle time, Jordan initials health answers, confirms stencil placement on a phone photo filed with the appointment, and marks portfolio photo preference. After the session, the signed PDF sits in the studio’s secure client folder—not on Docuklin. Numbers and names are samples; swap your studio details and follow local licensing checklists.',
     },
     commonMistakes: [
       'Skipping ID verification documentation.',
       'Using irreversible waiver language that local law prohibits.',
       'No record of stencil approval photos.',
+      'Collecting more medical detail than licensing rules require.',
+      'Leaving portfolio photo permission blank so marketing use is assumed.',
     ],
     tips: [
       'Store signed forms securely per privacy law; this site does not store them.',
       'Not legal or medical advice. Have counsel and your health department review your final form.',
-      'Open the tattoo consent documentation guide for studio checklists, then generate the PDF here.',
+      'Open /guides/tattoo-consent-documentation/ for studio checklists, then generate the PDF here.',
+      'If a client needs an interpreter, document that they declined or accepted interpreter assistance.',
     ],
     faq: [
       {
@@ -121,12 +132,22 @@ export const tattooConsent: ToolDefinition = {
         answer:
           'Ask only what your local rules and safe practice require—typically allergies, skin conditions, medications, pregnancy status where relevant, and blood-borne pathogen acknowledgements—without collecting unnecessary medical detail.',
       },
+      {
+        question: 'Should portfolio photos be on the consent form?',
+        answer:
+          'Yes—use an allow/decline checkbox (and face-obscure option when needed) so marketing use is not assumed. Keep healing-process photos optional and separate from the risk acknowledgements.',
+      },
+      {
+        question: 'Is this tattoo consent form free?',
+        answer:
+          'Yes. Edit in the browser, preview live, and export PDF or DOCX with no signup. Not legal or medical advice—match your health department checklist before you rely on it.',
+      },
     ],
     sources: formSources,
   },
-  relatedSlugs: ['simple-nda', 'photography-contract-template', 'receipt-generator'],
+  relatedSlugs: ['simple-nda', 'photography-contract-template'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-04',
 };
 
 export const rentalApplication: ToolDefinition = {
@@ -200,12 +221,20 @@ export const rentalApplication: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'Fair and useful rental applications',
-        body: 'Ask only for information you will consistently use to evaluate applicants. Follow fair housing rules—do not use the form to discriminate based on protected characteristics. See HUD fair housing resources for baseline obligations.',
+        body: 'Ask only for information you will consistently use to evaluate applicants. Follow fair housing rules—do not use the form to discriminate based on protected characteristics. See HUD fair housing resources for baseline obligations.\n\nUse the same questions and screening order for every applicant. Income and employment fields support a consistent “income-to-rent” review pattern you set in writing—not ad hoc rules invented per applicant.',
+      },
+      {
+        heading: 'Housing history and landlord references',
+        body: 'Current address, years at address, and prior landlord contact give you someone to call besides the applicant. Note roommate or guarantor expectations in Other occupants when your policy allows cosigners.\n\nIf you charge an application fee, state the amount and what screening it covers where local law requires disclosure. This form is intake paperwork, not a lease—approved tenants still sign a lease drafted for your jurisdiction.',
+      },
+      {
+        heading: 'Authorization and sensitive data',
+        body: 'The authorization block should cover credit, rental, and employment checks you actually run, plus how you store copies. Collect government ID numbers only when your screening vendor requires them and you have a secure process.\n\nPets, vehicles, and smoking policies belong on the application when they affect eligibility under your written rules. Do not use optional fields to probe protected characteristics.',
       },
     ],
     workedExample: {
-      heading: 'Worked example',
-      body: 'Applicant Avery Quinn applies for unit 2B at $1,650/mo with 2.5 years of rental history and $5,200 gross monthly income—illustrating a complete packet a landlord can verify.',
+      heading: 'Worked example: unit 2B at Maple Ave (illustrative)',
+      body: 'Landlord posts unit 2B at 912 Maple Ave for $1,650/month with a desired 2026-12-01 move-in. Avery Quinn lists two-and-a-half years at 200 W Lake St with landlord Lakeview Properties, gross income $5,200 from Bright Analytics, one cat (8 lbs, vaccinated), and two references. The authorization line covers permitted screening; Avery signs knowing the packet is not a lease.\n\nAfter approval, Avery gets a separate lease—not this PDF. Numbers and names are samples; match fair housing and screening rules in your city before you rely on the form.',
     },
     commonMistakes: [
       'Treating an application as a signed lease.',
@@ -249,9 +278,9 @@ export const rentalApplication: ToolDefinition = {
     ],
     sources: formSources,
   },
-  relatedSlugs: ['simple-nda', 'receipt-generator', 'quote-estimate-generator'],
+  relatedSlugs: ['simple-nda', 'quote-estimate-generator'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-04',
 };
 
 export const podcastScript: ToolDefinition = {
@@ -316,12 +345,20 @@ export const podcastScript: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'Script vs outline',
-        body: 'Interview shows often use bullet cues; narrative shows need tighter scripts. Either way, mark timed segments, ad slots, and pronunciation notes for names.',
+        body: 'Interview shows often use bullet cues; narrative shows need tighter scripts. Either way, mark timed segments, ad slots, and pronunciation notes for names.\n\nPut the FTC-style sponsorship reminder in Intro & housekeeping when a read is paid—disclose before listeners hear the ad, not buried in post-roll show notes.',
+      },
+      {
+        heading: 'Cold open and segment timing',
+        body: 'The cold open should promise one concrete takeaway in under ninety seconds so editors can clip it for social. Segment blocks should sum to Target length minus intro, midroll, and outro so you do not overrun a 30-minute slot.\n\nInterview beats work best as question lists with “listen for” notes (stories, numbers the guest will cite) rather than paragraphs the host reads verbatim.',
+      },
+      {
+        heading: 'CTA, outro, and show notes',
+        body: 'Place sponsor reads where your ad network expects them—often mid-episode, not after the outro music starts. Outro should name the next episode or mailing list once, not three competing CTAs.\n\nShow notes are for links, guest handles, and transcript timestamps you add in post. Export PDF for the booth; paste finalized links into your host CMS after publish.',
       },
     ],
     workedExample: {
-      heading: 'Worked example',
-      body: 'Episode 42 targets 28 minutes with a cold-open hook, three segments, a sponsor CTA, and blank show-notes lines for links—ready to hand a co-host.',
+      heading: 'Worked example: Episode 42 interview rundown (illustrative)',
+      body: 'Ops in the Open Episode 42 (“How small teams ship documentation customers actually use”) targets 28 minutes. Host Nina Park opens with a forty-five-second cold hook, introduces guest Dev Patel, runs three timed blocks (problem framing ~5 min, framework ~10 min, tactical list ~8 min), inserts a sixty-second sponsor read mid-episode, and closes with credits plus a next-episode tease. Show-notes lines stay blank in the booth PDF and get URLs after edit.\n\nNames and timings are samples—tighten or loosen segments for your format, but keep the sponsor disclosure before the paid read.',
     },
     commonMistakes: ['No timed segments', 'CTA buried after the outro music'],
     tips: [
@@ -360,12 +397,17 @@ export const podcastScript: ToolDefinition = {
         answer:
           'Export PDF or DOCX for the booth, co-host, or producer. The template is a planning document—not a DAW session—so timings are guides you confirm while recording.',
       },
+      {
+        question: 'Where do sponsor disclosures go on a podcast script?',
+        answer:
+          'State paid partnerships in the intro or immediately before the sponsor read, per FTC endorsement guidance. Do not hide disclosures only in uploaded show notes after the episode airs.',
+      },
     ],
     sources: [ftcEndorsements],
   },
   relatedSlugs: ['real-estate-flyer-template', 'videography-contract', 'quote-estimate-generator'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-04',
 };
 
 export const realEstateFlyer: ToolDefinition = {
@@ -432,12 +474,20 @@ export const realEstateFlyer: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'Flyer content that converts walkers',
-        body: 'Lead with a benefit headline, put price and beds/baths high, use scannable bullets, and make the phone number large. Include equal housing language required in your market.',
+        body: 'Lead with a benefit headline, put price and beds/baths high, use scannable bullets, and make the phone number large. Include equal housing language required in your market.\n\nOpen-house flyers should repeat the date window twice—once near the headline and once beside agent contact—so driveway pick-ups still see when to visit.',
+      },
+      {
+        heading: 'MLS facts vs marketing copy',
+        body: 'Square footage, lot size, and school claims should match what your MLS and brokerage allow on print pieces. The disclaimer field is a starting point; your broker may require specific equal housing logo placement.\n\nThis generator focuses on copy layout—you still pair the PDF with approved listing photos under your photography license.',
+      },
+      {
+        heading: 'Neighborhood and feature bullets',
+        body: 'One neighborhood blurb beats a wall of adjectives: distance to a park, commute hint, or walkability note clients asked about on showings. Feature bullets should name finished upgrades (quartz counters, new deck) instead of vague “updated throughout.”\n\nIf the listing is land or a condo, swap beds/baths for the fields that matter—HOA fee callouts often live in features or the neighborhood line when your board requires it.',
       },
     ],
     workedExample: {
-      heading: 'Worked example',
-      body: 'The sample craftsman flyer lists $625,000, 3/2, 1,680 sq ft, four feature bullets, Sunday open house, and agent contact with a standard reliability disclaimer.',
+      heading: 'Worked example: craftsman open-house flyer (illustrative)',
+      body: 'Agent Sam Ortega markets 147 Willow Street as “Sunlit Craftsman Near the Park” at $625,000—3 bed, 2 bath, 1,680 sq ft on a 0.18-acre lot. Four bullets call out kitchen quartz, primary suite closet, fenced yard/deck, and EV-ready garage. Neighborhood copy notes Willow Park and the Saturday market. Open house Sunday 1–3 PM appears in Showing and can be echoed in the headline. Harbor Light Realty contact and an equal-housing reliability disclaimer close the page.\n\nVerify every fact against the MLS before print; numbers are samples for layout only.',
     },
     commonMistakes: ['Tiny contact info', 'No equal housing statement where required'],
     tips: ['Pair the PDF with MLS photos; this tool focuses on copy layout you can brand later.'],
@@ -467,10 +517,15 @@ export const realEstateFlyer: ToolDefinition = {
         answer:
           'Yes—export PDF for print or email. Pair it with approved listing photos and verify facts against the MLS before you hand copies to visitors.',
       },
+      {
+        question: 'Should the flyer price match the MLS exactly?',
+        answer:
+          'Yes when price is active on the MLS. If you run a flyer between price changes, update both systems the same day so walkers do not photograph stale numbers.',
+      },
     ],
     sources: [hudFairHousing, copyrightPhotographers],
   },
   relatedSlugs: ['podcast-script-template', 'rental-lease-application', 'quote-estimate-generator'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-04',
 };
