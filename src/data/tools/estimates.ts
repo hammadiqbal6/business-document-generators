@@ -7,20 +7,20 @@ export const constructionEstimate: ToolDefinition = {
   name: 'Construction Estimate Template',
   shortName: 'Construction Estimate',
   category: 'estimates-invoices',
-  primaryKeyword: 'construction estimate generator',
+  primaryKeyword: 'construction quote generator',
   secondaryKeywords: [
+    'construction estimate generator',
     'construction estimate template',
     'free construction estimate template',
-    'construction quote generator',
     'contractor estimate form',
     'building estimate template PDF',
   ],
-  title: 'Construction Estimate Generator (Free PDF)',
+  title: 'Construction Quote & Estimate Generator',
   metaDescription:
-    'Free construction estimate generator: scope, labor, materials, allowances, tax, deposit and validity. No signup—preview live, download PDF or Word.',
-  h1: 'Free Construction Estimate Generator',
+    'Free construction quote and estimate generator: scope, labor, materials, allowances, tax, deposit and validity. No signup—export PDF or Word.',
+  h1: 'Free Construction Quote & Estimate Generator',
   answerFirst:
-    'Use this free construction estimate generator to price a remodel or bid with scope, labor and material lines, allowances, tax, deposit, and a validity date—no signup, no watermark. Preview live in the browser and export PDF or DOCX. Nothing is uploaded.',
+    'Use this free construction quote and estimate generator to price a remodel or bid with scope, labor and material lines, allowances, tax, deposit, and a validity date—no signup, no watermark. Preview live and export PDF or DOCX. For mixed non-construction services, use the general estimate generator instead.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Construction Estimate',
@@ -86,16 +86,16 @@ export const constructionEstimate: ToolDefinition = {
       },
       {
         heading: 'Construction quote vs construction estimate',
-        body: 'In many trades “construction quote” and “construction estimate” describe the same priced PDF—parties, scope, line items, tax, deposit, and a validity window. Some shops use “quote” when the price is firmer and “estimate” when allowances remain. Either way, measurable lines beat a one-line lump sum.\n\nThis page is the remodel-oriented construction estimate generator on Docuklin (GSC also shows “construction quote generator” for this intent). For a lighter mixed-service quote without remodel allowances, use /tools/quote-estimate-generator/. Trade presets with product-specific defaults: /tools/roofing-estimate/, /tools/painting-estimate/, /tools/landscaping-estimate/, /tools/flooring-estimate/, /tools/handyman-estimate/, /tools/pressure-washing-estimate/, /tools/cleaning-estimate/.',
+        body: 'In many trades “construction quote” and “construction estimate” describe the same priced PDF—parties, scope, line items, tax, deposit, and a validity window. Some shops use “quote” when the price is firmer and “estimate” when allowances remain. Either way, measurable lines beat a one-line lump sum.\n\nThis page is Docuklin’s primary URL for construction quote generator and construction estimate generator searches. Label the PDF “Quote” or “Estimate” to match how you talk to the client. For a lighter mixed-service quote without remodel allowances, use /tools/quote-estimate-generator/. Walkthrough narrative: /guides/construction-estimate-that-wins-jobs/. Trade presets: /tools/roofing-estimate/, /tools/painting-estimate/, /tools/landscaping-estimate/, /tools/flooring-estimate/, /tools/handyman-estimate/, /tools/pressure-washing-estimate/, /tools/cleaning-estimate/.',
       },
       {
         heading: 'After the client accepts: invoice, then receipt',
-        body: 'Accepted estimates become invoices—do not reuse the estimate PDF as a request for payment. Open /tools/contractor-invoice/ (or Convert to invoice from the free estimate generator) and keep the same line labels. When a deposit or progress payment clears, send a payment receipt from /tools/receipt-generator/. That quote → invoice → receipt chain is what AP and job folders expect.',
+        body: 'Accepted estimates become invoices—do not reuse the estimate PDF as a request for payment. Open /tools/contractor-invoice/ (or Convert to invoice from the free estimate generator) and keep the same line labels. When a deposit or progress payment clears, send a payment receipt and keep a payment-receipt PDF in the job file. That quote → invoice → receipt chain is what AP and job folders expect.',
       },
     ],
     workedExample: {
-      heading: 'Worked example: kitchen remodel estimate',
-      body: 'The sample estimate totals demolition ($850), cabinets ($4,200 + 24 hrs × $75), and flooring (220 sq ft materials and labor). Subtotal is calculated from line items, tax at 8.31% is applied, and a 30% deposit is shown. Change any rate and the preview updates immediately. After Jordan accepts, bill the 30% deposit on /tools/contractor-invoice/ and email a receipt from /tools/receipt-generator/ when the ACH clears.',
+      heading: 'Worked example: kitchen remodel construction quote',
+      body: 'Summit Build Co. prices Jordan Lee’s kitchen remodel as construction quote CE-2026-014. Sample lines (illustrative, not rate advice): cabinet demolition $850 lump sum; cabinets $4,200 materials plus 24 hrs × $75 install; LVP flooring 220 sq ft materials at $3.25 and labor at $2.50. Subtotal rolls from those lines, tax at 8.31% applies, and a 30% deposit shows on the PDF. Notes exclude plumbing, electrical, and appliance moves, with a $400 substrate allowance.\n\nChange any rate and the preview updates immediately. After Jordan accepts, bill the deposit on /tools/contractor-invoice/ and email a receipt and keep a payment-receipt PDF in the job file when the ACH clears. Scope changes mid-job belong on /tools/change-order-template/.',
     },
     commonMistakes: [
       'Omitting a validity date so prices drift while the client delays.',
@@ -169,10 +169,9 @@ export const constructionEstimate: ToolDefinition = {
     'flooring-estimate',
     'handyman-estimate',
     'pressure-washing-estimate',
-    'receipt-generator',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-04',
 };
 
 export const contractorInvoice: ToolDefinition = {
@@ -250,7 +249,7 @@ export const contractorInvoice: ToolDefinition = {
       },
       {
         heading: 'Quote → invoice → receipt (next steps)',
-        body: 'Price first with /tools/quote-estimate-generator/ or /tools/construction-estimate-template/. After acceptance, bill here so AP sees the same descriptions. When money clears, send a payment receipt from /tools/receipt-generator/ instead of editing the invoice into a “paid” stamp. Multi-draw jobs with retainage belong on /tools/progress-invoice/.',
+        body: 'Price first with /tools/quote-estimate-generator/ or /tools/construction-estimate-template/. After acceptance, bill here so AP sees the same descriptions. When money clears, send a payment receipt and keep a payment-receipt PDF in the job file instead of editing the invoice into a “paid” stamp. Multi-draw jobs with retainage belong on /tools/progress-invoice/.',
       },
       {
         heading: 'What to show for deposits and prior payments',
@@ -259,7 +258,7 @@ export const contractorInvoice: ToolDefinition = {
     ],
     workedExample: {
       heading: 'Worked example: progress invoice after an accepted estimate',
-      body: 'Sample INV-2026-088 bills $3,500 labor progress plus $715 materials from kitchen remodel estimate CE-2026-014, applies 8.31% tax, subtracts a $2,500 deposit, and shows the remaining balance with Net 14 terms. After Jordan pays, Summit Build sends a receipt from /tools/receipt-generator/ with the same invoice number in the notes.',
+      body: 'Sample INV-2026-088 bills $3,500 labor progress plus $715 materials from kitchen remodel estimate CE-2026-014, applies 8.31% tax, subtracts a $2,500 deposit, and shows the remaining balance with Net 14 terms. After Jordan pays, Summit Build sends a receipt and keep a payment-receipt PDF in the job file with the same invoice number in the notes.',
     },
     commonMistakes: [
       'Reusing invoice numbers across jobs.',
@@ -271,7 +270,7 @@ export const contractorInvoice: ToolDefinition = {
       'Send PDF plus a plain-text payment reminder.',
       'Price the job first with the free quote generator at /tools/quote-estimate-generator/ or the construction estimate generator at /tools/construction-estimate-template/.',
       'For contract draws with retainage and balance-to-finish, use /tools/progress-invoice/.',
-      'When a deposit clears, issue a payment receipt from /tools/receipt-generator/.',
+      'When a deposit clears, issue a payment receipt and keep a payment-receipt PDF in the job file.',
       'Free PDF export—no signup, no watermark; drafts stay in this browser only.',
     ],
     faq: [
@@ -324,7 +323,6 @@ export const contractorInvoice: ToolDefinition = {
     'lien-waiver-generator',
     'quote-estimate-generator',
     'construction-estimate-template',
-    'receipt-generator',
     'work-order',
   ],
   publishedAt: '2026-10-19',
@@ -455,7 +453,6 @@ export const cleaningInvoice: ToolDefinition = {
     'cleaning-estimate',
     'invoice-late-fee-calculator',
     'quote-estimate-generator',
-    'receipt-generator',
     'catering-quote',
   ],
   publishedAt: '2026-10-19',
@@ -545,7 +542,7 @@ export const cateringQuote: ToolDefinition = {
       },
       {
         heading: 'Sample catering quote layout',
-        body: 'A readable sample quote usually has four blocks: event header (client, date, venue, guarantee), menu summary with dietary counts, priced lines (food, labor, delivery), and fees (service charge, tax, deposit). Keep service charge and gratuity on separate lines with short definitions.\n\nFor a longer walkthrough with a full corporate lunch quotation you can copy line by line, see /guides/catering-quotation-example/. Deposit timing patterns live in /guides/catering-quote-deposits/. When a deposit clears, issue a payment receipt from /tools/receipt-generator/ and keep the field list in /guides/what-to-include-on-a-receipt/.',
+        body: 'A readable sample quote usually has four blocks: event header (client, date, venue, guarantee), menu summary with dietary counts, priced lines (food, labor, delivery), and fees (service charge, tax, deposit). Keep service charge and gratuity on separate lines with short definitions.\n\nFor a longer walkthrough with a full corporate lunch quotation you can copy line by line, see /guides/catering-quotation-example/. Deposit timing patterns live in /guides/catering-quote-deposits/. When a deposit clears, issue a payment receipt and keep a payment-receipt PDF in the job file and keep the field list in /guides/what-to-include-on-a-receipt/.',
       },
       {
         heading: 'Service fee, tax, and deposit notes',
@@ -554,7 +551,7 @@ export const cateringQuote: ToolDefinition = {
     ],
     workedExample: {
       heading: 'Worked example: corporate lunch quote (illustrative)',
-      body: 'Hearth & Table Catering issues quote CQ-226 for Alex Chen’s company autumn lunch on 12 Nov at Pier 56. Guest count 60. Menu: buffet herb chicken, roasted vegetables, grain salad, rolls, cookies; water and iced tea; six vegetarian and two gluten-free plated meals.\n\nIllustrative math (not a rate recommendation): food 60 × $28 = $1,680; staff 3 × 4 hrs × $45 = $540; delivery $125. Service fee 18% on the food line; tax at the local rate you confirm; deposit 40% of the grand total to hold the date, with final count due seven days prior. Enter the same lines in this generator, preview, and export. After the deposit clears, send a receipt from /tools/receipt-generator/.',
+      body: 'Hearth & Table Catering issues quote CQ-226 for Alex Chen’s company autumn lunch on 12 Nov at Pier 56. Guest count 60. Menu: buffet herb chicken, roasted vegetables, grain salad, rolls, cookies; water and iced tea; six vegetarian and two gluten-free plated meals.\n\nIllustrative math (not a rate recommendation): food 60 × $28 = $1,680; staff 3 × 4 hrs × $45 = $540; delivery $125. Service fee 18% on the food line; tax at the local rate you confirm; deposit 40% of the grand total to hold the date, with final count due seven days prior. Enter the same lines in this generator, preview, and export. After the deposit clears, send a receipt and keep a payment-receipt PDF in the job file.',
     },
     commonMistakes: [
       'Forgetting overtime staff rates for late events.',
@@ -601,7 +598,7 @@ export const cateringQuote: ToolDefinition = {
     ],
     sources: estimateSources,
   },
-  relatedSlugs: ['event-wedding-vendor-contract', 'receipt-generator', 'quote-estimate-generator'],
+  relatedSlugs: ['event-wedding-vendor-contract', 'quote-estimate-generator'],
   publishedAt: '2026-10-19',
   updatedAt: '2026-11-22',
 };
@@ -619,14 +616,13 @@ export const quoteEstimate: ToolDefinition = {
     'service estimate PDF',
     'free quote generator',
     'free instant quote',
-    'construction quote generator',
   ],
   title: 'Free Estimate Generator: Quote Estimate PDF',
   metaDescription:
     'Free estimate generator for quotes online: line items, tax, deposit, and expiry date. Quote estimate generator with PDF/Word export—no signup, no watermark.',
   h1: 'Free Estimate Generator (Quote Estimate Maker)',
   answerFirst:
-    'Use this free estimate generator to make a quote or estimate in minutes with no signup and no watermark: parties, job description, line items, tax, total, and how long the price holds. Preview live, then export PDF or Word. Nothing is uploaded to a server.',
+    'Use this free estimate generator to make a general service quote or estimate in minutes with no signup and no watermark: parties, job description, line items, tax, total, and how long the price holds. For remodel construction quotes with allowances, use the construction quote generator instead. Preview live, then export PDF or Word.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Estimate',
@@ -705,12 +701,12 @@ export const quoteEstimate: ToolDefinition = {
         body: 'Convert to invoice copies company, client, line items, and tax into the contractor invoice tool via localStorage on this device, then opens /tools/contractor-invoice/?from=estimate#handoff. Nothing is uploaded. Adjust invoice number, due date, and payment instructions before you export.',
       },
       {
-        heading: 'Construction quote generator (when to use this vs the trade template)',
-        body: 'You can use this free estimate generator as a lightweight construction quote generator for punch-list work, small repairs, or a single-trade scope with clear units and rates. Label the document Quote, list labor and materials on separate lines, add tax and a valid-until date, and note exclusions in Notes.\n\nFor full remodel bids with allowances, alternate pricing, and change-order habits, use the dedicated construction estimate template at /tools/construction-estimate-template/ and the walkthrough in /guides/construction-estimate-that-wins-jobs/. That keeps deep construction intent on the construction URL and keeps this page focused on fast, general estimates.',
+        heading: 'When to leave this page for a construction quote',
+        body: 'Keep this page for consulting, IT, mixed services, and light single-trade scopes that do not need remodel allowances. Construction quote generator and multi-trade remodel searches belong on /tools/construction-estimate-template/ (scope, labor/materials, allowances, deposit) with the walkthrough at /guides/construction-estimate-that-wins-jobs/.\n\nIf a client only needs a tiny punch-list with clear units, you can still label this PDF “Quote”—just do not treat this URL as the construction quote landing page.',
       },
       {
         heading: 'Industry variants that reuse the same form',
-        body: 'Consulting and IT: fixed assessment day plus hourly documentation, as in the sample defaults. Landscaping or handyman: units such as sq ft, hour, or lump sum with a site-visit exclusion. Cleaning: flat visit plus add-on lines—when you bill after the visit, switch to /tools/cleaning-service-invoice/. Catering events belong in /tools/catering-quote/ so guest count and service fee fields stay filled.\n\nQuote vs estimate wording: quotes are often firmer offers; estimates signal approximate cost. Say whether totals may change after discovery. After acceptance, reuse lines in /tools/contractor-invoice/ and send a payment receipt from /tools/receipt-generator/.',
+        body: 'Consulting and IT: fixed assessment day plus hourly documentation, as in the sample defaults. Landscaping or handyman: units such as sq ft, hour, or lump sum with a site-visit exclusion. Cleaning: flat visit plus add-on lines—when you bill after the visit, switch to /tools/cleaning-service-invoice/. Catering events belong in /tools/catering-quote/ so guest count and service fee fields stay filled.\n\nQuote vs estimate wording: quotes are often firmer offers; estimates signal approximate cost. Say whether totals may change after discovery. After acceptance, reuse lines in /tools/contractor-invoice/ and send a payment receipt and keep a payment-receipt PDF in the job file.',
       },
       {
         heading: 'By trade: when to switch to a dedicated template',
@@ -718,12 +714,12 @@ export const quoteEstimate: ToolDefinition = {
       },
       {
         heading: 'Next step after acceptance: invoice, then receipt',
-        body: 'When the client accepts, use Convert to invoice (or open /tools/contractor-invoice/) so line items match what they approved. After a deposit or final payment clears, send a payment receipt from /tools/receipt-generator/. Keep estimate number → invoice number → receipt notes in the same job folder.',
+        body: 'When the client accepts, use Convert to invoice (or open /tools/contractor-invoice/) so line items match what they approved. After a deposit or final payment clears, send a payment receipt and keep a payment-receipt PDF in the job file. Keep estimate number → invoice number → receipt notes in the same job folder.',
       },
     ],
     workedExample: {
-      heading: 'Worked example: free instant quote',
-      body: 'Sample estimate E-901 prices a half-day assessment at $450 plus four hours of documentation at $95/hr for an $830 pre-tax total, valid 14 days. Change the label to Quote for a free instant quote PDF the client can approve by email.\n\nIllustrative light construction variant (not a rate recommendation): fence repair with 16 linear feet of board replacement at your unit rate, two hours labor, haul-away as a lump sum, tax if you collect it, and a seven-day validity window. For multi-room remodel packages with allowances, switch to /tools/construction-estimate-template/.\n\nAfter Taylor accepts, Convert to invoice carries the lines into /tools/contractor-invoice/; when the deposit clears, /tools/receipt-generator/ confirms payment.',
+      heading: 'Worked example: free instant quote (consulting)',
+      body: 'Sample estimate E-901 prices a half-day office network assessment at $450 plus four hours of configuration documentation at $95/hr for an $830 pre-tax total, valid 14 days. Change the label to Quote for a free instant quote PDF the client can approve by email. Hardware stays in Notes as “quoted separately after assessment.”\n\nKitchen remodels, multi-trade bids, and construction quote searches should use /tools/construction-estimate-template/ instead of stretching this consulting sample.\n\nAfter Taylor accepts, Convert to invoice carries the lines into /tools/contractor-invoice/; when the deposit clears, /guides/what-to-include-on-a-receipt/ confirms payment.',
     },
     commonMistakes: [
       'No validity date',
@@ -734,7 +730,7 @@ export const quoteEstimate: ToolDefinition = {
     tips: [
       'Number every estimate and archive the exported file.',
       'After acceptance, use Convert to invoice (or open /tools/contractor-invoice/) so line items match what the client approved.',
-      'When the client pays a deposit, issue a payment receipt from /tools/receipt-generator/.',
+      'When the client pays a deposit, issue a payment receipt and keep a payment-receipt PDF in the job file.',
       'For full remodel bids with allowances, switch to the construction estimate template at /tools/construction-estimate-template/.',
     ],
     faq: [
@@ -792,10 +788,9 @@ export const quoteEstimate: ToolDefinition = {
     'pressure-washing-estimate',
     'cleaning-estimate',
     'catering-quote',
-    'receipt-generator',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-04',
 };
 
 export const receiptGenerator: ToolDefinition = {
@@ -1028,8 +1023,8 @@ export const workOrder: ToolDefinition = {
       },
     ],
     workedExample: {
-      heading: 'Worked example: cabinet hinge callback and maintenance visit',
-      body: 'WO-331 schedules a one-hour callback to adjust a cabinet hinge, listing a replacement part at $18 and labor at $85. For a quarterly HVAC filter maintenance ticket, use the same form: job address, assigned tech, checklist tasks (replace filters, test thermostat, note static pressure), parts lines for filters, and a customer sign-off before you leave the site.',
+      heading: 'Worked example: Summit Build cabinet callback (illustrative)',
+      body: 'Summit Build Co. opens WO-331 dated 2026-10-19 for Jordan Lee at 88 Cedar Lane, Denver: normal priority, assigned Crew A – M. Ortiz for 2026-10-21. Problem: soft-close hinge on cabinet #4 not latching before final walkthrough. Tasks: inspect alignment, adjust or replace hinge, test all soft-close doors, photo completion. Parts line: one soft-close hinge at $18; labor one hour at $85. Customer authorization Jordan Lee before work starts.\n\nContrast a facilities HVAC ticket on the same form: twelve rooftop units on a checklist, roof access and lockout notes, filters on the parts table—client-facing price stays on the estimate, not buried in crew instructions. Numbers are samples.',
     },
     commonMistakes: ['Vague problem descriptions', 'No on-site contact number'],
     tips: [
@@ -1073,7 +1068,7 @@ export const workOrder: ToolDefinition = {
     'change-order-template',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-04',
 };
 
 export const timesheetTemplate: ToolDefinition = {
@@ -1205,7 +1200,7 @@ export const timesheetTemplate: ToolDefinition = {
     ],
     sources: estimateSources,
   },
-  relatedSlugs: ['contractor-invoice', 'work-order', 'receipt-generator'],
+  relatedSlugs: ['contractor-invoice', 'work-order'],
   publishedAt: '2026-11-13',
   updatedAt: '2026-11-22',
 };
@@ -1664,7 +1659,7 @@ export const progressInvoice: ToolDefinition = {
     tips: [
       'Keep application numbers sequential (App 1, App 2) even if invoice prefixes differ.',
       'Mirror the same party names and job address you used on the estimate and change orders.',
-      'When the draw clears, issue a payment receipt from /tools/receipt-generator/.',
+      'When the draw clears, issue a payment receipt and keep a payment-receipt PDF in the job file.',
       'For open line-item billing without percent complete, use /tools/contractor-invoice/ instead.',
     ],
     faq: [
@@ -1876,7 +1871,7 @@ export const invoiceLateFeeCalculator: ToolDefinition = {
     ],
     tips: [
       'Put the late-fee rule on the original invoice so the reminder is not a surprise.',
-      'After they pay, issue a receipt from /tools/receipt-generator/ that references the same invoice number.',
+      'After they pay, issue a receipt and keep a payment-receipt PDF in the job file that references the same invoice number.',
       'Keep the calculation PDF with the invoice in your records—IRS guidance expects documents that support gross receipts.',
     ],
     faq: [
@@ -1913,7 +1908,7 @@ export const invoiceLateFeeCalculator: ToolDefinition = {
     ],
     sources: estimateSources,
   },
-  relatedSlugs: ['contractor-invoice', 'progress-invoice', 'cleaning-service-invoice', 'receipt-generator'],
+  relatedSlugs: ['contractor-invoice', 'progress-invoice', 'cleaning-service-invoice'],
   publishedAt: '2026-11-19',
   updatedAt: '2026-11-22',
 };
@@ -2571,7 +2566,7 @@ export const handymanEstimate: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'What belongs on a handyman estimate',
-        body: 'List each task so the client can check them off on job day. Separate trip or minimum fees from labor hours. Call out client-supplied parts versus materials you buy. State access notes (pets, locked rooms) and a short validity window—hardware prices move.\n\nFor full remodel bids with allowances, use /tools/construction-estimate-template/. For a mixed-service quote without a punch list, use /tools/quote-estimate-generator/. After acceptance, bill on /tools/contractor-invoice/ and send a receipt from /tools/receipt-generator/.',
+        body: 'List each task so the client can check them off on job day. Separate trip or minimum fees from labor hours. Call out client-supplied parts versus materials you buy. State access notes (pets, locked rooms) and a short validity window—hardware prices move.\n\nFor full remodel bids with allowances, use /tools/construction-estimate-template/. For a mixed-service quote without a punch list, use /tools/quote-estimate-generator/. After acceptance, bill on /tools/contractor-invoice/ and send a receipt and keep a payment-receipt PDF in the job file.',
       },
       {
         heading: 'Hourly vs flat task lines',
@@ -2579,8 +2574,8 @@ export const handymanEstimate: ToolDefinition = {
       },
     ],
     workedExample: {
-      heading: 'Worked example: doors, shelves, faucet (illustrative)',
-      body: 'FixRight prices Casey Morgan’s punch list with a $75 trip fee, door and shelf labor at $85/hr, faucet labor at $95/hr, and a $42 consumables lump. Tax at a local rate you confirm; no deposit on this small job. Swap every rate for your costs before you send the PDF.',
+      heading: 'Worked example: Madison punch list HM-2026-118 (illustrative)',
+      body: 'FixRight Handyman quotes Casey Morgan at 902 Maple St (valid until 2026-12-13): replace/adjust hinges on two interior doors, install four floating shelves with client-supplied brackets, swap a client-supplied kitchen faucet, caulk tub surround—no drywall, paint, or extra electrical. Lines: $75 trip; 2 hr door work at $85/hr; 2.5 hr shelf install at $85/hr; 1.5 hr faucet labor at $95/hr; $42 consumables lump. Tax 5.5% in the sample; deposit 0% on this small job.\n\nNotes say client supplies shelves, brackets, and fixture; extra parts at cost with receipts. After acceptance, dispatch /tools/work-order/ with the same task names before you invoice on /tools/contractor-invoice/. Rates are examples only.',
     },
     commonMistakes: [
       'One “handyman labor” lump with no task list.',
@@ -2629,10 +2624,9 @@ export const handymanEstimate: ToolDefinition = {
     'cleaning-estimate',
     'contractor-invoice',
     'work-order',
-    'receipt-generator',
   ],
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-04',
 };
 
 /** Trade preset — pressure washing estimate. */
@@ -2720,8 +2714,8 @@ export const pressureWashingEstimate: ToolDefinition = {
       },
     ],
     workedExample: {
-      heading: 'Worked example: house, driveway, deck (illustrative)',
-      body: 'ClearJet quotes Alex Rivera for soft-wash siding at 2,400 × $0.35, driveway 800 × $0.28, deck 320 × $0.45, detergent $65, and travel $40. Tax at a local rate you confirm; 25% deposit to hold the calendar. Replace every figure with your production rates before you send it.',
+      heading: 'Worked example: ClearJet Tampa exterior wash PW-2026-052 (illustrative)',
+      body: 'ClearJet Exterior Wash bids Alex Rivera at 415 Palm Court (valid through 2026-12-20): soft wash ~2,400 sq ft vinyl siding; pressure wash ~800 sq ft driveway and ~320 sq ft rear composite deck; pre-treat mildew with house-wash detergent; rinse plants after; water from client hose bib—no roof, gutters, or window interiors. Lines: siding 2400 × $0.35/sq ft; driveway 800 × $0.28; deck 320 × $0.45; detergent package $65; travel/setup $40. Sample tax 7.5%; 25% deposit to hold the calendar.\n\nNotes cap soft-wash pressure for vinyl and exclude oil-stain remediation. Bill the deposit on /tools/contractor-invoice/ after acceptance. Every rate is illustrative.',
     },
     commonMistakes: [
       'Using high pressure on vinyl without saying soft wash.',
@@ -2772,7 +2766,7 @@ export const pressureWashingEstimate: ToolDefinition = {
     'work-order',
   ],
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-04',
 };
 
 /** Trade preset — cleaning estimate (pre-visit quote; invoice after). */
@@ -2855,12 +2849,12 @@ export const cleaningEstimate: ToolDefinition = {
       },
       {
         heading: 'Estimate vs invoice for cleaning',
-        body: 'Estimates propose; invoices request payment. Keep package names identical across both PDFs so recurring clients recognize the charge. Deposits for move-out cleans belong on the estimate; balance due belongs on the invoice. Receipts for card payments: /tools/receipt-generator/.',
+        body: 'Estimates propose; invoices request payment. Keep package names identical across both PDFs so recurring clients recognize the charge. Deposits for move-out cleans belong on the estimate; balance due belongs on the invoice. Receipts for card payments: /guides/what-to-include-on-a-receipt/.',
       },
     ],
     workedExample: {
-      heading: 'Worked example: biweekly 3-bed clean (illustrative)',
-      body: 'BrightSide quotes Jordan Hale $165 for a biweekly standard clean, plus optional oven ($45) and fridge ($40) add-ons and a $12 eco-supply surcharge. Tax at a local rate you confirm. After the first visit, BrightSide invoices the accepted lines from /tools/cleaning-service-invoice/.',
+      heading: 'Worked example: BrightSide biweekly clean CL-EST-2026-077 (illustrative)',
+      body: 'BrightSide Home Cleaning quotes Jordan Hale at 18 Barton Springs Rd, Austin (~1,650 sq ft, 3 bed / 2 bath) for biweekly service (valid until 2026-12-13). Scope: standard clean—kitchen counters/sink/appliance exteriors, baths, floors, dust reachable surfaces; no inside oven/fridge/windows unless add-ons are accepted. Base visit $165; optional inside oven $45 and inside fridge $40; eco supply surcharge $12/visit. Sample tax 8.25%; no deposit on recurring work in this example.\n\nNotes warn first visits may need a deep-clean rate if the home was neglected. After the clean, bill the same package names on /tools/cleaning-service-invoice/, not a relabeled estimate PDF.',
     },
     commonMistakes: [
       'Sending an estimate labeled as an invoice after the clean.',
@@ -2907,9 +2901,8 @@ export const cleaningEstimate: ToolDefinition = {
     'quote-estimate-generator',
     'pressure-washing-estimate',
     'handyman-estimate',
-    'receipt-generator',
     'contractor-invoice',
   ],
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-04',
 };

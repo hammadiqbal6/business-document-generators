@@ -36,7 +36,7 @@ export const guides: Guide[] =
     "metaDescription": "Write a construction estimate with scope, labor, materials, allowances, exclusions, and validity. Bathroom example plus bid vs estimate and PDF tips.",
     "answerFirst": "A construction estimate that wins jobs names the client and site, spells out measurable scope, prices labor and materials on separate lines, lists tax and deposit, and ends with a validity date plus exclusions. Clients compare bids on clarity first. Use the same line structure later when you bill with a contractor invoice.",
     "publishedAt": "2026-10-19",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-04",
     "relatedToolSlugs": [
       "construction-estimate-template",
       "contractor-invoice",
@@ -71,7 +71,7 @@ export const guides: Guide[] =
     "sections": [
       {
         "heading": "How do you write a construction quote or construction estimate?",
-        "body": "Label the PDF Estimate or Construction Quote and date it. List the client, job address, and a scope a second contractor could price. Add line items with quantity, unit, and rate, then tax, deposit, validity date, and exclusions. That package is what most homeowners and GCs compare when they choose a bid. Vague scopes push clients toward the lowest number that may leave out haul-off, protection, or finish work. Tie every major dollar line to a sentence in the scope. If you install luxury vinyl plank, name rooms, square footage source, subfloor prep limits, and whether baseboards come off and go back. When site conditions are unknown, say so and point to a written change-order path. Build the PDF in the free construction estimate template so the numbers match the narrative you walk through on site. After the client accepts, reuse the same lines in a work order for the crew and a contractor invoice for deposits and progress draws.\n\nI've cleaned this up the hard way more than once.\n\nBe specific.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
+        "body": "Start in /tools/construction-estimate-template/ when the job is trade work with rooms, demolition, and allowances—that generator is the construction quote/estimate tool on Docuklin. Label the PDF Estimate or Construction Quote and date it. List the client, job address, and a scope a second contractor could price. Add line items with quantity, unit, and rate, then tax, deposit, validity date, and exclusions. That package is what most homeowners and GCs compare when they choose a bid. Vague scopes push clients toward the lowest number that may leave out haul-off, protection, or finish work. Tie every major dollar line to a sentence in the scope. If you install luxury vinyl plank, name rooms, square footage source, subfloor prep limits, and whether baseboards come off and go back. When site conditions are unknown, say so and point to a written change-order path. After the client accepts, reuse the same lines in /tools/work-order/ for the crew and /tools/contractor-invoice/ for deposits and progress draws.\n\nI've cleaned this up the hard way more than once.\n\nBe specific.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
       },
       {
         "heading": "What should you write before you price the job?",
@@ -497,8 +497,7 @@ export const guides: Guide[] =
     "publishedAt": "2026-10-19",
     "updatedAt": "2026-11-22",
     "relatedToolSlugs": [
-      "tattoo-consent-form-template",
-      "receipt-generator"
+      "tattoo-consent-form-template"
     ],
     "relatedGuideSlugs": [
       "what-to-include-on-a-receipt",
@@ -539,7 +538,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "What aftercare acknowledgements should the consent form include?",
-        "body": "Check a box that written aftercare instructions were provided in person or digitally, and note the recommended healing window plus any touch-up policy your shop offers. Payment receipts for deposits or sessions can be generated separately so the consent file stays clinical and the receipt stays financial. Keep a laminated copy of aftercare instructions at each station so clients can photograph them even if they lose the paper handout.\n\nI've seen this go sideways when nobody filed the signed copy.\n\nAftercare is education, not a guarantee of outcome. Still document that you provided it to show you met professional standards. Pair session payments with the receipt generator when you want a clean financial paper trail beside the consent PDF.\n\nBe specific.\n\nWhen a client asks months later what was included, you want a PDF that answers without a scavenger hunt through old emails, voicemails, and half-remembered site walkthroughs.\n\nDon't imply the terms. Write them."
+        "body": "Check a box that written aftercare instructions were provided in person or digitally, and note the recommended healing window plus any touch-up policy your shop offers. Payment receipts for deposits or sessions can be generated separately so the consent file stays clinical and the receipt stays financial. Keep a laminated copy of aftercare instructions at each station so clients can photograph them even if they lose the paper handout.\n\nI've seen this go sideways when nobody filed the signed copy.\n\nAftercare is education, not a guarantee of outcome. Still document that you provided it to show you met professional standards. Pair session payments with the payment-receipt PDF when you want a clean financial paper trail beside the consent PDF.\n\nBe specific.\n\nWhen a client asks months later what was included, you want a PDF that answers without a scavenger hunt through old emails, voicemails, and half-remembered site walkthroughs.\n\nDon't imply the terms. Write them."
       },
       {
         "heading": "Worked example: walk-in session documentation",
@@ -649,8 +648,7 @@ export const guides: Guide[] =
     "publishedAt": "2026-10-20",
     "updatedAt": "2026-11-22",
     "relatedToolSlugs": [
-      "rental-lease-application",
-      "receipt-generator"
+      "rental-lease-application"
     ],
     "relatedGuideSlugs": [
       "what-to-include-on-a-receipt",
@@ -690,7 +688,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "What happens after approval for deposits and receipts?",
-        "body": "When an applicant pays a holding deposit, issue a receipt that states whether the deposit is refundable, under what conditions, and how it applies to move-in costs. Separate application payments from security deposits in your ledger, then move approved terms into a written lease rather than relying on the application alone. Upon approval, move terms into a written lease rather than relying on the application alone.\n\nDo the boring paperwork before the dramatic part of the job.\n\nFor the fields and wording that belong on those receipts, follow the companion guide at /guides/what-to-include-on-a-receipt/ and generate the PDF with the receipt generator. Applicants who see clear receipt language trust the process more, and your books stay cleaner when fees and deposits are labeled differently.\n\nGet it in writing.\n\nThe point isn't prettier prose - it's a paper trail that matches how you actually price, schedule, and collect so the next invoice doesn't restart the argument."
+        "body": "When an applicant pays a holding deposit, issue a receipt that states whether the deposit is refundable, under what conditions, and how it applies to move-in costs. Separate application payments from security deposits in your ledger, then move approved terms into a written lease rather than relying on the application alone. Upon approval, move terms into a written lease rather than relying on the application alone.\n\nDo the boring paperwork before the dramatic part of the job.\n\nFor the fields and wording that belong on those receipts, follow the companion guide at /guides/what-to-include-on-a-receipt/ and keep a payment-receipt PDF with your job records. Applicants who see clear receipt language trust the process more, and your books stay cleaner when fees and deposits are labeled differently.\n\nGet it in writing.\n\nThe point isn't prettier prose - it's a paper trail that matches how you actually price, schedule, and collect so the next invoice doesn't restart the argument."
       },
       {
         "heading": "Worked example: uniform screening flow",
@@ -803,8 +801,7 @@ export const guides: Guide[] =
     "relatedToolSlugs": [
       "quote-estimate-generator",
       "construction-estimate-template",
-      "contractor-invoice",
-      "receipt-generator"
+      "contractor-invoice"
     ],
     "relatedGuideSlugs": [
       "how-to-write-a-business-estimate",
@@ -852,7 +849,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "Worked example: kitchen remodel flow",
-        "body": "Example walkthrough:\n\nPractical version:\n\nA kitchen remodel starts as a construction estimate totaling eight thousand four hundred twenty dollars. One schedule we use in this example is a thirty percent deposit shown on the estimate. After cabinet install, you send a contractor invoice for the deposit or first progress draw using the same line labels.\n\nClients skim. Make the important line impossible to miss.\n\nA final invoice bills the balance minus payments received. Each document reuses quantity times rate math, then tax. If the client adds a pendant light package, issue a change order on the estimate or a new line on the next invoice with client approval noted.\n\nLabel sample numbers as examples.\n\nKeep every PDF in the job folder so tax questions and payment disputes have a paper trail. When payment posts, issue a receipt with the receipt generator rather than marking the invoice as paid only in email.\n\nThe point isn't prettier prose - it's a paper trail that matches how you actually price, schedule, and collect so the next invoice doesn't restart the argument."
+        "body": "Example walkthrough:\n\nPractical version:\n\nA kitchen remodel starts as a construction estimate totaling eight thousand four hundred twenty dollars. One schedule we use in this example is a thirty percent deposit shown on the estimate. After cabinet install, you send a contractor invoice for the deposit or first progress draw using the same line labels.\n\nClients skim. Make the important line impossible to miss.\n\nA final invoice bills the balance minus payments received. Each document reuses quantity times rate math, then tax. If the client adds a pendant light package, issue a change order on the estimate or a new line on the next invoice with client approval noted.\n\nLabel sample numbers as examples.\n\nKeep every PDF in the job folder so tax questions and payment disputes have a paper trail. When payment posts, issue a receipt with the payment-receipt PDF rather than marking the invoice as paid only in email.\n\nThe point isn't prettier prose - it's a paper trail that matches how you actually price, schedule, and collect so the next invoice doesn't restart the argument."
       },
       {
         "heading": "How do invoice, estimate, and quote compare side by side?",
@@ -976,7 +973,6 @@ export const guides: Guide[] =
       "quote-estimate-generator",
       "contractor-invoice",
       "construction-estimate-template",
-      "receipt-generator",
       "flooring-estimate"
     ],
     "relatedGuideSlugs": [
@@ -1081,7 +1077,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "How should progress billing reuse estimate line labels?",
-        "body": "When you convert an accepted estimate into a progress invoice, keep the same description text on billed lines so AP can match the pay app to the bid. Percent-complete billing still rests on line totals: if cabinets were $4,200 on the estimate and you bill 50% complete, the progress line should equal $2,100 before retainage.\n\nUse /tools/progress-invoice/ for contract value, percent complete, previously billed, and retainage. Issue a receipt from /tools/receipt-generator/ when a draw clears so the next invoice’s amount paid stays honest."
+        "body": "When you convert an accepted estimate into a progress invoice, keep the same description text on billed lines so AP can match the pay app to the bid. Percent-complete billing still rests on line totals: if cabinets were $4,200 on the estimate and you bill 50% complete, the progress line should equal $2,100 before retainage.\n\nUse /tools/progress-invoice/ for contract value, percent complete, previously billed, and retainage. Issue a receipt from /guides/what-to-include-on-a-receipt/ when a draw clears so the next invoice’s amount paid stays honest."
       }
     ],
     "faq": [
@@ -1137,8 +1133,7 @@ export const guides: Guide[] =
     "relatedToolSlugs": [
       "freelance-web-design-contract",
       "contractor-invoice",
-      "simple-nda",
-      "receipt-generator"
+      "simple-nda"
     ],
     "relatedGuideSlugs": [
       "nda-basics-for-freelancers",
@@ -1280,13 +1275,12 @@ export const guides: Guide[] =
   {
     "slug": "what-to-include-on-a-receipt",
     "title": "How to Write a Receipt for Payment",
-    "metaDescription": "How to write a receipt of payment: who paid whom, date, amount, method, invoice reference, and balance. Free PDF receipt generator for services.",
+    "metaDescription": "How to write a receipt of payment: who paid whom, date, amount, method, invoice reference, and balance. Free PDF payment-receipt PDF for services.",
     "answerFirst": "Show who paid whom, the date, a unique receipt number, the amount, the payment method, and what it covers. If it pays an invoice, add that invoice number. Example: $1,200 by card toward invoice 1047, tax shown separately. Keep a copy. This guide covers a payment receipt for goods or services, not a monthly rent receipt.",
     "publishedAt": "2026-10-21",
     "updatedAt": "2026-11-22",
     "legalNote": "This article is not legal or tax advice. Recordkeeping and tax rules vary by jurisdiction. Confirm requirements with a qualified professional for your situation.",
     "relatedToolSlugs": [
-      "receipt-generator",
       "contractor-invoice",
       "quote-estimate-generator"
     ],
@@ -1300,7 +1294,7 @@ export const guides: Guide[] =
       "Add a unique receipt number, payment date, and invoice or job reference.",
       "Describe what was paid for and record amount paid plus payment method.",
       "Note tax if applicable and any remaining balance for partial payments.",
-      "Export the PDF from the receipt generator and file it with the related invoice."
+      "Export the PDF from the payment-receipt PDF and file it with the related invoice."
     ],
     "sources": [
       {
@@ -1322,7 +1316,7 @@ export const guides: Guide[] =
     "sections": [
       {
         "heading": "How do you write a receipt of payment?",
-        "body": "Show who paid whom, the date, a unique receipt number, the amount, the payment method, and what it covers. If it pays an invoice, add that invoice number. Example: $1,200 by card toward invoice 1047, with tax shown separately. Keep a copy with the job file.\n\nI've cleaned this up the hard way more than once.\n\nThe IRS lists receipts and receipt books among documents that support gross receipts. Fill the same fields every time so client accounting can match the receipt to their invoice. Build the PDF in the free receipt generator so numbering and layout stay consistent across jobs.\n\nLabel sample numbers as examples.\n\nThis page is about a payment receipt for goods or services. It isn't a monthly rent receipt template for landlords.\n\nYou'll sleep better when the document matches the conversation.\n\nYes.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
+        "body": "Show who paid whom, the date, a unique receipt number, the amount, the payment method, and what it covers. If it pays an invoice, add that invoice number. Example: $1,200 by card toward invoice 1047, with tax shown separately. Keep a copy with the job file.\n\nI've cleaned this up the hard way more than once.\n\nThe IRS lists receipts and receipt books among documents that support gross receipts. Fill the same fields every time so client accounting can match the receipt to their invoice. Build the PDF in the free payment-receipt PDF so numbering and layout stay consistent across jobs.\n\nLabel sample numbers as examples.\n\nThis page is about a payment receipt for goods or services. It isn't a monthly rent receipt template for landlords.\n\nYou'll sleep better when the document matches the conversation.\n\nYes.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
       },
       {
         "heading": "What is a payment receipt?",
@@ -1330,7 +1324,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "What is the difference between a payment receipt and an invoice?",
-        "body": "Practical version:\n\nAn invoice requests payment. A receipt proves payment was made. You can have both on the same job: send the invoice, then issue a receipt when the money clears. Example: invoice 1047 asks for $2,000; receipt R-18 later shows $2,000 received by bank transfer on 12 March.\n\nClients skim. Make the important line impossible to miss.\n\nAn estimate proposes work and price. it's neither an invoice nor a receipt. The IRS lists both invoices and receipt books as supporting documents for gross receipts. Use the receipt generator after the contractor invoice is marked paid so both parties have matching copies the same day.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nWrite the trigger.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
+        "body": "Practical version:\n\nAn invoice requests payment. A receipt proves payment was made. You can have both on the same job: send the invoice, then issue a receipt when the money clears. Example: invoice 1047 asks for $2,000; receipt R-18 later shows $2,000 received by bank transfer on 12 March.\n\nClients skim. Make the important line impossible to miss.\n\nAn estimate proposes work and price. it's neither an invoice nor a receipt. The IRS lists both invoices and receipt books as supporting documents for gross receipts. Use the payment-receipt PDF after the contractor invoice is marked paid so both parties have matching copies the same day.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nWrite the trigger.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
       },
       {
         "heading": "How long should I keep receipt and invoice copies?",
@@ -1338,7 +1332,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "Can I make a PDF receipt?",
-        "body": "Label sample numbers as examples.\n\nYes. Email PDF receipts are widely used for service businesses. Create the receipt in the receipt generator, export the PDF, and send it the same day payment clears. Keep your copy in the same folder as the invoice. Serial receipt numbers prevent gaps that auditors flag.\n\nDon't leave this as a hallway promise.\n\nFor mobile card readers, include last four digits of the card when the processor provides them. That speeds up client expense reports. Match client preference for email or print, but always keep your own cloud copy.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nYes.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
+        "body": "Label sample numbers as examples.\n\nYes. Email PDF receipts are widely used for service businesses. Create the receipt in the payment-receipt PDF, export the PDF, and send it the same day payment clears. Keep your copy in the same folder as the invoice. Serial receipt numbers prevent gaps that auditors flag.\n\nDon't leave this as a hallway promise.\n\nFor mobile card readers, include last four digits of the card when the processor provides them. That speeds up client expense reports. Match client preference for email or print, but always keep your own cloud copy.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nYes.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
       },
       {
         "heading": "What seller and buyer details belong on a receipt?",
@@ -1350,11 +1344,11 @@ export const guides: Guide[] =
       },
       {
         "heading": "Worked example: contractor deposit receipt",
-        "body": "Example walkthrough:\n\nName every room in scope.\n\nSmith Renovations LLC receives $2,530 from Jane Doe on March 4 by card for a 30 percent deposit on a bathroom remodel per invoice 2026-014. The 30 percent is the deposit pattern on that job, not a required rate. Receipt notes balance due per invoice before final inspection. Client email and phone appear in the header for delivery.\n\nDo the boring paperwork before the dramatic part of the job.\n\nYou generate the PDF from the receipt generator, store a copy with the job file, and attach it to the thank-you email. Invoice 2026-014 still shows amount paid updating on the next progress bill. Both the invoice and the receipt support your income records.\n\nName every room in scope.\n\nWhen a client asks months later what was included, you want a PDF that answers without a scavenger hunt through old emails, voicemails, and half-remembered site walkthroughs.\n\nDon't imply the terms. Write them.\n\nKeep the copy.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
+        "body": "Example walkthrough:\n\nName every room in scope.\n\nSmith Renovations LLC receives $2,530 from Jane Doe on March 4 by card for a 30 percent deposit on a bathroom remodel per invoice 2026-014. The 30 percent is the deposit pattern on that job, not a required rate. Receipt notes balance due per invoice before final inspection. Client email and phone appear in the header for delivery.\n\nDo the boring paperwork before the dramatic part of the job.\n\nYou generate the PDF from the payment-receipt PDF, store a copy with the job file, and attach it to the thank-you email. Invoice 2026-014 still shows amount paid updating on the next progress bill. Both the invoice and the receipt support your income records.\n\nName every room in scope.\n\nWhen a client asks months later what was included, you want a PDF that answers without a scavenger hunt through old emails, voicemails, and half-remembered site walkthroughs.\n\nDon't imply the terms. Write them.\n\nKeep the copy.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
       },
       {
         "heading": "Receipt field checklist",
-        "body": "Practical version:\n\nMissing fields cause client accounting departments to reject your paperwork. Use the table when you train staff or set defaults in the receipt generator.\n\nI've cleaned this up the hard way more than once.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nYes.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream.",
+        "body": "Practical version:\n\nMissing fields cause client accounting departments to reject your paperwork. Use the table when you train staff or set defaults in the payment-receipt PDF.\n\nI've cleaned this up the hard way more than once.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nYes.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream.",
         "table": {
           "caption": "Payment receipt fields",
           "headers": [
@@ -1402,7 +1396,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "When should you issue a receipt after an estimate or catering deposit?",
-        "body": "Label sample numbers as examples.\n\nSend the receipt the same day the deposit clears. Reference the estimate, quote, or invoice number the payment applies to, and show any remaining balance. Build the PDF in /tools/receipt-generator/ so numbering stays consistent.\n\nClients skim. Make the important line impossible to miss.\n\nIf the deposit came from a free estimate or quote created in /tools/quote-estimate-generator/, put that document number in the invoice reference field. Catering deposits from /tools/catering-quote/ should cite the catering quote number and whether the deposit is refundable. Couples comparing vendor contracts can store each deposit receipt beside the signed PDF using /guides/wedding-vendor-contract-checklist/.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nWrite the trigger.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
+        "body": "Label sample numbers as examples.\n\nSend the receipt the same day the deposit clears. Reference the estimate, quote, or invoice number the payment applies to, and show any remaining balance. Build the PDF in /guides/what-to-include-on-a-receipt/ so numbering stays consistent.\n\nClients skim. Make the important line impossible to miss.\n\nIf the deposit came from a free estimate or quote created in /tools/quote-estimate-generator/, put that document number in the invoice reference field. Catering deposits from /tools/catering-quote/ should cite the catering quote number and whether the deposit is refundable. Couples comparing vendor contracts can store each deposit receipt beside the signed PDF using /guides/wedding-vendor-contract-checklist/.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nWrite the trigger.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
       },
       {
         "heading": "How do payment methods change what you record?",
@@ -1412,7 +1406,7 @@ export const guides: Guide[] =
     "faq": [
       {
         "question": "Do I need a receipt if I sent an invoice?",
-        "answer": "Yes when clients want proof of payment for reimbursement or taxes. Mark the invoice paid in your books and still issue a receipt if they ask. Corporate card programs often reject reimbursements without a receipt even when the invoice was already approved. Generate the PDF in /tools/receipt-generator/. Put the rule on the PDF. Keep the wording aligned with the matching estimate or invoice so nobody invents a third version of the story later. Make that explicit."
+        "answer": "Yes when clients want proof of payment for reimbursement or taxes. Mark the invoice paid in your books and still issue a receipt if they ask. Corporate card programs often reject reimbursements without a receipt even when the invoice was already approved. Generate the PDF in /guides/what-to-include-on-a-receipt/. Put the rule on the PDF. Keep the wording aligned with the matching estimate or invoice so nobody invents a third version of the story later. Make that explicit."
       },
       {
         "question": "Should receipts show tax?",
@@ -1754,13 +1748,12 @@ export const guides: Guide[] =
     "metaDescription": "Compare work orders, estimates, and invoices for service jobs. Learn the handoff sequence, when each document applies, and how to keep job files tidy.",
     "answerFirst": "Use three documents in sequence: an estimate to propose price and scope, a work order to assign the job to the crew, and an invoice to collect payment. Mixing them on one PDF invites disputes. Build each in the free estimate, work order, and contractor invoice tools.",
     "publishedAt": "2026-10-21",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-04",
     "legalNote": "This article is not legal or tax advice. Recordkeeping and tax rules vary by jurisdiction. Confirm requirements with a qualified professional for your situation.",
     "relatedToolSlugs": [
       "work-order",
       "quote-estimate-generator",
-      "contractor-invoice",
-      "receipt-generator"
+      "contractor-invoice"
     ],
     "relatedGuideSlugs": [
       "how-to-create-a-work-order",
@@ -1772,7 +1765,7 @@ export const guides: Guide[] =
       "Send an estimate that proposes scope, price, validity, and deposit terms.",
       "After acceptance, open a work order that assigns tasks, parts, and access notes to the crew.",
       "When work is done or a milestone hits, invoice with line labels that match the estimate and work order.",
-      "Issue a receipt after payment posts and file all four PDFs in the same job folder."
+      "After payment posts, keep proof of payment with the invoice using the fields in /guides/what-to-include-on-a-receipt/ and file estimate, work order, invoice, and payment record in one job folder."
     ],
     "sources": [
       {
@@ -1802,7 +1795,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "How does an invoice differ from a work order?",
-        "body": "An invoice requests payment for work completed or contractually due. A work order records what the crew was told to do and what they finished. Accounts payable needs invoice numbers, due dates, tax, and payment instructions; dispatch needs task status and parts used.\n\nInvoice line descriptions should mirror work order task names so AP can match timesheets and packing slips. Bill materials at quoted rates unless a change order authorized substitutes. Partial completion may warrant progress invoices tied to percent complete on the checklist. Close the work order when you invoice so technicians do not duplicate effort.\n\nUse /tools/contractor-invoice/ when the job came from a construction or service estimate so labels match. After payment posts, issue a receipt from /tools/receipt-generator/ rather than marking paid only in email."
+        "body": "An invoice requests payment for work completed or contractually due. A work order records what the crew was told to do and what they finished. Accounts payable needs invoice numbers, due dates, tax, and payment instructions; dispatch needs task status and parts used.\n\nInvoice line descriptions should mirror work order task names so AP can match timesheets and packing slips. Bill materials at quoted rates unless a change order authorized substitutes. Partial completion may warrant progress invoices tied to percent complete on the checklist. Close the work order when you invoice so technicians do not duplicate effort.\n\nUse /tools/contractor-invoice/ when the job came from a construction or service estimate so labels match. After payment posts, document payer records using /guides/what-to-include-on-a-receipt/ rather than marking paid only in email."
       },
       {
         "heading": "Is a work order a contract?",
@@ -1850,7 +1843,7 @@ export const guides: Guide[] =
               "Receipt",
               "Payer records",
               "After payment",
-              "<a href=\"/tools/receipt-generator/\">Receipt generator</a>"
+              "<a href=\"/guides/what-to-include-on-a-receipt/\">Receipt generator</a>"
             ]
           ]
         }
@@ -1888,6 +1881,18 @@ export const guides: Guide[] =
       {
         "question": "Where can I learn the fields to fill?",
         "answer": "Use /guides/how-to-create-a-work-order/ for a field checklist, and generate the PDF with /tools/work-order/ so estimate and invoice IDs stay linked. Sell with /tools/quote-estimate-generator/ and bill with /tools/contractor-invoice/."
+      },
+      {
+        "question": "Should estimate line IDs appear on the work order?",
+        "answer": "Yes when you use them internally. Reference the accepted estimate number in the work order notes and match task names to estimate lines so invoicing copies finished work without renaming scope mid-job."
+      },
+      {
+        "question": "Can one PDF be an estimate, work order, and invoice?",
+        "answer": "Avoid it. Buyers, crews, and AP read different fields—validity and deposits belong on estimates; safety and parts belong on work orders; due dates and tax belong on invoices. Cross-link IDs instead of merging document types."
+      },
+      {
+        "question": "When do construction jobs use the construction estimate tool instead of the general quote generator?",
+        "answer": "Use /tools/construction-estimate-template/ for trade jobs with measurable scope, allowances, and multi-phase labor. Use /tools/quote-estimate-generator/ for simpler service packages. Both pair with /tools/work-order/ and /tools/contractor-invoice/ after acceptance."
       }
     ]
   },
@@ -2085,8 +2090,7 @@ export const guides: Guide[] =
       "event-wedding-vendor-contract",
       "catering-quote",
       "photography-contract-template",
-      "videography-contract",
-      "receipt-generator"
+      "videography-contract"
     ],
     "relatedGuideSlugs": [
       "catering-quote-deposits",
@@ -2188,7 +2192,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "How do you match each vendor quote to the signed contract?",
-        "body": "Practical version:\n\nBefore you pay, open the quote and the contract side by side. Matching lines should agree on hours, guest guarantee, deliverable counts, overtime rates, and deposit dollars. If the contract is silent where the quote had a number, ask for a written amendment before money moves.\n\nSay the quiet assumption out loud in the document.\n\nCatering quotes belong in /tools/catering-quote/ so per-guest math and service fees stay explicit; deposit timing detail is in /guides/catering-quote-deposits/. Photography and videography clause deep-dives live in /guides/photography-contract-clauses/ and /guides/videography-contract-clauses/. When a deposit clears, issue a payment receipt from /tools/receipt-generator/ and keep the field list from /guides/what-to-include-on-a-receipt/ so refund fights later have a paper trail.\n\nGet it in writing.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
+        "body": "Practical version:\n\nBefore you pay, open the quote and the contract side by side. Matching lines should agree on hours, guest guarantee, deliverable counts, overtime rates, and deposit dollars. If the contract is silent where the quote had a number, ask for a written amendment before money moves.\n\nSay the quiet assumption out loud in the document.\n\nCatering quotes belong in /tools/catering-quote/ so per-guest math and service fees stay explicit; deposit timing detail is in /guides/catering-quote-deposits/. Photography and videography clause deep-dives live in /guides/photography-contract-clauses/ and /guides/videography-contract-clauses/. When a deposit clears, issue a payment receipt from /guides/what-to-include-on-a-receipt/ and keep the field list from /guides/what-to-include-on-a-receipt/ so refund fights later have a paper trail.\n\nGet it in writing.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
       },
       {
         "heading": "What florist, DJ, and planner rows often get skipped?",
@@ -2202,7 +2206,7 @@ export const guides: Guide[] =
       },
       {
         "question": "When should deposits be paid?",
-        "answer": "Popular vendors book years out. Pay retainer when you accept terms. Stagger deposits so cash flow is manageable. Calendar every due date the day you sign. Treat deposit percents as each vendor’s working pattern, not a universal rule. Issue a receipt from /tools/receipt-generator/ when each deposit clears. Don't leave it implied in a text thread."
+        "answer": "Popular vendors book years out. Pay retainer when you accept terms. Stagger deposits so cash flow is manageable. Calendar every due date the day you sign. Treat deposit percents as each vendor’s working pattern, not a universal rule. Issue a receipt from /guides/what-to-include-on-a-receipt/ when each deposit clears. Don't leave it implied in a text thread."
       },
       {
         "question": "What if we postpone the wedding?",
@@ -2531,8 +2535,7 @@ export const guides: Guide[] =
     "updatedAt": "2026-11-22",
     "relatedToolSlugs": [
       "quote-estimate-generator",
-      "contractor-invoice",
-      "receipt-generator"
+      "contractor-invoice"
     ],
     "relatedGuideSlugs": [
       "invoice-vs-estimate",
@@ -3130,9 +3133,9 @@ export const guides: Guide[] =
     "slug": "wedding-videography-contract",
     "title": "Wedding Videography Contract: What to Include",
     "metaDescription": "Wedding videography contracts: day timeline, ceremony audio, raw footage, highlight film, and rain plan. Free templates. Not legal advice.",
-    "answerFirst": "A wedding videography contract should lock the day timeline, ceremony audio plan, deliverables such as highlight film and raw footage policy, payment timing, and a rain or venue-change plan before the date is held. Cross-read general videography clauses, then draft wedding fields in the wedding videography contract template. You'll keep the same labels when you bill.",
+    "answerFirst": "A wedding videography contract should lock the day timeline, ceremony audio plan, deliverables such as highlight film and raw footage policy, payment timing, and a rain or venue-change plan before the date is held. Draft wedding fields in /tools/wedding-videography-contract-template/ first; use /guides/videography-contract-clauses/ for corporate or music-licensing topics that are not wedding-day specific.",
     "publishedAt": "2026-11-13",
-    "updatedAt": "2026-11-27",
+    "updatedAt": "2026-12-04",
     "relatedToolSlugs": [
       "wedding-videography-contract-template",
       "videography-contract",
@@ -3172,7 +3175,7 @@ export const guides: Guide[] =
     "sections": [
       {
         "heading": "What should a wedding videography contract cover?",
-        "body": "Cover the wedding date, coverage hours, locations, crew, day timeline, ceremony audio method, deliverables such as highlight film and raw footage rules, revision rounds, payment, cancellation, and a rain or venue-change plan. Couples compare vendors on those specifics, not on a single package name.\n\nDon't leave this as a hallway promise.\n\nThis page focuses on wedding-day details. For general videography topics such as music licensing, corporate approval chains, and archive policy, see /guides/videography-contract-clauses/ and cross-link from there rather than duplicating every clause here. Draft wedding fields in /tools/wedding-videography-contract-template/ (or the general /tools/videography-contract/ when the job is mixed). Brand and commercial films belong on /tools/video-production-contract/. When you need a broader vendor agreement alongside catering or DJ terms, use /tools/event-wedding-vendor-contract/ and the checklist at /guides/wedding-vendor-contract-checklist/.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
+        "body": "Cover the wedding date, coverage hours, locations, crew, day timeline, ceremony audio method, deliverables such as highlight film and raw footage rules, revision rounds, payment, cancellation, and a rain or venue-change plan. Couples compare vendors on those specifics, not on a single package name.\n\nDon't leave this as a hallway promise.\n\nThis page focuses on wedding-day details. Open /tools/wedding-videography-contract-template/ for ceremony-to-reception coverage defaults—the general /tools/videography-contract/ is for corporate and commercial shoots, not a substitute for wedding timeline and rain-plan fields. For music licensing, corporate approval chains, and archive policy, see /guides/videography-contract-clauses/. Brand and commercial films belong on /tools/video-production-contract/. When you need a broader vendor agreement alongside catering or DJ terms, use /tools/event-wedding-vendor-contract/ and the checklist at /guides/wedding-vendor-contract-checklist/.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
       },
       {
         "heading": "How do you write the wedding day timeline into the contract?",
@@ -3196,7 +3199,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "Worked example: Saturday wedding highlight package",
-        "body": "Example walkthrough:\n\nCoverage: ten hours, one lead and one second shooter, two locations with a thirty-minute travel buffer. Timeline exhibit: getting-ready nine a.m., ceremony four p.m., reception end eleven p.m. Ceremony audio: wireless lav on officiant plus backup recorder at the altar per venue approval.\n\nClients skim. Make the important line impossible to miss.\n\nDeliverables: five-to-seven minute highlight film within ninety days; full ceremony edit not included; raw footage available as a paid add-on with stated codec. Two revision rounds on highlight length and song choice from your licensed personal-use library. Copyright remains with the videographer; couple receives personal sharing rights. Rain plan: move ceremony to the covered patio listed by the venue, or reschedule once within twelve months if the venue closes. One payment pattern we use in this example is a forty percent retainer to hold the date and balance due thirty days before the wedding. Those percents are a working pattern for the sample, not an official rule. Map the same fields in /tools/videography-contract/ and store the signed PDF with the planner timeline.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
+        "body": "Example walkthrough:\n\nCoverage: ten hours, one lead and one second shooter, two locations with a thirty-minute travel buffer. Timeline exhibit: getting-ready nine a.m., ceremony four p.m., reception end eleven p.m. Ceremony audio: wireless lav on officiant plus backup recorder at the altar per venue approval.\n\nClients skim. Make the important line impossible to miss.\n\nDeliverables: five-to-seven minute highlight film within ninety days; full ceremony edit not included; raw footage available as a paid add-on with stated codec. Two revision rounds on highlight length and song choice from your licensed personal-use library. Copyright remains with the videographer; couple receives personal sharing rights. Rain plan: move ceremony to the covered patio listed by the venue, or reschedule once within twelve months if the venue closes. One payment pattern we use in this example is a forty percent retainer to hold the date and balance due thirty days before the wedding. Those percents are a working pattern for the sample, not an official rule. Map the same fields in /tools/wedding-videography-contract-template/, export the PDF, and store it with the planner timeline.\n\nLabel sample numbers as examples.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
       },
       {
         "heading": "What wedding-specific checklist should you run before signing?",
@@ -3266,7 +3269,7 @@ export const guides: Guide[] =
       },
       {
         "question": "Which tools should I use?",
-        "answer": "Draft the film agreement in /tools/wedding-videography-contract-template/ (or /tools/videography-contract/ for mixed jobs). Use /tools/event-wedding-vendor-contract/ when you need a broader wedding vendor services agreement. Put the rule on the PDF."
+        "answer": "Draft wedding film agreements in /tools/wedding-videography-contract-template/. Use /tools/videography-contract/ for corporate or commercial shoots, not as the primary wedding booking form. Use /tools/event-wedding-vendor-contract/ when you need a broader vendor services agreement. Put the rule on the PDF."
       },
       {
         "question": "Do I need music licensing language?",
@@ -3286,7 +3289,6 @@ export const guides: Guide[] =
       "contractor-invoice",
       "progress-invoice",
       "construction-estimate-template",
-      "receipt-generator",
       "work-order"
     ],
     "relatedGuideSlugs": [
@@ -3335,7 +3337,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "How should deposits and balance due appear?",
-        "body": "Practical version:\n\nShow the invoice subtotal and tax, then subtract the deposit or prior payments as amount already paid so the balance due is obvious on the PDF. Hiding the deposit in an email thread is how clients overpay or underpay progress draws.\n\nDo the boring paperwork before the dramatic part of the job.\n\nDeposit size on the original estimate is a working pattern you set for that job, not an official industry percentage. On the invoice, use the actual dollars received. State payment instructions and a calendar due date such as net fifteen days when that's your term for the draw. When the payment clears, send a receipt from /tools/receipt-generator/ so the invoice asks for money and the receipt proves it was received. IRS recordkeeping materials stress keeping support for income; deposit and balance invoices together tell that story.\n\nFile the PDF with the job.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
+        "body": "Practical version:\n\nShow the invoice subtotal and tax, then subtract the deposit or prior payments as amount already paid so the balance due is obvious on the PDF. Hiding the deposit in an email thread is how clients overpay or underpay progress draws.\n\nDo the boring paperwork before the dramatic part of the job.\n\nDeposit size on the original estimate is a working pattern you set for that job, not an official industry percentage. On the invoice, use the actual dollars received. State payment instructions and a calendar due date such as net fifteen days when that's your term for the draw. When the payment clears, send a receipt from /guides/what-to-include-on-a-receipt/ so the invoice asks for money and the receipt proves it was received. IRS recordkeeping materials stress keeping support for income; deposit and balance invoices together tell that story.\n\nFile the PDF with the job.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
       },
       {
         "heading": "Worked example: invoice 220 after a $1,000 deposit",
@@ -3434,7 +3436,6 @@ export const guides: Guide[] =
     "updatedAt": "2026-11-22",
     "relatedToolSlugs": [
       "contractor-invoice",
-      "receipt-generator",
       "quote-estimate-generator",
       "invoice-late-fee-calculator"
     ],
@@ -3483,7 +3484,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "When should you use due on receipt?",
-        "body": "Due on receipt means pay when you get this invoice. It's the tightest common term. Use it for materials already purchased, emergency service, or clients who asked for COD-style billing. Still print a calendar due date equal to the invoice date so software and reminders have a hard field.\n\nSome clients treat due on receipt as \"we'll pay this week.\" Others treat it as a suggestion. If you need the money before you order cabinets, collect a deposit on the estimate or first invoice and state that materials don't ship until funds clear. Pair the invoice with clear payment instructions (ACH, card link, check address).\n\nAfter the money posts, send a receipt from /tools/receipt-generator/ so the invoice asked for payment and the receipt proves it arrived. For how invoices differ from estimates in the first place, see /guides/invoice-vs-estimate/. If a client keeps paying a week after a due-on-receipt invoice, that's a sign to move them to Net 7 with a written due date rather than keep chasing."
+        "body": "Due on receipt means pay when you get this invoice. It's the tightest common term. Use it for materials already purchased, emergency service, or clients who asked for COD-style billing. Still print a calendar due date equal to the invoice date so software and reminders have a hard field.\n\nSome clients treat due on receipt as \"we'll pay this week.\" Others treat it as a suggestion. If you need the money before you order cabinets, collect a deposit on the estimate or first invoice and state that materials don't ship until funds clear. Pair the invoice with clear payment instructions (ACH, card link, check address).\n\nAfter the money posts, send a receipt from /guides/what-to-include-on-a-receipt/ so the invoice asked for payment and the receipt proves it arrived. For how invoices differ from estimates in the first place, see /guides/invoice-vs-estimate/. If a client keeps paying a week after a due-on-receipt invoice, that's a sign to move them to Net 7 with a written due date rather than keep chasing."
       },
       {
         "heading": "How do you write payment terms on a contractor invoice?",
@@ -3556,7 +3557,7 @@ export const guides: Guide[] =
       },
       {
         "question": "Do I need a receipt if the invoice says paid?",
-        "answer": "A receipt is clearer for the payer's records. After funds clear, send a receipt from /tools/receipt-generator/ and keep it with the invoice. See /guides/what-to-include-on-a-receipt/ for the fields that matter."
+        "answer": "A receipt is clearer for the payer's records. After funds clear, send a receipt from /guides/what-to-include-on-a-receipt/ and keep it with the invoice. See /guides/what-to-include-on-a-receipt/ for the fields that matter."
       },
       {
         "question": "What are invoice payment terms?",
