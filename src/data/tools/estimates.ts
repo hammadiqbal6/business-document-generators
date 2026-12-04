@@ -90,12 +90,12 @@ export const constructionEstimate: ToolDefinition = {
       },
       {
         heading: 'After the client accepts: invoice, then receipt',
-        body: 'Accepted estimates become invoices—do not reuse the estimate PDF as a request for payment. Open /tools/contractor-invoice/ (or Convert to invoice from the free estimate generator) and keep the same line labels. When a deposit or progress payment clears, send a payment receipt and keep a payment-receipt PDF in the job file. That quote → invoice → receipt chain is what AP and job folders expect.',
+        body: 'Accepted estimates become invoices—do not reuse the estimate PDF as a request for payment. Open /tools/contractor-invoice/ (or Convert to invoice from the free estimate generator) and keep the same line labels. When a deposit or progress payment clears, mark the invoice paid and keep a payment receipt in the job file. That quote → invoice → receipt chain is what AP and job folders expect.',
       },
     ],
     workedExample: {
       heading: 'Worked example: kitchen remodel construction quote',
-      body: 'Summit Build Co. prices Jordan Lee’s kitchen remodel as construction quote CE-2026-014. Sample lines (illustrative, not rate advice): cabinet demolition $850 lump sum; cabinets $4,200 materials plus 24 hrs × $75 install; LVP flooring 220 sq ft materials at $3.25 and labor at $2.50. Subtotal rolls from those lines, tax at 8.31% applies, and a 30% deposit shows on the PDF. Notes exclude plumbing, electrical, and appliance moves, with a $400 substrate allowance.\n\nChange any rate and the preview updates immediately. After Jordan accepts, bill the deposit on /tools/contractor-invoice/ and email a receipt and keep a payment-receipt PDF in the job file when the ACH clears. Scope changes mid-job belong on /tools/change-order-template/.',
+      body: 'Summit Build Co. prices Jordan Lee’s kitchen remodel as construction quote CE-2026-014. Sample lines (illustrative, not rate advice): cabinet demolition $850 lump sum; cabinets $4,200 materials plus 24 hrs × $75 install; LVP flooring 220 sq ft materials at $3.25 and labor at $2.50. Subtotal rolls from those lines, tax at 8.31% applies, and a 30% deposit shows on the PDF. Notes exclude plumbing, electrical, and appliance moves, with a $400 substrate allowance.\n\nChange any rate and the preview updates immediately. After Jordan accepts, bill the deposit on /tools/contractor-invoice/; when the ACH clears, mark that invoice paid and email a payment receipt. Scope changes mid-job belong on /tools/change-order-template/.',
     },
     commonMistakes: [
       'Omitting a validity date so prices drift while the client delays.',
@@ -249,7 +249,7 @@ export const contractorInvoice: ToolDefinition = {
       },
       {
         heading: 'Quote → invoice → receipt (next steps)',
-        body: 'Price first with /tools/quote-estimate-generator/ or /tools/construction-estimate-template/. After acceptance, bill here so AP sees the same descriptions. When money clears, send a payment receipt and keep a payment-receipt PDF in the job file instead of editing the invoice into a “paid” stamp. Multi-draw jobs with retainage belong on /tools/progress-invoice/.',
+        body: 'Price first with /tools/quote-estimate-generator/ or /tools/construction-estimate-template/. After acceptance, bill here so AP sees the same descriptions. When money clears, mark the invoice paid and keep a payment receipt in the job file instead of editing the PDF into a “paid” stamp only. Multi-draw jobs with retainage belong on /tools/progress-invoice/.',
       },
       {
         heading: 'What to show for deposits and prior payments',
@@ -258,7 +258,7 @@ export const contractorInvoice: ToolDefinition = {
     ],
     workedExample: {
       heading: 'Worked example: progress invoice after an accepted estimate',
-      body: 'Sample INV-2026-088 bills $3,500 labor progress plus $715 materials from kitchen remodel estimate CE-2026-014, applies 8.31% tax, subtracts a $2,500 deposit, and shows the remaining balance with Net 14 terms. After Jordan pays, Summit Build sends a receipt and keep a payment-receipt PDF in the job file with the same invoice number in the notes.',
+      body: 'Sample INV-2026-088 bills $3,500 labor progress plus $715 materials from kitchen remodel estimate CE-2026-014, applies 8.31% tax, subtracts a $2,500 deposit, and shows the remaining balance with Net 14 terms. After Jordan pays, Summit Build marks the invoice paid and keeps a payment receipt with the same invoice number in the notes.',
     },
     commonMistakes: [
       'Reusing invoice numbers across jobs.',
@@ -270,7 +270,7 @@ export const contractorInvoice: ToolDefinition = {
       'Send PDF plus a plain-text payment reminder.',
       'Price the job first with the free quote generator at /tools/quote-estimate-generator/ or the construction estimate generator at /tools/construction-estimate-template/.',
       'For contract draws with retainage and balance-to-finish, use /tools/progress-invoice/.',
-      'When a deposit clears, issue a payment receipt and keep a payment-receipt PDF in the job file.',
+      'When a deposit clears, mark the invoice paid and keep a payment receipt in the job file.',
       'Free PDF export—no signup, no watermark; drafts stay in this browser only.',
     ],
     faq: [
@@ -542,7 +542,7 @@ export const cateringQuote: ToolDefinition = {
       },
       {
         heading: 'Sample catering quote layout',
-        body: 'A readable sample quote usually has four blocks: event header (client, date, venue, guarantee), menu summary with dietary counts, priced lines (food, labor, delivery), and fees (service charge, tax, deposit). Keep service charge and gratuity on separate lines with short definitions.\n\nFor a longer walkthrough with a full corporate lunch quotation you can copy line by line, see /guides/catering-quotation-example/. Deposit timing patterns live in /guides/catering-quote-deposits/. When a deposit clears, issue a payment receipt and keep a payment-receipt PDF in the job file and keep the field list in /guides/what-to-include-on-a-receipt/.',
+        body: 'A readable sample quote usually has four blocks: event header (client, date, venue, guarantee), menu summary with dietary counts, priced lines (food, labor, delivery), and fees (service charge, tax, deposit). Keep service charge and gratuity on separate lines with short definitions.\n\nFor a longer walkthrough with a full corporate lunch quotation you can copy line by line, see /guides/catering-quotation-example/. Deposit timing patterns live in /guides/catering-quote-deposits/. When a deposit clears, mark the invoice paid, keep a payment receipt, and use the field list in /guides/what-to-include-on-a-receipt/.',
       },
       {
         heading: 'Service fee, tax, and deposit notes',
@@ -551,7 +551,7 @@ export const cateringQuote: ToolDefinition = {
     ],
     workedExample: {
       heading: 'Worked example: corporate lunch quote (illustrative)',
-      body: 'Hearth & Table Catering issues quote CQ-226 for Alex Chen’s company autumn lunch on 12 Nov at Pier 56. Guest count 60. Menu: buffet herb chicken, roasted vegetables, grain salad, rolls, cookies; water and iced tea; six vegetarian and two gluten-free plated meals.\n\nIllustrative math (not a rate recommendation): food 60 × $28 = $1,680; staff 3 × 4 hrs × $45 = $540; delivery $125. Service fee 18% on the food line; tax at the local rate you confirm; deposit 40% of the grand total to hold the date, with final count due seven days prior. Enter the same lines in this generator, preview, and export. After the deposit clears, send a receipt and keep a payment-receipt PDF in the job file.',
+      body: 'Hearth & Table Catering issues quote CQ-226 for Alex Chen’s company autumn lunch on 12 Nov at Pier 56. Guest count 60. Menu: buffet herb chicken, roasted vegetables, grain salad, rolls, cookies; water and iced tea; six vegetarian and two gluten-free plated meals.\n\nIllustrative math (not a rate recommendation): food 60 × $28 = $1,680; staff 3 × 4 hrs × $45 = $540; delivery $125. Service fee 18% on the food line; tax at the local rate you confirm; deposit 40% of the grand total to hold the date, with final count due seven days prior. Enter the same lines in this generator, preview, and export. After the deposit clears, mark the invoice paid and keep a payment receipt in the job file.',
     },
     commonMistakes: [
       'Forgetting overtime staff rates for late events.',
@@ -706,7 +706,7 @@ export const quoteEstimate: ToolDefinition = {
       },
       {
         heading: 'Industry variants that reuse the same form',
-        body: 'Consulting and IT: fixed assessment day plus hourly documentation, as in the sample defaults. Landscaping or handyman: units such as sq ft, hour, or lump sum with a site-visit exclusion. Cleaning: flat visit plus add-on lines—when you bill after the visit, switch to /tools/cleaning-service-invoice/. Catering events belong in /tools/catering-quote/ so guest count and service fee fields stay filled.\n\nQuote vs estimate wording: quotes are often firmer offers; estimates signal approximate cost. Say whether totals may change after discovery. After acceptance, reuse lines in /tools/contractor-invoice/ and send a payment receipt and keep a payment-receipt PDF in the job file.',
+        body: 'Consulting and IT: fixed assessment day plus hourly documentation, as in the sample defaults. Landscaping or handyman: units such as sq ft, hour, or lump sum with a site-visit exclusion. Cleaning: flat visit plus add-on lines—when you bill after the visit, switch to /tools/cleaning-service-invoice/. Catering events belong in /tools/catering-quote/ so guest count and service fee fields stay filled.\n\nQuote vs estimate wording: quotes are often firmer offers; estimates signal approximate cost. Say whether totals may change after discovery. After acceptance, reuse lines in /tools/contractor-invoice/ and mark the invoice paid and keep a payment receipt in the job file.',
       },
       {
         heading: 'By trade: when to switch to a dedicated template',
@@ -714,7 +714,7 @@ export const quoteEstimate: ToolDefinition = {
       },
       {
         heading: 'Next step after acceptance: invoice, then receipt',
-        body: 'When the client accepts, use Convert to invoice (or open /tools/contractor-invoice/) so line items match what they approved. After a deposit or final payment clears, send a payment receipt and keep a payment-receipt PDF in the job file. Keep estimate number → invoice number → receipt notes in the same job folder.',
+        body: 'When the client accepts, use Convert to invoice (or open /tools/contractor-invoice/) so line items match what they approved. After a deposit or final payment clears, mark the invoice paid and keep a payment receipt in the job file. Keep estimate number → invoice number → receipt notes in the same job folder.',
       },
     ],
     workedExample: {
@@ -730,7 +730,7 @@ export const quoteEstimate: ToolDefinition = {
     tips: [
       'Number every estimate and archive the exported file.',
       'After acceptance, use Convert to invoice (or open /tools/contractor-invoice/) so line items match what the client approved.',
-      'When the client pays a deposit, issue a payment receipt and keep a payment-receipt PDF in the job file.',
+      'When the client pays a deposit, mark the invoice paid and keep a payment receipt in the job file.',
       'For full remodel bids with allowances, switch to the construction estimate template at /tools/construction-estimate-template/.',
     ],
     faq: [
@@ -1659,7 +1659,7 @@ export const progressInvoice: ToolDefinition = {
     tips: [
       'Keep application numbers sequential (App 1, App 2) even if invoice prefixes differ.',
       'Mirror the same party names and job address you used on the estimate and change orders.',
-      'When the draw clears, issue a payment receipt and keep a payment-receipt PDF in the job file.',
+      'When the draw clears, mark the invoice paid and keep a payment receipt in the job file.',
       'For open line-item billing without percent complete, use /tools/contractor-invoice/ instead.',
     ],
     faq: [
@@ -1871,7 +1871,7 @@ export const invoiceLateFeeCalculator: ToolDefinition = {
     ],
     tips: [
       'Put the late-fee rule on the original invoice so the reminder is not a surprise.',
-      'After they pay, issue a receipt and keep a payment-receipt PDF in the job file that references the same invoice number.',
+      'After they pay, mark the invoice paid and keep a payment receipt that references the same invoice number.',
       'Keep the calculation PDF with the invoice in your records—IRS guidance expects documents that support gross receipts.',
     ],
     faq: [
@@ -2566,7 +2566,7 @@ export const handymanEstimate: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'What belongs on a handyman estimate',
-        body: 'List each task so the client can check them off on job day. Separate trip or minimum fees from labor hours. Call out client-supplied parts versus materials you buy. State access notes (pets, locked rooms) and a short validity window—hardware prices move.\n\nFor full remodel bids with allowances, use /tools/construction-estimate-template/. For a mixed-service quote without a punch list, use /tools/quote-estimate-generator/. After acceptance, bill on /tools/contractor-invoice/ and send a receipt and keep a payment-receipt PDF in the job file.',
+        body: 'List each task so the client can check them off on job day. Separate trip or minimum fees from labor hours. Call out client-supplied parts versus materials you buy. State access notes (pets, locked rooms) and a short validity window—hardware prices move.\n\nFor full remodel bids with allowances, use /tools/construction-estimate-template/. For a mixed-service quote without a punch list, use /tools/quote-estimate-generator/. After acceptance, bill on /tools/contractor-invoice/ and mark the invoice paid and keep a payment receipt in the job file.',
       },
       {
         heading: 'Hourly vs flat task lines',

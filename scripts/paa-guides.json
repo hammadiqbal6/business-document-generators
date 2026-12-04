@@ -8,7 +8,6 @@
     "updatedAt": "2026-11-19",
     "relatedToolSlugs": [
       "contractor-invoice",
-      "receipt-generator",
       "quote-estimate-generator"
     ],
     "relatedGuideSlugs": [
@@ -56,7 +55,7 @@
       },
       {
         "heading": "When should you use due on receipt?",
-        "body": "Due on receipt means pay when you get this invoice. It is the tightest common term. Use it for materials already purchased, emergency service, or clients who asked for COD-style billing. Still print a calendar due date equal to the invoice date so software and reminders have a hard field.\n\nSome clients treat due on receipt as \"we'll pay this week.\" Others treat it as a suggestion. If you need the money before you order cabinets, collect a deposit on the estimate or first invoice and state that materials do not ship until funds clear. Pair the invoice with clear payment instructions (ACH, card link, check address).\n\nAfter the money posts, send a receipt from /tools/receipt-generator/ so the invoice asked for payment and the receipt proves it arrived. For how invoices differ from estimates in the first place, see /guides/invoice-vs-estimate/."
+        "body": "Due on receipt means pay when you get this invoice. It is the tightest common term. Use it for materials already purchased, emergency service, or clients who asked for COD-style billing. Still print a calendar due date equal to the invoice date so software and reminders have a hard field.\n\nSome clients treat due on receipt as \"we'll pay this week.\" Others treat it as a suggestion. If you need the money before you order cabinets, collect a deposit on the estimate or first invoice and state that materials do not ship until funds clear. Pair the invoice with clear payment instructions (ACH, card link, check address).\n\nAfter the money posts, mark the invoice paid in /tools/contractor-invoice/ and keep a payment receipt so the invoice asked for payment and the receipt proves it arrived. For how invoices differ from estimates in the first place, see /guides/invoice-vs-estimate/."
       },
       {
         "heading": "How do you write payment terms on a contractor invoice?",
@@ -129,7 +128,7 @@
       },
       {
         "question": "Do I need a receipt if the invoice says paid?",
-        "answer": "A receipt is clearer for the payer's records. After funds clear, send a receipt from /tools/receipt-generator/ and keep it with the invoice. See /guides/what-to-include-on-a-receipt/ for the fields that matter."
+        "answer": "A receipt is clearer for the payer's records. After funds clear, mark the invoice paid in /tools/contractor-invoice/ and keep a payment receipt with the invoice. See /guides/what-to-include-on-a-receipt/ for the fields that matter."
       }
     ]
   },

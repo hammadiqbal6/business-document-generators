@@ -255,7 +255,7 @@ export const videographyContract: ToolDefinition = {
       },
       {
         heading: 'Deposit and payment schedule',
-        body: 'Spell out the deposit amount, when it is due, and whether it is refundable. Many commercial videographers take roughly one-third on signing to hold the calendar, with the balance due on delivery or a few days before the shoot. Put the same numbers in the fee fields and the payment clause so the client is not reading two stories.\n\nIf the job has milestones (rough cut, picture lock, final files), tie each invoice to a deliverable. Late-payment pauses on non-critical edits are fine when you state them up front. Bill retainers on /tools/contractor-invoice/ and confirm cleared payments with a payment-receipt PDF in your records.',
+        body: 'Spell out the deposit amount, when it is due, and whether it is refundable. Many commercial videographers take roughly one-third on signing to hold the calendar, with the balance due on delivery or a few days before the shoot. Put the same numbers in the fee fields and the payment clause so the client is not reading two stories.\n\nIf the job has milestones (rough cut, picture lock, final files), tie each invoice to a deliverable. Late-payment pauses on non-critical edits are fine when you state them up front. Bill retainers on /tools/contractor-invoice/ and confirm cleared payments by marking the invoice paid and filing a payment receipt.',
       },
       {
         heading: 'Copyright, licence, and portfolio use',
@@ -462,7 +462,7 @@ export const weddingVideographyContract: ToolDefinition = {
       },
       {
         heading: 'Retainer, overtime, and rain plans',
-        body: 'Many wedding studios take about 40% on signing to hold the calendar, with balance due about 30 days before the event—treat those percents as a working pattern, not a rule. Put overtime hourly rates in writing before the reception runs late. Outdoor vows need a rain plan so a washout does not become an unpaid reshoot.\n\nWhen a stills photographer is on the same day, pair this video agreement with /tools/photography-contract-template/. Other vendors can use /tools/event-wedding-vendor-contract/. Bill the retainer on /tools/contractor-invoice/ and confirm cleared payments with a payment-receipt PDF in your records.',
+        body: 'Many wedding studios take about 40% on signing to hold the calendar, with balance due about 30 days before the event—treat those percents as a working pattern, not a rule. Put overtime hourly rates in writing before the reception runs late. Outdoor vows need a rain plan so a washout does not become an unpaid reshoot.\n\nWhen a stills photographer is on the same day, pair this video agreement with /tools/photography-contract-template/. Other vendors can use /tools/event-wedding-vendor-contract/. Bill the retainer on /tools/contractor-invoice/ and confirm cleared payments by marking the invoice paid and filing a payment receipt.',
       },
       {
         heading: 'Rights for couples vs commercial reuse',
@@ -1181,7 +1181,7 @@ export const independentContractorAgreement: ToolDefinition = {
       },
       {
         heading: 'Payment, expenses, and records',
-        body: 'Spell out fixed fees versus hourly rates, milestone triggers, Net terms, and whether expenses need pre-approval. Keep signed agreements with invoices and payment records. IRS small-business recordkeeping guidance treats invoices and related papers as support for gross receipts and expenses; retention periods vary with the type of tax record.\n\nBill milestones with /tools/contractor-invoice/ and confirm cleared payments with a payment-receipt PDF in your records. For creative scopes with revision rounds, cross-check /tools/freelance-web-design-contract/ or /guides/freelance-contract-what-to-include/.',
+        body: 'Spell out fixed fees versus hourly rates, milestone triggers, Net terms, and whether expenses need pre-approval. Keep signed agreements with invoices and payment records. IRS small-business recordkeeping guidance treats invoices and related papers as support for gross receipts and expenses; retention periods vary with the type of tax record.\n\nBill milestones with /tools/contractor-invoice/ and confirm cleared payments by marking the invoice paid and filing a payment receipt. For creative scopes with revision rounds, cross-check /tools/freelance-web-design-contract/ or /guides/freelance-contract-what-to-include/.',
       },
       {
         heading: 'IP, confidentiality, and change orders',
