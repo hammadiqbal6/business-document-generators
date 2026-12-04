@@ -56,16 +56,29 @@ function organizationLogo() {
   };
 }
 
+/**
+ * BreadcrumbList for Google rich results.
+ * Each ListItem carries an explicit `name` and a nested `item` with `@id` + `name`
+ * so Search Console does not report “Unnamed item”. Names must match visible crumbs.
+ */
 export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: item.name,
-      item: absoluteUrl(item.path),
-    })),
+    itemListElement: items.map((item, i) => {
+      const url = absoluteUrl(item.path);
+      const name = item.name.trim();
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        name,
+        item: {
+          '@type': 'WebPage',
+          '@id': url,
+          name,
+        },
+      };
+    }),
   };
 }
 
@@ -182,12 +195,18 @@ export function howToJsonLd(opts: {
     name: opts.name,
     description: opts.description,
     url: opts.url,
-    step: opts.steps.map((text, i) => ({
-      '@type': 'HowToStep',
-      position: i + 1,
-      name: `Step ${i + 1}`,
-      text,
-    })),
+    step: opts.steps.map((text, i) => {
+      const trimmed = text.trim();
+      // Use the visible step text as the step name (Google rejects empty/unnamed steps).
+      const name =
+        trimmed.length <= 110 ? trimmed : `${trimmed.slice(0, 107).replace(/\s+\S*$/, '')}…`;
+      return {
+        '@type': 'HowToStep',
+        position: i + 1,
+        name,
+        text: trimmed,
+      };
+    }),
   };
 }
 

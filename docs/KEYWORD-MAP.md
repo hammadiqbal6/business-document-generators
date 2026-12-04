@@ -20,7 +20,7 @@
 | `/tools/rental-lease-application/` | rental application form | lease application template, tenant application PDF | long-tail |
 | `/tools/simple-nda/` | simple NDA | NDA template free, mutual NDA generator | long-tail |
 | `/tools/work-order/` | work order | work order template, service work order form | long-tail |
-| `/tools/receipt-generator/` | receipt generator | payment receipt template, service receipt PDF, PDF receipt generator | long-tail |
+| `/tools/receipt-generator/` | — **HIDDEN (gone/404)** | — | See `docs/hidden-pages.md` (Publisher Policies risk) |
 | `/tools/quote-estimate-generator/` | free estimate generator | estimate generator free, free instant quote, quote estimate generator, free quote generator, free estimate maker, free estimates online, billing quote; light construction quote → construction-estimate-template | long-tail; do not chase head “estimate generator free” alone |
 | `/tools/independent-contractor-agreement/` | independent contractor agreement | independent contractor agreement contract, independent contractor agreement template, contractor agreement form | near page 1: independent contractor agreement contract |
 | `/tools/timesheet-template/` | timesheet template | timesheet generator, weekly timesheet PDF | long-tail |
@@ -36,7 +36,7 @@
 | `/tools/handyman-estimate/` | handyman estimate template | handyman estimate, handyman quote, odd job estimate | trade preset of commercial estimate |
 | `/tools/pressure-washing-estimate/` | pressure washing estimate template | pressure washing estimate, power washing quote, house wash estimate | trade preset of commercial estimate |
 | `/tools/cleaning-estimate/` | cleaning estimate template | cleaning estimate, house cleaning estimate, cleaning quote | trade preset; invoice after visit → cleaning-service-invoice |
-| `/guides/construction-estimate-that-wins-jobs/` | how to write a construction estimate | construction quote, construction estimate example, how to create a contractor estimate (301 from retired slug) | supports estimate tool |
+| `/guides/construction-estimate-that-wins-jobs/` | construction estimate that wins jobs | remodel bid checklist, construction bid presentation, bathroom estimate example; generator → construction-estimate-template; general quotes → how-to-write-a-business-estimate | supports tool; differentiated from generator |
 | `/guides/photography-contract-clauses/` | photography contract clauses | photography contract explained | supports photo contract |
 | `/guides/catering-quote-deposits/` | catering quote deposit | wedding catering pricing | supports catering quote |
 | `/guides/tattoo-consent-documentation/` | tattoo consent form requirements | tattoo waiver explained | supports consent tool |
@@ -44,7 +44,7 @@
 | `/guides/invoice-vs-estimate/` | invoice vs estimate vs quote | quote vs estimate, estimate vs invoice, when to use estimate or invoice | differentiates estimate vs invoice tools |
 | `/guides/line-item-totals-explained/` | what is a line total | line item total, estimate tax deposit math | supports all commercial generators |
 | `/guides/freelance-payment-schedule-milestones/` | freelance payment schedule | web design contract milestones | supports freelance contract tool |
-| `/guides/what-to-include-on-a-receipt/` | how to write a receipt of payment | payment receipt, PDF receipt | receipt-generator, contractor-invoice |
+| `/guides/what-to-include-on-a-receipt/` | how to write a receipt of payment | payment receipt, PDF receipt | contractor-invoice (generator hidden) |
 | `/guides/cleaning-invoice-rates-line-items/` | cleaning invoice rates | cleaning line items | cleaning-service-invoice |
 | `/guides/nda-basics-for-freelancers/` | NDA basics for freelancers | mutual NDA explained | simple-nda, freelance-web-design-contract |
 | `/guides/work-order-vs-invoice-vs-estimate/` | work order vs invoice vs estimate | job ticket vs quote | work-order, quote-estimate-generator |

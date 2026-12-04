@@ -1,12 +1,42 @@
 # AGENTS.md — Docuklin
 
-Standing instructions for agents. Read **[`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md)** before planning growth, SEO, or content work (live metrics + Done / Remaining queue). **Mandatory on every change/PR:** update **[`README.md`](README.md)** and **[`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md)** in the **same PR** with what was done and what remains (clear **Done** / **Remaining** sections). Do not invent metrics. Also read **SEO state** below before rediscovering indexing, Bing/GSC, or re-litigating settled audit findings. Guide and article voice: **[`docs/WRITING-GUIDE.md`](docs/WRITING-GUIDE.md)** (practitioner peer voice; banned filler; `scripts/audit/ai-style-check.mjs`). `.cursor/rules/` points here.
+Standing instructions for agents. Read **[`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md)** before planning growth, SEO, or content work (live metrics + Done / Remaining queue). **Mandatory on every change/PR:** update **[`README.md`](README.md)** and **[`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md)** in the **same PR** with what was done and what remains (clear **Done** / **Remaining** sections). Do not invent metrics. Also read **SEO state** below before rediscovering indexing, Bing/GSC, or re-litigating settled audit findings. Guide and article voice: **[`docs/WRITING-GUIDE.md`](docs/WRITING-GUIDE.md)** (practitioner peer voice; banned filler; `scripts/audit/ai-style-check.mjs`). Google Search / AdSense / Publisher rules: **[`docs/google-policy-brief.md`](docs/google-policy-brief.md)** + skill **`.cursor/skills/google-policy-check/SKILL.md`** + always-on **`.cursor/rules/google-policies.mdc`**. SEO issue log: **[`docs/seo-issues.md`](docs/seo-issues.md)**. Hidden URLs: **[`docs/hidden-pages.md`](docs/hidden-pages.md)**. `.cursor/rules/` points here.
 
 ## 1. Project overview
 
-- **What:** Privacy-first niche business document generators (idea #20) for Docuklin — fill a form in the browser, preview, export PDF/DOCX. No server-side storage of user form data. Canonical origin comes from `PUBLIC_SITE_URL` / `siteDefaults.mjs` only.
+- **What:** Privacy-first niche business document generators (idea #20) for **Docuklin** — fill a form in the browser, preview, export PDF/DOCX. No server-side storage of user form data. Canonical origin comes from `PUBLIC_SITE_URL` / `siteDefaults.mjs` only. Brand spelling in product copy/schema: **Docuklin** (not DocuForge).
 - **Stack:** Astro 5 + TypeScript, React islands for the editor, Vitest, Cloudflare Worker (`src/worker.ts`) serving static `dist/` assets (`wrangler.jsonc`).
-- **Deploy:** Merge to `main` auto-deploys via Cloudflare Workers Builds (`npm run build` → `npx wrangler deploy && node scripts/indexnow.mjs`). Details: `docs/DEPLOYMENT.md`.
+- **Deploy:** Merge to **`main`** auto-deploys via **Cloudflare Workers Builds** — install `npm ci`, build `npm run build`, deploy `npx wrangler deploy && node scripts/indexnow.mjs` (Worker name `business-document-generators`). Details: `docs/DEPLOYMENT.md`, `wrangler.jsonc`.
+
+### Google policy stay-current (mandatory before content / SEO / ads changes)
+
+1. Open the “How to stay current” URLs in **`docs/google-policy-brief.md` §8** (Search Status Dashboard, Search docs changelog, spam policies, AdSense + Publisher Policies).
+2. If anything is **newer than the brief’s research date**, update `docs/google-policy-brief.md` and this file in the **same PR**, citing URL + date. Live sources win over the brief.
+3. Run the pre-merge checklist in brief **§7** (also summarized in `.cursor/skills/google-policy-check/SKILL.md`). Include a **Google policy check** section in the PR description.
+4. **December 2026 core update** was preannounced (not necessarily live)—avoid shipping bulk low-value pages during an active core/spam rollout.
+
+### Hard rules (Search spam + AdSense / Publisher)
+
+- No scaled/templated low-effort farms; no city/state/industry doorway pages; no keyword stuffing or hidden text; no cloaking; no back-button hijacking.
+- Generators must actually deliver the document (no Download → ad bait).
+- **Fake/dishonest documents** (doctor’s notes, pay stubs, forgeable receipts, IDs, diplomas, fake references, bank statements): **hide** (404 via `src/data/hidden-pages.ts`), do not delete source; document in `docs/hidden-pages.md`. Prefer fix-in-place for thin pages; hide only when required.
+- No invented stats, credentials, reviews, ratings, testimonials, or “lawyer-reviewed” claims. Publisher brand is Docuklin; author is the real maintainer only.
+- Legal/YMYL templates: visible **not legal advice**, no attorney-client relationship, laws vary by jurisdiction, consult a licensed attorney.
+- Do **not** alter AdSense snippet or `ads.txt` unless the owner asks. Keep ads away from inputs and Generate/Download. No click encouragement.
+- Structured data must match visible content. BreadcrumbList every ListItem needs a real `name`. Do not invent `aggregateRating`. FAQPage/HowTo no longer yield Google rich results—do not add them for rich-result chasing.
+
+### AI search (Google AI Overviews / AI Mode + ChatGPT / Perplexity / Copilot / Claude)
+
+- Google: **no special markup** required for AI features — focus on answer-first prose, question H2s, comparison tables, server-rendered clause lists/examples, clear sources + jurisdiction caveats.
+- Brand entity: **Docuklin**; Organization/WebSite JSON-LD `sameAs` only for real profiles.
+- `robots.txt`: Allow Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User, Applebot. **GPTBot** and **Google-Extended** remain **Allow** unless the owner flips them (training vs citation tradeoff — owner decision).
+- Keep `/llms.txt` (+ `llms-full.txt`, `/.well-known/llms.txt`) for non-Google AI tools. **Google does not use llms.txt for ranking** (Jun 2026). Exclude hidden tools from public catalogs.
+- **IndexNow** already wired for Bing/Copilot (`scripts/indexnow.mjs` + Workers Builds deploy). Do **not** add a second submitter or change the key file.
+- Accurate sitemap `lastmod` from real `updatedAt`. No cloaking or bot-only content.
+
+### Recurring SEO issue types (avoid reintroducing)
+
+See **`docs/seo-issues.md`**. Checklist: (1) YMYL trust/disclaimers/lastmod/methodology, (2) one primary intent per URL / no cannibalization, (3) no thin near-duplicates, (4) sitemap + internal links + canonicals / no orphans, (5) BreadcrumbList names + honest schema, (6) policy-risk generators hidden, (7) AI-search answer-first structure.
 
 ## SEO state (as of 2026-11-15)
 
@@ -29,11 +59,12 @@ Snapshot of settled technical SEO so agents do not re-probe finished wiring or f
 
 ### Policy / don’t do
 
-- `llms.txt` / `llms-full.txt` do **not** help Google ranking; keep them for AI crawlers only.
-- Don’t rely on FAQ schema for rich results (still emit FAQPage only when FAQs are visible on-page).
-- No thin programmatic variant pages.
+- `llms.txt` / `llms-full.txt` do **not** help Google ranking; keep them for AI crawlers only (other AI tools may use them).
+- Don’t chase FAQPage/HowTo **rich results** (deprecated). Visible FAQs/steps as HTML are fine; JSON-LD only when it matches visible content.
+- No thin programmatic variant pages or doorway farms.
 - No invented experts, credentials, headshots, or statistics.
 - Don’t chase the head term **“estimate generator free”** (secondary/long-tail only in `docs/KEYWORD-MAP.md`).
+- Don’t leave fake-document-risk tools public — use `docs/hidden-pages.md`.
 
 ### Open / off-page (not code)
 

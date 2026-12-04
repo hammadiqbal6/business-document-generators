@@ -4,13 +4,13 @@ Living tracker for Docuklin SEO and growth work. **Read this before planning gro
 
 Settled technical SEO policy (IndexNow wiring, jev-seo false alarms, title/schema rules) still lives under **SEO state** in `AGENTS.md`. This file holds current metrics and the work queue.
 
-Last updated: **2026-11-29**
+Last updated: **2026-12-04**
 
 ---
 
 ## Baseline metrics
 
-As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC** row from owner on **2026-11-25**.
+As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC** row from owner on **2026-11-25**; **indexing snapshot 2026-12-04** from owner URL Inspection export (`docs/docuklin-indexing.md`); **Search Analytics last 30 days (Nov 5–Dec 4 2026, owner task brief):** **2** clicks, **1,740** impressions, avg position **64.9** (mostly US).
 
 | Source | Fact |
 |--------|------|
@@ -20,7 +20,8 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 | Build env | Build-time `PUBLIC_*` in Workers Builds env (production env overrides `siteDefaults`) |
 | GSC (last 28 days → 2026-11-17) | **0** clicks, **486** impressions, avg position **58.9** |
 | GSC (last 3 months → ~2026-11-25, owner) | **1** click, **763** impressions, avg position **62.4**; top queries: estimate generator, estimate generator free, wedding videography contract, construction quote generator, free estimate, video production contract; top pages: `/tools/videography-contract/`, `/hubs/contracts/`, `/tools/quote-estimate-generator/` |
-| Indexing (GSC) | **54** pages indexed, **7** not indexed (5 Excluded by noindex tag; 2 Discovered – currently not indexed); earlier “Page with redirect” notices on intentional aliases |
+| GSC (last 30 days → 2026-12-04, owner brief) | **2** clicks, **1,740** impressions, avg position **64.9** |
+| Indexing (GSC URL Inspection of sitemap, 2026-12-04) | **72** Submitted and indexed / **74** sitemap URLs; **2** Discovered – currently not indexed: `/tools/simple-nda/`, `/guides/construction-estimate-that-wins-jobs/`; Breadcrumbs rich results PASS (0 errors) on 68 URLs |
 | GA4 (28 days) | **3** users (pre–geo consent grant outside EEA/UK/CH; Cloudflare page views include bots) |
 | Domain rating | Ahrefs-style DR **2** (owner-reported, earlier window) |
 
@@ -30,6 +31,19 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
+- **2026-12-04 — GSC ranking + policy pack (this PR):**
+  - Confirmed canonical origin `https://docuklin.com`; Cloudflare Workers Builds deploy from `main` (`npx wrangler deploy && node scripts/indexnow.mjs`).
+  - Cannibalization: wedding template owns wedding videography; corporate videography tool refocused; construction quote/estimate primary on construction template; construction guide narrowed to bid-checklist intent; WO vs invoice guide strengthened.
+  - Thin tools expanded (tattoo consent, simple NDA, creative/contracts/trade presets). Trust disclaimers strengthened (jurisdiction + licensed attorney).
+  - BreadcrumbList JSON-LD nested `name` + `@id` (UI “Unnamed item” label is not a GSC error per 2026-12-04 inspection export).
+  - **Hidden gone (404):** `/tools/receipt-generator/` — `docs/hidden-pages.md` / `src/data/hidden-pages.ts`.
+  - Policy docs: `docs/google-policy-brief.md`, `docs/seo-issues.md`, `docs/docuklin-indexing.md`, AGENTS.md AI-search + stay-current, `.cursor/rules/google-policies.mdc`, `.cursor/skills/google-policy-check/`.
+  - Simple NDA strengthened + contracts hub “Share confidential info” row, hub FAQ, and NDA guide inbound links for crawl priority.
+  - Construction cluster: kept `/guides/construction-estimate-that-wins-jobs/` (differentiated to remodel **bid checklist**); generator owns quote/estimate queries; no 301 of the guide.
+  - Breadcrumb “Unnamed item”: nested `name` + `@id` on BreadcrumbList; GSC inspection export already PASS (0 errors) on 68 URLs — UI label ≠ failure.
+  - Sitemap `lastmod` via bumped `updatedAt` **2026-12-04** on changed tools/guides (content-dates).
+  - Did **not** change ads.txt or AdSense tag. IndexNow not run in PR (post-deploy only).
+  - **Post-deploy GSC Request indexing (owner):** priority `/tools/simple-nda/`, `/guides/construction-estimate-that-wins-jobs/`; also `/tools/construction-estimate-template/`, `/tools/quote-estimate-generator/`, `/tools/work-order/`, `/tools/photography-contract-template/`, `/tools/videography-contract/`, `/tools/wedding-videography-contract-template/`, `/tools/freelance-web-design-contract/`, `/tools/event-wedding-vendor-contract/`, `/tools/service-agreement-template/`, `/tools/tattoo-consent-form-template/`, `/tools/rental-lease-application/`, `/tools/podcast-script-template/`, `/tools/real-estate-flyer-template/`, `/tools/handyman-estimate/`, `/tools/pressure-washing-estimate/`, `/tools/cleaning-estimate/`, `/guides/nda-basics-for-freelancers/`, `/guides/work-order-vs-invoice-vs-estimate/`, `/guides/wedding-videography-contract/`, `/hubs/contracts/`.
 - **2026-11-29 — Static ads.txt (this PR):**
   - Committed `public/ads.txt` with exact seller line `google.com, pub-9917549241084882, DIRECT, f08c47fec0942fa0` (no BOM; single trailing newline).
   - Removed `src/pages/ads.txt.ts` so `/ads.txt` is not build-env dependent and cannot collide with a static file. `src/lib/adsTxt.ts` now holds the expected-line constant for tests/audit only.
@@ -178,7 +192,9 @@ In-repo and confirmed off-repo completions.
 
 Prioritized open work. Owner-confirmed gaps preferred over guesses.
 
-0. **After merge/deploy of static ads.txt:** confirm AdSense “ads.txt not found” clears (allow crawler lag); keep Workers Builds `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882` for `adsbygoogle.js` (ads.txt no longer reads it).
+0. **After merge/deploy of this GSC SEO PR:** run IndexNow (Workers Builds deploy command); GSC URL Inspection → **Request indexing** for the priority pair `/tools/simple-nda/` + `/guides/construction-estimate-that-wins-jobs/` and the full changed-URL list under Done (2026-12-04). Confirm Dec 2026 core update status on the Search dashboard before large follow-ups.
+0a. **Owner decision:** restore vs keep-gone for `/tools/receipt-generator/` (Publisher Policies risk).
+0b. **After merge/deploy of static ads.txt:** confirm AdSense “ads.txt not found” clears (allow crawler lag); keep Workers Builds `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882` for `adsbygoogle.js` (ads.txt no longer reads it).
 1. **After merge/deploy of the study pricing correction (+ #60 if not done):** run IndexNow (`npm run indexnow` / Workers Builds) — do not change the key; then GSC URL Inspection → Request indexing for `/studies/free-invoice-contract-tools-cost/` and `/studies/`. Re-check Xero after Nov 30 2026 promo end; Joist holiday promo may expire.
 1a. **After merge/deploy of growth SEO/analytics PR (if not done):** IndexNow + GSC for new/changed tool/guide URLs (handyman/pressure-washing/cleaning estimates, construction estimate, quote-estimate, videography, contractor invoice, ICA, videography clauses, WO vs PO). Mark suggested GA4 key events in GA4 admin.
 1b. **After merge/deploy of sitemap/SEO (#58) if not done:** IndexNow + GSC for `/tools/quote-estimate-generator/`; also `/tools/videography-contract/` and `/guides/wedding-videography-contract/` if not done after #57.

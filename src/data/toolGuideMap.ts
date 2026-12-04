@@ -77,11 +77,7 @@ export const toolToGuides: Record<string, string[]> = {
     'work-order-vs-invoice-vs-estimate',
     'invoice-vs-estimate',
   ],
-  'receipt-generator': [
-    'what-to-include-on-a-receipt',
-    'invoice-vs-estimate',
-    'wedding-vendor-contract-checklist',
-  ],
+
   'quote-estimate-generator': [
     'how-to-write-a-business-estimate',
     'how-to-price-a-job',

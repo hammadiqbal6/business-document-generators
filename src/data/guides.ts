@@ -32,9 +32,9 @@ export const guides: Guide[] =
 [
   {
     "slug": "construction-estimate-that-wins-jobs",
-    "title": "How to Write a Construction Estimate (With Example)",
-    "metaDescription": "Write a construction estimate with scope, labor, materials, allowances, exclusions, and validity. Bathroom example plus bid vs estimate and PDF tips.",
-    "answerFirst": "A construction estimate that wins jobs names the client and site, spells out measurable scope, prices labor and materials on separate lines, lists tax and deposit, and ends with a validity date plus exclusions. Clients compare bids on clarity first. Use the same line structure later when you bill with a contractor invoice.",
+    "title": "Construction Estimate That Wins Jobs: Bid Checklist",
+    "metaDescription": "Remodel bid checklist: photos, allowances, deposit follow-up, bathroom example. Fill the PDF in the construction quote generator—not a second template.",
+    "answerFirst": "A construction estimate that wins jobs leads with clarity: site photos, measurable scope, labor vs materials, allowances, exclusions, deposit terms, and a validity date—then a short follow-up before expiry. This guide is the bid-presentation checklist; fill the PDF in the free construction quote and estimate generator, not the general service estimate tool.",
     "publishedAt": "2026-10-19",
     "updatedAt": "2026-12-04",
     "relatedToolSlugs": [
@@ -69,6 +69,10 @@ export const guides: Guide[] =
       }
     ],
     "sections": [
+      {
+        "heading": "How is this guide different from the construction estimate generator?",
+        "body": "Use this page for bid tactics: what to photograph, how to present allowances, when to follow up, and how a bathroom sample walks a homeowner through the PDF. Use /tools/construction-estimate-template/ to fill and export the construction quote or estimate itself—that URL owns construction quote generator and construction estimate generator searches.\n\nGeneral consulting or mixed-service quotes belong on /tools/quote-estimate-generator/ and /guides/how-to-write-a-business-estimate/. Markup math lives at /guides/how-to-price-a-job/. Do not treat this guide as a second generator page.\n\nBe specific.\n\nYou'll sleep better when the document matches the conversation."
+      },
       {
         "heading": "How do you write a construction quote or construction estimate?",
         "body": "Start in /tools/construction-estimate-template/ when the job is trade work with rooms, demolition, and allowances—that generator is the construction quote/estimate tool on Docuklin. Label the PDF Estimate or Construction Quote and date it. List the client, job address, and a scope a second contractor could price. Add line items with quantity, unit, and rate, then tax, deposit, validity date, and exclusions. That package is what most homeowners and GCs compare when they choose a bid. Vague scopes push clients toward the lowest number that may leave out haul-off, protection, or finish work. Tie every major dollar line to a sentence in the scope. If you install luxury vinyl plank, name rooms, square footage source, subfloor prep limits, and whether baseboards come off and go back. When site conditions are unknown, say so and point to a written change-order path. After the client accepts, reuse the same lines in /tools/work-order/ for the crew and /tools/contractor-invoice/ for deposits and progress draws.\n\nI've cleaned this up the hard way more than once.\n\nBe specific.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
@@ -1603,9 +1607,9 @@ export const guides: Guide[] =
     "slug": "nda-basics-for-freelancers",
     "title": "NDA for Freelancers: When You Need One",
     "metaDescription": "When freelancers need an NDA, one-way vs mutual, and what to read before signing. Free simple NDA template. This is not legal advice.",
-    "answerFirst": "Use an NDA when you'll share or receive unreleased product plans, customer lists, financials, or unpublished campaigns. Read the confidential-information definition, permitted purpose, exclusions, and term before you sign. This guide explains common sections in plain English. It isn't legal advice, and it doesn't claim any clause is enforceable in your state.",
+    "answerFirst": "Use an NDA when you'll share or receive unreleased product plans, customer lists, financials, or unpublished campaigns. Read the confidential-information definition, permitted purpose, exclusions, and term before you sign. Draft the PDF in the free simple NDA template, then have counsel review—this guide is a reading checklist, not legal advice.",
     "publishedAt": "2026-10-21",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-04",
     "relatedToolSlugs": [
       "simple-nda",
       "freelance-web-design-contract"
@@ -1628,7 +1632,7 @@ export const guides: Guide[] =
     "sections": [
       {
         "heading": "When does a freelancer need an NDA?",
-        "body": "Sign or offer an NDA before exchanging unreleased product designs, customer lists, financial projections, or unpublished marketing campaigns. Public websites and press releases are usually not confidential. Small engagements may use a short mutual NDA at kickoff while the larger services contract is being finalized.\n\nClients skim. Make the important line impossible to miss.\n\nIf the client sends login credentials or production database access, pair the NDA with a separate security expectations email covering password handling and devices you control. An NDA is a type of agreement. Under ordinary contract basics, a contract involves offer, acceptance, and consideration. Whether your signed PDF meets that test depends on the wording and your jurisdiction. Ask counsel. don't assume a template is automatic protection.\n\nCheck the validity date.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nYes.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
+        "body": "Sign or offer an NDA before exchanging unreleased product designs, customer lists, financial projections, or unpublished marketing campaigns. Public websites and press releases are usually not confidential. Small engagements may use a short mutual NDA at kickoff while the larger services contract is being finalized.\n\nOpen the free simple NDA template at /tools/simple-nda/ to draft mutual or one-way language with editable definitions, exclusions, term, and return rules—then return here for the reading checklist. Find the same tool from /hubs/contracts/ under Share confidential info.\n\nIf the client sends login credentials or production database access, pair the NDA with a separate security expectations email covering password handling and devices you control. An NDA is a type of agreement. Under ordinary contract basics, a contract involves offer, acceptance, and consideration. Whether your signed PDF meets that test depends on the wording and your jurisdiction. Ask counsel. Don't assume a template is automatic protection.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
       },
       {
         "heading": "What is the difference between a one-way and a mutual NDA?",

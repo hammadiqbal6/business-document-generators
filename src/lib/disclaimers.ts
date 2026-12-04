@@ -7,7 +7,7 @@ export function isInvoiceOrReceiptTool(tool: Pick<ToolDefinition, 'slug' | 'name
 
 export function toolDisclaimerBanner(tool: Pick<ToolDefinition, 'slug' | 'name' | 'isLegalAdjacent'>): string | null {
   if (tool.isLegalAdjacent) {
-    return 'Not legal advice. Editable sample language only—not a substitute for an attorney. For consent/health forms, also not medical advice; follow local licensing rules.';
+    return 'Not legal advice and no attorney-client relationship. Editable sample language only—laws vary by jurisdiction; consult a licensed attorney for your situation. For consent/health forms, also not medical advice; follow local licensing rules.';
   }
   if (isInvoiceOrReceiptTool(tool)) {
     return 'Not legal or tax advice. This template helps you draft a document; confirm tax rates, required fields, and local rules for your situation.';
@@ -17,7 +17,7 @@ export function toolDisclaimerBanner(tool: Pick<ToolDefinition, 'slug' | 'name' 
 
 export function toolTrustDisclaimer(tool: Pick<ToolDefinition, 'slug' | 'name' | 'isLegalAdjacent'>): string {
   if (tool.isLegalAdjacent) {
-    return 'Editable sample language only — not legal advice. Laws vary by state and country; have a licensed attorney review before you rely on any clause.';
+    return 'Editable sample language only — not legal advice and no attorney-client relationship. Laws vary by state and country; consult a licensed attorney for your jurisdiction before you rely on any clause. Docuklin does not claim attorney review.';
   }
   if (isInvoiceOrReceiptTool(tool)) {
     return 'Not legal or tax advice. Templates only — confirm tax rates, payment terms, and local requirements for your job.';

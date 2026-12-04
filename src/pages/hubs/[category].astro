@@ -78,7 +78,6 @@ const hubCopy: Record<
         { need: 'Overdue invoice late fee', toolLabel: 'Invoice late fee calculator', toolSlug: 'invoice-late-fee-calculator', why: 'Days late, fee, reminder wording' },
         { need: 'House cleaning invoice', toolLabel: 'Cleaning service invoice', toolSlug: 'cleaning-service-invoice', why: 'Room/package line items' },
         { need: 'Event food package', toolLabel: 'Catering quote', toolSlug: 'catering-quote', why: 'Per-guest math and deposit notes' },
-        { need: 'Proof of payment', toolLabel: 'Free receipt generator', toolSlug: 'receipt-generator', why: 'Amount paid, method, balance' },
         { need: 'Assign the job to crew', toolLabel: 'Work order', toolSlug: 'work-order', why: 'Tasks, parts, sign-off' },
       ],
     },
@@ -146,7 +145,7 @@ const hubCopy: Record<
         { need: 'Wedding / event vendor', toolLabel: 'Event vendor contract', toolSlug: 'event-wedding-vendor-contract', why: 'Date, overtime, force majeure' },
         { need: 'Hire a 1099 contractor', toolLabel: 'Independent contractor agreement', toolSlug: 'independent-contractor-agreement', why: 'Scope, payment, IP starting point' },
         { need: 'Ongoing services retainer', toolLabel: 'Service agreement template', toolSlug: 'service-agreement-template', why: 'Term, fees, termination' },
-        { need: 'Share confidential info', toolLabel: 'Simple NDA', toolSlug: 'simple-nda', why: 'Mutual vs one-way starting point' },
+        { need: 'Share confidential info before a deal', toolLabel: 'Free simple NDA template', toolSlug: 'simple-nda', why: 'Mutual or one-way confidentiality draft' },
         { need: 'Release lien rights with a pay app', toolLabel: 'Lien waiver generator', toolSlug: 'lien-waiver-generator', why: 'Conditional/unconditional × partial/final' },
       ],
     },
@@ -155,6 +154,11 @@ const hubCopy: Record<
         question: 'Which contract do I need?',
         answer:
           'Match the job: photography for stills; wedding videography for ceremony-to-reception films; video production for brand/commercial work; general videography when the job spans both; service agreement or independent contractor for broader B2B scopes; freelance web design for site builds; event/wedding vendor for date-bound gigs; NDA for confidentiality only; lien waiver for construction pay apps.',
+      },
+      {
+        question: 'Where is the free simple NDA template?',
+        answer:
+          'Open /tools/simple-nda/ for a mutual or one-way non-disclosure draft with editable definitions, exclusions, term, and return clauses. Pair it with /guides/nda-basics-for-freelancers/ for a reading checklist. Not legal advice—laws vary by jurisdiction.',
       },
       {
         question: 'What is the difference between a contract and an agreement?',

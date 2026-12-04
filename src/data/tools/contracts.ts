@@ -950,14 +950,14 @@ export const simpleNda: ToolDefinition = {
   secondaryKeywords: ['NDA template free', 'non disclosure agreement template', 'mutual NDA generator'],
   title: 'Simple NDA Template: Free Mutual or One-Way Generator',
   metaDescription:
-    'Generate a simple mutual or one-way NDA with editable definitions and term. Free PDF/Word, not legal advice.',
+    'Free simple NDA template: mutual or one-way, definitions, exclusions, term and return rules. PDF/Word. Not legal advice—laws vary by jurisdiction.',
   h1: 'Simple NDA (Non-Disclosure Agreement) Generator',
   answerFirst:
-    'A simple NDA (non-disclosure agreement) defines confidential information, permitted use, exclusions, and how long secrecy lasts between parties. Draft a mutual or one-way NDA here with editable clauses and export PDF or DOCX. Not legal advice.',
+    'A simple NDA defines confidential information, permitted use, exclusions, and how long secrecy lasts. Draft a mutual or one-way NDA here, preview live, and export PDF or DOCX. Not legal advice and no attorney-client relationship—laws vary by jurisdiction; consult a licensed attorney before you rely on it.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Non-Disclosure Agreement',
-  toolVersion: '1.0',
+  toolVersion: '1.1',
   fields: [
     { id: 'ndaType', label: 'NDA type', type: 'select', section: 'Type', options: [
       { value: 'Mutual', label: 'Mutual' },
@@ -989,42 +989,50 @@ export const simpleNda: ToolDefinition = {
   },
   content: {
     howToUse: [
-      'Choose mutual or one-way.',
-      'State the purpose narrowly.',
-      'Set term and governing law; edit clauses; export.',
+      'Choose Mutual or One-way so both parties know who is bound.',
+      'Name the parties, effective date, and a narrow purpose (for example evaluating a website redesign).',
+      'Set the confidentiality term in years and governing law / state or country.',
+      'Edit the definition, exclusions, use-and-care, term, and return clauses to match your deal.',
+      'Export PDF or DOCX and have a licensed attorney review before you rely on the sample.',
     ],
     whatToInclude: [
       {
-        heading: 'NDA clause explanations',
-        body: 'Definitions and exclusions prevent overreach. Purpose limits use. Term sets duration. Return/destruction handles offboarding. Non-solicit and IP assignment are separate issues—don’t overload a “simple” NDA unless counsel recommends it.',
+        heading: 'Clause-by-clause: what each section does',
+        body: 'Definition of confidential information draws the boundary—marked secrets plus information a reasonable person would treat as secret. Exclusions keep public facts, independent development, lawful third-party receipt, and compelled disclosure (with notice where allowed) outside the duty. Use and care limits the recipient to the stated purpose and a reasonable care standard. Term sets how many years after disclosure the duty lasts, while trade secrets may need longer treatment under applicable law. Return or destruction covers offboarding, with ordinary backups still bound.\n\nDo not overload a simple NDA with non-compete, non-solicit, or IP assignment unless counsel says those belong here. Payment and deliverables belong in /tools/freelance-web-design-contract/, /tools/service-agreement-template/, or /tools/independent-contractor-agreement/.',
       },
       {
-        heading: 'Freelancer / simple one-page checklist',
-        body: 'For a short freelance discovery call or proposal review, keep the NDA to one page when you can: parties, effective date, narrow purpose (“evaluating a website redesign”), definition of confidential information, exclusions, care standard, term in years, and return-or-destruction. Skip non-compete language unless counsel says you need it.\n\nOne-way fits when only the client shares brand strategy or pricing. Mutual fits when you also disclose your process docs, rates, or unreleased work. Mark the type at the top so nobody signs the wrong flavor.',
+        heading: 'Jurisdiction and governing-law note',
+        body: 'Fill Governing law with the state or country your counsel recommends. Enforceability of confidentiality, trade-secret survival, and injunctive-relief language varies by jurisdiction. This generator does not verify that any clause is valid where you live or where the other party sits. Docuklin is not a law firm and does not create an attorney-client relationship.\n\nFor a plain-English reading checklist before you sign a client paper, see /guides/nda-basics-for-freelancers/. Start the editable draft here on the contracts hub path /hubs/contracts/ → Simple NDA.',
       },
       {
-        heading: 'Exclusions that keep the NDA fair',
-        body: 'Carve out information that is already public, independently developed without use of the disclosure, rightfully received from a third party without a duty, or required by law (with notice where legally permitted). Without those exclusions, everyday industry knowledge gets trapped and the other side may refuse to sign.',
+        heading: 'Freelancer one-page checklist',
+        body: 'Keep discovery NDAs short when you can: parties, effective date, narrow purpose, definition, exclusions, care standard, term in years, return-or-destruction. One-way fits when only the client shares brand strategy or pricing. Mutual fits when you also disclose process docs, rates, or unreleased work. Mark the type at the top so nobody signs the wrong flavor.',
+      },
+      {
+        heading: 'When a simple NDA is the wrong tool',
+        body: 'Investors often refuse broad NDAs. Employees usually need invention-assignment and confidentiality inside employment documents. Paid build work needs a services or freelance contract for fees and IP—pair confidentiality here, then open the matching services template. Unreleased product films may also need /tools/video-production-contract/ for licenses once the NDA is signed.',
       },
     ],
     workedExample: {
       heading: 'Worked example: mutual NDA before a web redesign (illustrative)',
-      body: 'Effective 2026-10-19, Rivercode Studio and Pine & Co. Retail execute a mutual NDA with a three-year confidentiality term under Oregon governing law. Purpose: “Evaluating a potential website redesign engagement and exchanging brand strategy materials.” Party A and Party B each may disclose roadmap decks, pricing models, and unreleased UI—not customer PII or full email lists unless a later SOW permits it.\n\nStandard exclusions apply (public domain, independent development, lawful third-party receipt, compelled disclosure with notice). On a written request, each side returns or destroys materials except ordinary backups still bound by the NDA. When Pine hires Rivercode, fee, milestones, and IP move into /tools/freelance-web-design-contract/ instead of bloating the NDA. Counsel should review before you rely on this sample.',
+      body: 'Effective 2026-10-19, Rivercode Studio and Pine & Co. Retail execute a mutual NDA with a three-year confidentiality term under Oregon governing law. Purpose: “Evaluating a potential website redesign engagement and exchanging brand strategy materials.” Party A and Party B may disclose roadmap decks, pricing models, and unreleased UI—not customer PII or full email lists unless a later SOW permits it.\n\nStandard exclusions apply (public domain, independent development, lawful third-party receipt, compelled disclosure with notice). On written request, each side returns or destroys materials except ordinary backups still bound by the NDA. When Pine hires Rivercode, fee, milestones, and IP move into /tools/freelance-web-design-contract/ instead of bloating the NDA. Figures and Oregon choice-of-law are samples—consult a licensed attorney for your jurisdiction.',
     },
     commonMistakes: [
       'Eternal NDAs with no exclusions',
       'Using NDAs instead of employment/IP agreements',
       'A purpose so broad that ordinary business chat becomes “confidential”',
+      'Skipping governing-law review for multi-state deals',
     ],
     tips: [
       legalNotice,
       'Pair a signed NDA with the service or freelance contract that actually describes the paid work.',
+      'Read /guides/nda-basics-for-freelancers/ before you send the booking link.',
     ],
     faq: [
       {
         question: 'How do I write a simple NDA?',
         answer:
-          'Name the parties, choose mutual or one-way, state a narrow purpose, define confidential information with exclusions, set the term, and add return-or-destruction. Export PDF from this generator and have counsel review before you rely on it.',
+          'Name the parties, choose mutual or one-way, state a narrow purpose, define confidential information with exclusions, set the term and governing law, and add return-or-destruction. Export PDF from this generator and have a licensed attorney review before you rely on it.',
       },
       {
         question: 'What is the difference between a mutual and one-way NDA?',
@@ -1034,7 +1042,12 @@ export const simpleNda: ToolDefinition = {
       {
         question: 'How long should an NDA last?',
         answer:
-          'Many freelance NDAs use a 2–5 year term after disclosure, with trade secrets protected longer while they remain secrets under applicable law. Eternal terms without exclusions are often hard to negotiate.',
+          'Many freelance NDAs use a 2–5 year term after disclosure, with trade secrets protected longer while they remain secrets under applicable law. Eternal terms without exclusions are often hard to negotiate. Confirm for your jurisdiction.',
+      },
+      {
+        question: 'Do NDA rules vary by state or country?',
+        answer:
+          'Yes. Governing law, trade-secret definitions, and remedy language differ. Fill the governing-law field with counsel’s advice for your deal. This page is general information, not legal advice.',
       },
       {
         question: 'Is an NDA enforceable without a signature?',
@@ -1052,17 +1065,18 @@ export const simpleNda: ToolDefinition = {
           'Often no. Investors may refuse broad NDAs; employees usually need invention-assignment and confidentiality in employment docs. Seek counsel.',
       },
       {
-        question: 'Can I email a pitch deck before the NDA is signed?',
+        question: 'Where do I start on Docuklin for a free simple NDA?',
         answer:
-          'Risky for true trade secrets. Prefer signed mutual or one-way paper first, or mark attachments confidential and confirm in writing. An unsigned NDA is a weak place to stand if slides leak.',
+          'This page is the fillable simple NDA template. Open it from /hubs/contracts/ (Share confidential info → Simple NDA), or continue from /guides/nda-basics-for-freelancers/ after you read the clause checklist.',
       },
     ],
     sources: contractSources,
   },
   relatedSlugs: [
     'freelance-web-design-contract',
-    'photography-contract-template',
     'independent-contractor-agreement',
+    'service-agreement-template',
+    'video-production-contract',
   ],
   publishedAt: '2026-10-19',
   updatedAt: '2026-12-04',
@@ -1402,9 +1416,14 @@ export const serviceAgreementTemplate: ToolDefinition = {
     ],
     sources: contractSources,
   },
-  relatedSlugs: ['independent-contractor-agreement', 'freelance-web-design-contract', 'quote-estimate-generator'],
+  relatedSlugs: [
+    'independent-contractor-agreement',
+    'freelance-web-design-contract',
+    'simple-nda',
+    'quote-estimate-generator',
+  ],
   publishedAt: '2026-11-13',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-04',
 };
 
 export const lienWaiverGenerator: ToolDefinition = {

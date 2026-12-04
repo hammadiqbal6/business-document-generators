@@ -1,0 +1,82 @@
+# SEO / policy issues log (Docuklin)
+
+Living audit log. Update when an issue type is found or fixed. Recurring checklist also lives in **`AGENTS.md`**. Policy source: [`docs/google-policy-brief.md`](./google-policy-brief.md) (2026-12-04). Hidden URLs: [`docs/hidden-pages.md`](./hidden-pages.md).
+
+Last audit pass: **2026-12-04** (GSC window Nov 5–Dec 4 2026 + sitewide code review).
+
+---
+
+## Issue types
+
+### 1. Trust / YMYL (legal templates)
+
+| Finding | Pages | Fix / status |
+|---------|-------|--------------|
+| Legal disclaimer must state not legal advice + jurisdiction + consult licensed attorney | All `isLegalAdjacent` tools | Strengthened `toolDisclaimerBanner` / `toolTrustDisclaimer` in `src/lib/disclaimers.ts` (2026-12-04) |
+| Visible last updated / last reviewed | Tools + guides | Already on tool byline + guide byline (`updatedAt`); bump on real edits only |
+| Methodology / how templates are made | `/methodology/` | Exists; changelog row added for this PR |
+| About / E-E-A-T without invented credentials | `/about/` | Exists; owner TODO: longer bio / LinkedIn / X when real profiles exist (`PUBLIC_AUTHOR_*`) — do **not** invent |
+| No attorney-reviewed claims | Sitewide | Policy + content rules; audits/voice guide |
+
+### 2. Keyword cannibalization
+
+| Cluster | Competing URLs | Primary | Fix / status |
+|---------|----------------|---------|--------------|
+| Wedding videography contract | `/tools/videography-contract/`, `/tools/wedding-videography-contract-template/`, `/guides/wedding-videography-contract/` | **Tool:** wedding-videography-contract-template; **Guide:** how-to | Corporate refocus on general videography tool; wedding template owns wedding intent; guide CTAs → wedding template (2026-12-04) |
+| Construction quote / estimate | `/tools/quote-estimate-generator/`, `/tools/construction-estimate-template/`, `/guides/construction-estimate-that-wins-jobs/` | **Tool:** construction-estimate-template; **Guide:** how-to | Construction titles/H1 lead with quote+estimate; generic estimate defers (2026-12-04) |
+| Video production vs videography | video-production-contract vs videography-contract | production = brand milestones; videography = corporate general | Cross-links kept; no merge |
+| Work order vs invoice vs estimate | guide + three tools | Guide owns compare intent; tools own generators | Guide strengthened; KEYWORD-MAP already distinct |
+
+Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per URL.
+
+### 3. Thin / near-duplicate templated pages
+
+| Finding | Pages | Fix / status |
+|---------|-------|--------------|
+| Short worked examples / generic FAQ | Many tools (podcast, flyer, rental, photography, freelance web, event vendor, simple NDA, work order, trade presets, tattoo) | Expanded unique what-to-include, worked examples, FAQs (2026-12-04). Prefer unique content over hide. |
+| Trade estimate presets share field model | roofing/painting/landscaping/flooring/handyman/pressure-washing/cleaning | Allowed (same math, different defaults + copy). Not doorway pages. |
+
+### 4. Indexing / discovery
+
+| Finding | Pages | Fix / status |
+|---------|-------|--------------|
+| Construction estimate guide “discovered not indexed” (owner GSC) | `/guides/construction-estimate-that-wins-jobs/` | Already in sitemap; bumped `updatedAt`; inbound from construction tool + hubs; post-deploy IndexNow + GSC Request indexing (owner) |
+| Simple NDA “unknown” (owner) | `/tools/simple-nda/` | Already in sitemap + contracts hub which-table; content expanded; post-deploy Request indexing |
+| Receipt generator removed from public catalog | `/tools/receipt-generator/` | **Hidden gone (404)** — see hidden-pages.md |
+| Utility pages | cookies/privacy/terms | Intentional noindex; not in sitemap |
+
+### 5. Structured data
+
+| Finding | Pages | Fix / status |
+|---------|-------|--------------|
+| BreadcrumbList “Unnamed item” (GSC) | Tools/guides/hubs | Owner indexing report (2026-12-04): Breadcrumbs PASS on 68 URLs with **0 errors** — “Unnamed item” is how Google **labels** a BreadcrumbList in the UI, not a failure. Still hardened `breadcrumbJsonLd` with nested `item` `@id` + `name` for clarity (`src/lib/seo.ts`) |
+| Construction guide not indexed | `/guides/construction-estimate-that-wins-jobs/` | Differentiated to bid-checklist intent (title/H1/answer-first); defers generator + business-estimate guide (2026-12-04) |
+| Simple NDA not indexed | `/tools/simple-nda/` | Clause-by-clause + jurisdiction copy; hub + NDA guide descriptive links (2026-12-04) |
+| HowTo step names “Step N” | Tool HowTo JSON-LD | Steps use visible step text as `name` |
+| FAQPage / HowTo rich results | Sitewide | Deprecated for Google rich results (May 2026 / earlier). Visible FAQ/how-to HTML kept; JSON-LD only when matching visible content — **not** for rich-result chasing. No fake AggregateRating on WebApplication. |
+
+### 6. Policy-risk generators
+
+| Finding | Pages | Fix / status |
+|---------|-------|--------------|
+| Receipt generator (forgeable payment proofs) | `/tools/receipt-generator/` | **gone/404**; source retained; documented in hidden-pages.md |
+| Doctor’s notes / pay stubs / IDs / diplomas | — | None found in repo |
+
+### 7. AI search readiness
+
+| Finding | Status |
+|---------|--------|
+| Answer-first leads | Tools/guides already use `answerFirst`; strengthened on edited pages |
+| Question H2s + tables | Present on comparison guides; expanded where edited |
+| robots.txt AI bots | OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot/User, Applebot, Bingbot Allow; GPTBot + Google-Extended remain Allow (owner note in AGENTS.md) |
+| llms.txt | Present; exclude hidden tools from public catalogs |
+| IndexNow | Already wired (do not add second submitter) |
+
+---
+
+## Owner TODOs (not invented in code)
+
+1. Add real author LinkedIn / X / longer bio via `PUBLIC_AUTHOR_*` when profiles exist.
+2. After deploy: IndexNow + GSC Request indexing for changed/new-priority URLs; confirm Dec 2026 core update status before large follow-up ships.
+3. Decide whether to restore receipt generator with stricter legitimate-use framing, or keep gone.
+4. AdSense account “Check account information” is an owner/payments issue — agents must not alter ads.txt or ad code for that.
