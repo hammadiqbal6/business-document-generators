@@ -25,7 +25,7 @@ describe('buildPageTitle', () => {
     const tool = buildPageTitle('Corporate Videography Contract Template');
     const wedding = buildPageTitle('Wedding Videography Contract Template (Free)');
     const guide = buildPageTitle('Wedding Videography Contract: What to Include');
-    const construction = buildPageTitle('Construction Quote & Estimate Generator');
+    const construction = buildPageTitle('Construction Estimate Generator (Free Quote)');
     for (const title of [tool, wedding, guide, construction]) {
       expect(title).not.toContain('…');
       expect(title.length).toBeLessThanOrEqual(60);

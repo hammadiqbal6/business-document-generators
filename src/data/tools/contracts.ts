@@ -948,7 +948,7 @@ export const simpleNda: ToolDefinition = {
   category: 'contracts',
   primaryKeyword: 'simple NDA',
   secondaryKeywords: ['NDA template free', 'non disclosure agreement template', 'mutual NDA generator'],
-  title: 'Simple NDA Template: Free Mutual or One-Way Generator',
+  title: 'Simple NDA Template: Free Mutual or One-Way',
   metaDescription:
     'Free simple NDA template: mutual or one-way, definitions, exclusions, term and return rules. PDF/Word. Not legal advice—laws vary by jurisdiction.',
   h1: 'Simple NDA (Non-Disclosure Agreement) Generator',
@@ -1079,7 +1079,7 @@ export const simpleNda: ToolDefinition = {
     'video-production-contract',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-06',
 };
 
 export const independentContractorAgreement: ToolDefinition = {
@@ -1439,7 +1439,7 @@ export const lienWaiverGenerator: ToolDefinition = {
     'partial lien waiver',
     'final lien waiver',
   ],
-  title: 'Lien Waiver Form: Free Generator (Conditional & Final)',
+  title: 'Free Lien Waiver Generator (Conditional/Final)',
   metaDescription:
     'Fill a conditional or unconditional, partial or final lien waiver. Free PDF. State rules vary; not legal advice.',
   h1: 'Free Lien Waiver Generator',
@@ -1622,5 +1622,5 @@ export const lienWaiverGenerator: ToolDefinition = {
     'construction-estimate-template',
   ],
   publishedAt: '2026-11-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-06',
 };

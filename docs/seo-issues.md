@@ -2,7 +2,7 @@
 
 Living audit log. Update when an issue type is found or fixed. Recurring checklist also lives in **`AGENTS.md`**. Policy source: [`docs/google-policy-brief.md`](./google-policy-brief.md) (2026-12-04). Hidden URLs: [`docs/hidden-pages.md`](./hidden-pages.md).
 
-Last audit pass: **2026-12-06** (GSC wedding-videography cannibalization + tool LCP image).
+Last audit pass: **2026-12-06** (title length ≤60, `/studies/` intro, embed `frame-ancestors`).
 
 ---
 
@@ -23,7 +23,7 @@ Last audit pass: **2026-12-06** (GSC wedding-videography cannibalization + tool 
 | Cluster | Competing URLs | Primary | Fix / status |
 |---------|----------------|---------|--------------|
 | Wedding videography contract | `/tools/videography-contract/`, `/tools/wedding-videography-contract-template/`, `/guides/wedding-videography-contract/` | **Tool:** wedding-videography-contract-template; **Guide:** how-to | **2026-12-06:** GSC still showed wedding queries ranking the corporate tool (~40+ impressions on “wedding videography contract” alone). Kept both URLs (distinct field models—not near-duplicates; no 301). Stripped wedding lead/FAQ wording from corporate tool; clauses guide + KEYWORD-MAP + vendor checklist + llms now point wedding CTAs at the wedding template; corporate `toolGuideMap` no longer lists the wedding how-to first. |
-| Construction quote / estimate | `/tools/quote-estimate-generator/`, `/tools/construction-estimate-template/`, `/guides/construction-estimate-that-wins-jobs/` | **Tool:** construction-estimate-template; **Guide:** how-to | Construction titles/H1 lead with quote+estimate; generic estimate defers (2026-12-04) |
+| Construction quote / estimate | `/tools/quote-estimate-generator/`, `/tools/construction-estimate-template/`, `/guides/construction-estimate-that-wins-jobs/` | **Tool:** construction-estimate-template; **Guide:** how-to | Tool title/H1 lead with **construction estimate generator** (quote secondary); generic estimate defers (2026-12-06) |
 | Video production vs videography | video-production-contract vs videography-contract | production = brand milestones; videography = corporate general | Cross-links kept; no merge |
 | Work order vs invoice vs estimate | guide + three tools | Guide owns compare intent; tools own generators | Guide strengthened; KEYWORD-MAP already distinct |
 
@@ -35,6 +35,8 @@ Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per UR
 |---------|-------|--------------|
 | Short worked examples / generic FAQ | Many tools (podcast, flyer, rental, photography, freelance web, event vendor, simple NDA, work order, trade presets, tattoo) | Expanded unique what-to-include, worked examples, FAQs (2026-12-04). Prefer unique content over hide. |
 | Trade estimate presets share field model | roofing/painting/landscaping/flooring/handyman/pressure-washing/cleaning | Allowed (same math, different defaults + copy). Not doorway pages. |
+| Thin `/studies/` index (~55 words) | `/studies/` | **Kept indexable** (real study already linked). Expanded intro: what studies are, citeable snapshots, what ships next (2026-12-06). Noindex would hide a valid hub. |
+| Branded titles over 60 chars | ~22 tools/guides/hubs/home | Shortened source titles; priority phrases kept for construction + free pressure washing estimate (2026-12-06). Vitest `page-titles-under-60`. |
 
 ### 4. Indexing / discovery
 
@@ -71,6 +73,7 @@ Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per UR
 | robots.txt AI bots | OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot/User, Applebot, Bingbot Allow; GPTBot + Google-Extended remain Allow (owner note in AGENTS.md) |
 | llms.txt | Present; exclude hidden tools from public catalogs |
 | IndexNow | Already wired (do not add second submitter) |
+| Embed CSP dual headers | Live `/tools/*/embed/` had global `frame-ancestors 'self'` **and** `frame-ancestors *` (AND-combined → still blocked). Detach global CSP on embed routes and re-emit full CSP with `frame-ancestors *` (2026-12-06). |
 
 ---
 

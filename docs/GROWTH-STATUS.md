@@ -31,7 +31,12 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
-- **2026-12-06 — Wedding videography cannibalization + tool LCP (this PR):**
+- **2026-12-06 — SEO audit follow-ups (titles / studies / embed CSP):**
+  - Shortened ~22 branded `<title>`s to ≤60 chars at the data/config source (homepage, hubs, tools, guides). Priority phrases kept first: **construction estimate generator**, **free pressure washing estimate**. Vitest `tests/page-titles-under-60.test.ts`.
+  - `/studies/`: expanded useful intro (what studies are, citeable dated tables, what ships next) instead of noindex — a real study is already linked; hub stays in sitemap.
+  - Embed framing: live site sent **two** CSPs (`frame-ancestors 'self'` + `frame-ancestors *`); browsers AND-combine them so third-party embeds stayed blocked. `_headers` now detaches global CSP on `/tools/:slug/embed/*` and re-emits the full allowlist with `frame-ancestors *`. Vitest `tests/embed-headers-csp.test.ts`.
+  - KEYWORD-MAP + `docs/seo-issues.md` updated. Bumped `updatedAt` **2026-12-06** on edited tools/guides. Google policy stay-current: spam policies still Last updated **2026-11-23** (matches brief). Did **not** change ads.txt or AdSense tag. IndexNow / GSC Request indexing: post-deploy only.
+- **2026-12-06 — Wedding videography cannibalization + tool LCP (earlier PR):**
   - **Approach (no redirect):** GSC (Nov 5–Dec 4) showed `/tools/videography-contract/` still winning wedding queries (e.g. ~40 impressions for “wedding videography contract”, ~39 for “contract for wedding videographer”) while `/tools/wedding-videography-contract-template/` lagged. Pages are **not** near-duplicates (corporate brand-film fields/clauses vs ceremony timeline/rain-plan defaults), so kept both self-canonical URLs and differentiated further instead of a 301.
   - Corporate tool: removed wedding wording from answer-first lead and FAQ question; deferred ceremony-day coverage with a single internal link; `relatedSlugs` / `toolGuideMap` no longer prioritize the wedding how-to.
   - Wedding template kept as KEYWORD-MAP + guide primary; clauses guide wedding worked example / copyright / FAQ CTAs → wedding template; vendor checklist related tools → wedding template; llms question maps updated.
@@ -200,7 +205,8 @@ In-repo and confirmed off-repo completions.
 
 Prioritized open work. Owner-confirmed gaps preferred over guesses.
 
-0. **After merge/deploy of wedding cannibalization + LCP PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/wedding-videography-contract-template/`, `/tools/videography-contract/`, `/guides/wedding-videography-contract/`, `/guides/videography-contract-clauses/`. Confirm Dec 2026 core update status before large follow-ups.
+0. **After merge/deploy of SEO audit follow-ups:** run IndexNow; GSC URL Inspection → **Request indexing** for `/`, `/tools/construction-estimate-template/`, `/tools/pressure-washing-estimate/`, `/studies/`, and other shortened title URLs; confirm live embed headers show one CSP with `frame-ancestors *` (no leftover `'self'`).
+0y. **After merge/deploy of wedding cannibalization + LCP PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/wedding-videography-contract-template/`, `/tools/videography-contract/`, `/guides/wedding-videography-contract/`, `/guides/videography-contract-clauses/`. Confirm Dec 2026 core update status before large follow-ups.
 0z. **After merge/deploy of 2026-12-04 GSC SEO PR (if not done):** IndexNow + GSC Request indexing for `/tools/simple-nda/` + `/guides/construction-estimate-that-wins-jobs/` and the Done (2026-12-04) URL list.
 0a. **Owner decision:** restore vs keep-gone for `/tools/receipt-generator/` (Publisher Policies risk).
 0b. **After merge/deploy of static ads.txt:** confirm AdSense “ads.txt not found” clears (allow crawler lag); keep Workers Builds `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882` for `adsbygoogle.js` (ads.txt no longer reads it).

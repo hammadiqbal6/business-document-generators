@@ -21,7 +21,7 @@ describe('handyman, pressure washing, and cleaning estimate presets', () => {
       expect(tool, slug).toBeTruthy();
       expect(tool!.category).toBe('estimates-invoices');
       expect(keywords.filter((k) => k === tool!.primaryKeyword)).toHaveLength(1);
-      expect(buildPageTitle(tool!.title).length).toBeLessThanOrEqual(65);
+      expect(buildPageTitle(tool!.title).length).toBeLessThanOrEqual(60);
       expect(buildPageTitle(tool!.title).length).toBeGreaterThanOrEqual(25);
     }
   });

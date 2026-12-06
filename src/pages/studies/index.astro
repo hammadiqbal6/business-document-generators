@@ -36,6 +36,33 @@ const jsonLd = [
   <p class="lead">
     Dated, source-linked comparisons of business document tools. Each study records what public pricing pages said on the check date — including unknowns.
   </p>
+
+  <h2>What these studies are for</h2>
+  <p>
+    Most “best free invoice tool” posts recycle the same marketing claims. Docuklin studies do the opposite:
+    we open each product’s public pricing or product page on a named check date, write down free-tier limits,
+    paid prices, branding, e-sign, PDF export, and contract features, and publish the table with sources.
+    When a page does not state a fact, we mark it unknown instead of guessing.
+  </p>
+  <p>
+    Use a study when you need a citeable snapshot for a blog post, client memo, or AI answer — not as live
+    pricing advice. Vendors change plans; every study shows last verified and links to the methodology notes
+    so you can re-check before you rely on a number.
+  </p>
+
+  <h2>What we publish next</h2>
+  <p>
+    New studies will stay in the same format: one primary question, a dated comparison table, key findings with
+    counts (not invented percentages), a cite-this block pointing at the canonical Docuklin URL, and FAQs that
+    match the visible page. Topics on the shortlist include estimate-vs-invoicing feature gaps, contract e-sign
+    pricing floors, and trade-specific estimate tool limits — only when we can gather primary sources by hand.
+  </p>
+  <p>
+    We will not ship thin doorway pages or city/industry clones. If a dataset is too thin to defend, it stays
+    off this index until the table is complete.
+  </p>
+
+  <h2>Published studies</h2>
   <ul class="study-list">
     {allStudies.map((s) => (
       <li>
@@ -48,7 +75,8 @@ const jsonLd = [
   </ul>
   <p>
     Built by <a href="/about/">{siteConfig.author.name}</a>. Process notes live on
-    <a href="/methodology/">Methodology</a>.
+    <a href="/methodology/">Methodology</a>. Corrections:
+    <a href="/contact/">Contact</a>.
   </p>
 </BaseLayout>
 

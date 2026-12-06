@@ -27,7 +27,7 @@ describe('progress invoice generator', () => {
     const tool = getToolBySlug(SLUG)!;
     expect(validateForm(tool.fields, tool.defaults)).toHaveLength(0);
     expect(buildPageTitle(tool.title).length).toBeGreaterThanOrEqual(25);
-    expect(buildPageTitle(tool.title).length).toBeLessThanOrEqual(65);
+    expect(buildPageTitle(tool.title).length).toBeLessThanOrEqual(60);
     expect(tool.metaDescription.length).toBeGreaterThanOrEqual(70);
     expect(tool.metaDescription.length).toBeLessThanOrEqual(160);
 

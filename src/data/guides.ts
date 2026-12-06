@@ -32,11 +32,11 @@ export const guides: Guide[] =
 [
   {
     "slug": "construction-estimate-that-wins-jobs",
-    "title": "Construction Estimate That Wins Jobs: Bid Checklist",
+    "title": "Construction Estimate That Wins Jobs Checklist",
     "metaDescription": "Remodel bid checklist: photos, allowances, deposit follow-up, bathroom example. Fill the PDF in the construction quote generator—not a second template.",
     "answerFirst": "A construction estimate that wins jobs leads with clarity: site photos, measurable scope, labor vs materials, allowances, exclusions, deposit terms, and a validity date—then a short follow-up before expiry. This guide is the bid-presentation checklist; fill the PDF in the free construction quote and estimate generator, not the general service estimate tool.",
     "publishedAt": "2026-10-19",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-06",
     "relatedToolSlugs": [
       "construction-estimate-template",
       "contractor-invoice",
@@ -207,11 +207,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "photography-contract-clauses",
-    "title": "Photography Contract Clauses Explained (With Wording)",
+    "title": "Photography Contract Clauses (With Wording)",
     "metaDescription": "Learn retainer, cancellation, copyright, and usage clauses for photography contracts. Free editable template. Not legal advice.",
     "answerFirst": "Most photography contracts need six core clauses: scope with date, hours, and locations; payment and retainer; deliverables and timeline; image usage or license; cancellation; and liability limits. Add model releases when recognizable people appear outside the paying client. Draft yours in the free photography contract template, then have counsel review. You'll keep the same labels when you bill.",
     "publishedAt": "2026-10-19",
-    "updatedAt": "2026-11-25",
+    "updatedAt": "2026-12-06",
     "relatedToolSlugs": [
       "photography-contract-template",
       "videography-contract",
@@ -1456,11 +1456,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "cleaning-invoice-rates-line-items",
-    "title": "Cleaning Service Invoice: Rates & Line Items Guide",
+    "title": "Cleaning Service Invoice: Rates & Line Items",
     "metaDescription": "Build a cleaning invoice with clear rates and line items. See a move-out deep-clean example and export PDFs with the free cleaning invoice tool.",
     "answerFirst": "Price cleaning as separate lines so the visit rate, add-ons, supplies, and travel stay visible. Match invoice labels to the quote, and list frequency (weekly or biweekly) so clients see the same math on billing day. Your rates are your own. there's no federal standard price list for house cleaning. You'll keep the same labels when you bill.",
     "publishedAt": "2026-10-21",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-06",
     "legalNote": "This article is not legal or tax advice. Recordkeeping and tax rules vary by jurisdiction. Confirm requirements with a qualified professional for your situation.",
     "relatedToolSlugs": [
       "cleaning-service-invoice",
@@ -2390,11 +2390,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "real-estate-flyer-what-to-include",
-    "title": "What to Include on a Real Estate Flyer (Checklist)",
+    "title": "What to Include on a Real Estate Flyer",
     "metaDescription": "Property flyer essentials: hero photo, price, specs, agent branding, and compliance lines. Free real estate flyer template for print and PDF.",
     "answerFirst": "Put eight must-include items on a real estate flyer: strong photo cue, address or area, price, beds baths and square footage, three to five highlights, open-house time if any, agent contact, and the equal housing notice your brokerage requires. This is marketing, not an MLS sheet. Build the layout in the free real estate flyer template.",
     "publishedAt": "2026-10-22",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-06",
     "relatedToolSlugs": [
       "real-estate-flyer-template",
       "podcast-script-template"
@@ -2715,11 +2715,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "catering-quotation-example",
-    "title": "Catering Quotation Example: Sample With Line Items",
+    "title": "Catering Quotation Example With Line Items",
     "metaDescription": "Sample catering quotation with guest count, per-guest food, service charge, tax, and deposit. Recreate it in the free catering quote tool.",
     "answerFirst": "A clear catering quotation lists event basics, menu, per-guest food, staff or service charges, tax, guest-count rules, and deposit terms labeled as a working pattern. The sample below uses eighty guests and a deposit schedule for that job only. Build the same PDF in the catering quote tool. You'll keep the same labels when you bill.",
     "publishedAt": "2026-11-13",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-06",
     "relatedToolSlugs": [
       "catering-quote",
       "quote-estimate-generator",
@@ -2853,11 +2853,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "freelance-web-design-contract-clauses",
-    "title": "Web Design Contract Clauses: IP, Revisions, Handover",
+    "title": "Web Design Contract Clauses: IP & Revisions",
     "metaDescription": "Scope, IP ownership, revision rounds, and handover clauses for freelance web design contracts. Free template. Not legal advice.",
     "answerFirst": "A useful freelance web design contract spells out scope, intellectual property and license terms, revision rounds, and handover deliverables before kickoff. Payment timing belongs in a separate schedule. Draft clauses in the free web design contract tool, then have counsel review. You'll keep the same labels when you bill.",
     "publishedAt": "2026-11-13",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-06",
     "relatedToolSlugs": [
       "freelance-web-design-contract",
       "simple-nda"
@@ -3284,11 +3284,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "contractor-invoice-example",
-    "title": "Contractor Invoice Example: Progress Billing (PDF)",
+    "title": "Contractor Invoice Example: Progress Billing",
     "metaDescription": "Progress billing contractor invoice example: accepted estimate lines, $1,000 deposit subtracted, $4,250 due in 15 days. Free invoice tool.",
     "answerFirst": "A progress contractor invoice repeats accepted estimate lines for work due now, subtracts deposits already paid, and shows balance due with a clear due date. In the sample below, invoice 220 subtracts a $1,000 deposit and leaves $4,250 due in 15 days. Build the same PDF in the contractor invoice tool. You'll keep the same labels when you bill.",
     "publishedAt": "2026-11-13",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-06",
     "legalNote": "This article is not legal or tax advice. Recordkeeping and tax rules vary by jurisdiction. Confirm requirements with a qualified professional for your situation.",
     "relatedToolSlugs": [
       "contractor-invoice",
@@ -3434,11 +3434,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "invoice-payment-terms",
-    "title": "Invoice Payment Terms: Net 30, Net 15, EOM Explained",
+    "title": "Invoice Payment Terms: Net 30, Net 15, EOM",
     "metaDescription": "Net 30, Net 15, Net 14, EOM, and due on receipt explained for contractor invoices. How to write terms, set due dates, and keep payment records.",
     "answerFirst": "Invoice payment terms tell the client when money is due: Net 15, Net 30, EOM, or due on receipt. Put the same terms on the estimate and the invoice so AP isn't guessing. Pair late fees with counsel and state rules.",
     "publishedAt": "2026-11-19",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-06",
     "relatedToolSlugs": [
       "contractor-invoice",
       "quote-estimate-generator",
@@ -3576,11 +3576,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "what-is-a-change-order",
-    "title": "What Is a Change Order in Construction? (With Example)",
+    "title": "What Is a Change Order in Construction?",
     "metaDescription": "A construction change order documents scope, price, and schedule changes after the estimate or contract. What to include, who prepares it, RFI vs CO.",
     "answerFirst": "A construction change order is a written update that changes scope, price, or schedule after the original estimate or contract was accepted. It lists what is added or removed, the dollar effect, and any time impact, then gets signed before the crew builds the new work. This guide covers jobsite change orders, not bank or loan change-order paperwork.",
     "publishedAt": "2026-11-19",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-06",
     "relatedToolSlugs": [
       "change-order-template",
       "construction-estimate-template",
@@ -3842,11 +3842,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "freelance-contract-what-to-include",
-    "title": "What Should a Freelance Contract Include? (Checklist)",
+    "title": "What Should a Freelance Contract Include?",
     "metaDescription": "Freelance contract checklist: parties, scope, pay, IP, revisions, termination, and classification notes. Templates plus IRS contractor resources.",
     "answerFirst": "A freelance contract should name the parties, define the scope, set fees and invoice timing, state who owns the work product, cover revisions and kill fees, and explain how either side can end the job. Add confidentiality when needed. Templates help you draft; they aren't a substitute for advice on your facts.",
     "publishedAt": "2026-11-19",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-06",
     "relatedToolSlugs": [
       "freelance-web-design-contract",
       "independent-contractor-agreement",
@@ -4229,11 +4229,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "service-agreement-vs-contract",
-    "title": "Service Agreement vs Contract: What's the Difference?",
+    "title": "Service Agreement vs Contract: Key Differences",
     "metaDescription": "Service agreement vs contract: how the labels differ, when each is used, and what still makes a deal binding. Free templates. Not legal advice.",
     "answerFirst": "A service agreement is a contract focused on ongoing or project services: scope, fees, and term. \"Contract\" is the broader legal label for a promise the law may enforce. The title on the PDF matters less than clear offer, acceptance, and consideration. This page isn't legal advice; have counsel review your documents.",
     "publishedAt": "2026-11-22",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-06",
     "legalNote": "This article isn't legal advice. Whether a document binds you depends on wording and jurisdiction. Have a licensed attorney review agreements for your situation.",
     "relatedToolSlugs": [
       "service-agreement-template",

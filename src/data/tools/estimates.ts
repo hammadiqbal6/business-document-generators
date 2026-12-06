@@ -7,18 +7,18 @@ export const constructionEstimate: ToolDefinition = {
   name: 'Construction Estimate Template',
   shortName: 'Construction Estimate',
   category: 'estimates-invoices',
-  primaryKeyword: 'construction quote generator',
+  primaryKeyword: 'construction estimate generator',
   secondaryKeywords: [
-    'construction estimate generator',
+    'construction quote generator',
     'construction estimate template',
     'free construction estimate template',
     'contractor estimate form',
     'building estimate template PDF',
   ],
-  title: 'Construction Quote & Estimate Generator',
+  title: 'Construction Estimate Generator (Free Quote)',
   metaDescription:
     'Free construction quote and estimate generator: scope, labor, materials, allowances, tax, deposit and validity. No signup—export PDF or Word.',
-  h1: 'Free Construction Quote & Estimate Generator',
+  h1: 'Construction Estimate Generator (Free Quote)',
   answerFirst:
     'Use this free construction quote and estimate generator to price a remodel or bid with scope, labor and material lines, allowances, tax, deposit, and a validity date—no signup, no watermark. Preview live and export PDF or DOCX. For mixed non-construction services, use the general estimate generator instead.',
   applicationCategory: 'BusinessApplication',
@@ -171,7 +171,7 @@ export const constructionEstimate: ToolDefinition = {
     'pressure-washing-estimate',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-06',
 };
 
 export const contractorInvoice: ToolDefinition = {
@@ -186,7 +186,7 @@ export const contractorInvoice: ToolDefinition = {
     'free contractor invoice',
     'free invoice generator for contractors',
   ],
-  title: 'Free Contractor Invoice Generator (PDF), No Signup',
+  title: 'Free Contractor Invoice Generator (PDF)',
   metaDescription:
     'Create a contractor invoice with line items, tax, deposit and payment terms. Free PDF, no signup. Progress billing and lien waiver links.',
   h1: 'Free Invoice Generator for Contractors',
@@ -326,7 +326,7 @@ export const contractorInvoice: ToolDefinition = {
     'work-order',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-06',
 };
 
 export const cleaningInvoice: ToolDefinition = {
@@ -1082,7 +1082,7 @@ export const timesheetTemplate: ToolDefinition = {
     'weekly timesheet template',
     'employee timesheet PDF',
   ],
-  title: 'Free Timesheet Template: Weekly Hours Calculator (PDF)',
+  title: 'Free Timesheet Template: Hours Calculator',
   metaDescription:
     'Weekly timesheet with hours by day, hourly rate, overtime and totals. Fill online, download PDF. No signup.',
   h1: 'Free Timesheet Template',
@@ -1202,7 +1202,7 @@ export const timesheetTemplate: ToolDefinition = {
   },
   relatedSlugs: ['contractor-invoice', 'work-order'],
   publishedAt: '2026-11-13',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-06',
 };
 
 export const purchaseOrderTemplate: ToolDefinition = {
@@ -1501,7 +1501,7 @@ export const progressInvoice: ToolDefinition = {
     'retainage invoice',
     'construction progress invoice',
   ],
-  title: 'Progress Invoice Generator: % Complete Billing (Free)',
+  title: 'Progress Invoice Generator: % Complete Billing',
   metaDescription:
     'Bill a contract in stages: contract value, % or $ complete, prior billings, retainage and balance due. Free PDF and Word.',
   h1: 'Free Progress Invoice Generator',
@@ -1705,7 +1705,7 @@ export const progressInvoice: ToolDefinition = {
     'construction-estimate-template',
   ],
   publishedAt: '2026-11-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-06',
 };
 
 export const invoiceLateFeeCalculator: ToolDefinition = {
@@ -2077,7 +2077,7 @@ export const paintingEstimate: ToolDefinition = {
     'interior painting estimate',
     'painter estimate PDF',
   ],
-  title: 'Painting Estimate Template (Free, With Sq Ft Pricing)',
+  title: 'Painting Estimate Template (Free Sq Ft Pricing)',
   metaDescription:
     'Painting estimate with prep, primer, coats, paint cost, labor and tax. Free PDF/Word template with a worked interior example.',
   h1: 'Free Painting Estimate Template',
@@ -2206,7 +2206,7 @@ export const paintingEstimate: ToolDefinition = {
     'flooring-estimate',
   ],
   publishedAt: '2026-11-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-06',
 };
 
 /** Trade preset — landscaping / hardscape estimate (supports estimate cluster; long-tail). */
@@ -2635,17 +2635,18 @@ export const pressureWashingEstimate: ToolDefinition = {
   name: 'Pressure Washing Estimate Template',
   shortName: 'Pressure Washing Estimate',
   category: 'estimates-invoices',
-  primaryKeyword: 'pressure washing estimate template',
+  primaryKeyword: 'free pressure washing estimate',
   secondaryKeywords: [
+    'pressure washing estimate template',
     'pressure washing estimate',
     'pressure washing quote',
     'power washing estimate PDF',
     'house wash estimate',
   ],
-  title: 'Pressure Washing Estimate Template (Free)',
+  title: 'Free Pressure Washing Estimate (PDF)',
   metaDescription:
     'Pressure washing estimate with house wash, driveway, deck, soft wash and tax. Free PDF/Word—no signup. Live preview.',
-  h1: 'Free Pressure Washing Estimate Template',
+  h1: 'Free Pressure Washing Estimate',
   answerFirst:
     'A pressure washing estimate prices surfaces by the square foot or elevation: house wash, driveway, deck, soft wash, and any detergent or travel fee. Build yours here with a live preview and free PDF or DOCX export—no signup. Sample rates are illustrative.',
   applicationCategory: 'BusinessApplication',
@@ -2766,7 +2767,7 @@ export const pressureWashingEstimate: ToolDefinition = {
     'work-order',
   ],
   publishedAt: '2026-11-29',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-06',
 };
 
 /** Trade preset — cleaning estimate (pre-visit quote; invoice after). */

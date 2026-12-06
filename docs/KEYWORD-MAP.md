@@ -34,7 +34,7 @@
 | `/tools/landscaping-estimate/` | landscaping estimate template | landscaping estimate, landscape quote, hardscape estimate | trade preset; estimate-cluster long-tail |
 | `/tools/flooring-estimate/` | flooring estimate template | flooring estimate, flooring quote, LVP flooring quote | trade preset; estimate-cluster long-tail |
 | `/tools/handyman-estimate/` | handyman estimate template | handyman estimate, handyman quote, odd job estimate | trade preset of commercial estimate |
-| `/tools/pressure-washing-estimate/` | pressure washing estimate template | pressure washing estimate, power washing quote, house wash estimate | trade preset of commercial estimate |
+| `/tools/pressure-washing-estimate/` | free pressure washing estimate | pressure washing estimate template, pressure washing estimate, power washing quote, house wash estimate | trade preset; near page 1: free pressure washing estimate |
 | `/tools/cleaning-estimate/` | cleaning estimate template | cleaning estimate, house cleaning estimate, cleaning quote | trade preset; invoice after visit → cleaning-service-invoice |
 | `/guides/construction-estimate-that-wins-jobs/` | construction estimate that wins jobs | remodel bid checklist, construction bid presentation, bathroom estimate example; generator → construction-estimate-template; general quotes → how-to-write-a-business-estimate | supports tool; differentiated from generator |
 | `/guides/photography-contract-clauses/` | photography contract clauses | photography contract explained | supports photo contract |

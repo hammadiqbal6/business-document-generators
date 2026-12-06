@@ -421,7 +421,7 @@ export const realEstateFlyer: ToolDefinition = {
     'house for sale flyer',
     'open house flyer generator',
   ],
-  title: 'Real Estate Flyer Template: Free Listing Flyer Maker',
+  title: 'Real Estate Flyer Template: Free Listing Maker',
   metaDescription:
     'Build a real estate listing flyer: price, beds/baths, features, agent contact, open house. Live preview; export PDF/DOCX.',
   h1: 'Free Real Estate Flyer Template',
@@ -527,5 +527,5 @@ export const realEstateFlyer: ToolDefinition = {
   },
   relatedSlugs: ['podcast-script-template', 'rental-lease-application', 'quote-estimate-generator'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-06',
 };

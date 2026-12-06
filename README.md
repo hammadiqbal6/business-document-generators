@@ -165,12 +165,13 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Done (as of 2026-12-06)
 
-- **Wedding videography cannibalization + tool LCP (this PR):** GSC still split wedding queries onto `/tools/videography-contract/`; kept both URLs (distinct templates—no 301) and made `/tools/wedding-videography-contract-template/` the clear owner (corporate lead/FAQ de-weddinged; clauses/KEYWORD-MAP/vendor checklist/llms CTAs retargeted). Tool pages restore above-fold diagram with `loading="eager"` + `fetchpriority="high"`. Vitest coverage. IndexNow post-deploy only. ads.txt / AdSense untouched.
+- **SEO audit follow-ups (this change):** Shortened ~22 branded titles to ≤60 (homepage + tools/guides/hubs); construction title leads with **construction estimate generator**; pressure-washing title leads with **free pressure washing estimate**. Expanded `/studies/` intro (kept indexable—real study already linked). Fixed embed CSP: detach global CSP on `/tools/:slug/embed/*` and re-emit with `frame-ancestors *` (dual CSP was still blocking third-party iframes). Vitest for titles + `_headers`. IndexNow post-deploy only. ads.txt / AdSense untouched.
+- **Wedding videography cannibalization + tool LCP (earlier same day):** GSC still split wedding queries onto `/tools/videography-contract/`; kept both URLs (distinct templates—no 301) and made `/tools/wedding-videography-contract-template/` the clear owner. Tool LCP diagram eager/high. See `docs/GROWTH-STATUS.md`.
 - **GSC SEO + Google policy pack (merged 2026-12-04):** docuklin.com Workers Builds; construction cluster; thin tools; BreadcrumbList; hidden receipt generator; policy docs. See `docs/GROWTH-STATUS.md`.
 
 ### Remaining (as of 2026-12-06)
 
-- Owner after merge/deploy + IndexNow: GSC **Request indexing** for `/tools/wedding-videography-contract-template/`, `/tools/videography-contract/`, `/guides/wedding-videography-contract/`, `/guides/videography-contract-clauses/` (plus any still-open 2026-12-04 priority URLs).
+- Owner after merge/deploy + IndexNow: GSC **Request indexing** for homepage, `/tools/construction-estimate-template/`, `/tools/pressure-washing-estimate/`, `/studies/`, plus wedding/corporate URLs from earlier same-day work and any still-open 2026-12-04 priority URLs. Confirm live embed response has a **single** CSP with `frame-ancestors *`.
 - Owner: decide restore vs keep-gone for receipt generator; supply LinkedIn/X/`PUBLIC_AUTHOR_BIO` when real.
 - Owner: watch December 2026 core update dashboard before large follow-up content ships.
 - Off-page backlinks / directories unchanged.
