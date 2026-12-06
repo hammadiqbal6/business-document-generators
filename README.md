@@ -163,13 +163,14 @@ PR / `main` CI: path-filtered parallel `build` + `test` jobs (npm cache, Astro/V
 
 Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR must refresh both files** (see `AGENTS.md`). Do not invent metrics.
 
-### Done (as of 2026-12-04)
+### Done (as of 2026-12-06)
 
-- **GSC SEO + Google policy pack (this PR):** Confirmed site is docuklin.com (Workers Builds from `main`). Wedding videography template owns wedding intent; corporate videography tool refocused. Construction quote/estimate primary on `/tools/construction-estimate-template/`; generic estimate stays generic. Strengthened `/guides/work-order-vs-invoice-vs-estimate/` and differentiated `/guides/construction-estimate-that-wins-jobs/` (bid checklist). Expanded thin tools (tattoo, NDA, creative, contracts, trade presets). BreadcrumbList nested names. **Hidden (404):** `/tools/receipt-generator/` (Publisher Policies risk) — see `docs/hidden-pages.md`. Removed broken “payment-receipt PDF” copy and live links to the gone receipt tool; stripped scaffold lead-ins from guides. Added `docs/google-policy-brief.md`, `docs/seo-issues.md`, `docs/docuklin-indexing.md`, `.cursor/rules/google-policies.mdc`, `.cursor/skills/google-policy-check/`. Strengthened `/tools/simple-nda/` + contracts hub / NDA guide links. Indexing: 72/74 indexed; request indexing after deploy for the two discovered-not-indexed URLs (list in GROWTH-STATUS). Did **not** alter ads.txt or AdSense snippet.
+- **Wedding videography cannibalization + tool LCP (this PR):** GSC still split wedding queries onto `/tools/videography-contract/`; kept both URLs (distinct templates—no 301) and made `/tools/wedding-videography-contract-template/` the clear owner (corporate lead/FAQ de-weddinged; clauses/KEYWORD-MAP/vendor checklist/llms CTAs retargeted). Tool pages restore above-fold diagram with `loading="eager"` + `fetchpriority="high"`. Vitest coverage. IndexNow post-deploy only. ads.txt / AdSense untouched.
+- **GSC SEO + Google policy pack (merged 2026-12-04):** docuklin.com Workers Builds; construction cluster; thin tools; BreadcrumbList; hidden receipt generator; policy docs. See `docs/GROWTH-STATUS.md`.
 
-### Remaining (as of 2026-12-04)
+### Remaining (as of 2026-12-06)
 
-- Owner after merge/deploy + IndexNow: GSC **Request indexing** for priority `/tools/simple-nda/` and `/guides/construction-estimate-that-wins-jobs/` (Discovered – not indexed), plus substantially changed URLs listed in `docs/GROWTH-STATUS.md` Done (2026-12-04) and the PR body.
+- Owner after merge/deploy + IndexNow: GSC **Request indexing** for `/tools/wedding-videography-contract-template/`, `/tools/videography-contract/`, `/guides/wedding-videography-contract/`, `/guides/videography-contract-clauses/` (plus any still-open 2026-12-04 priority URLs).
 - Owner: decide restore vs keep-gone for receipt generator; supply LinkedIn/X/`PUBLIC_AUTHOR_BIO` when real.
 - Owner: watch December 2026 core update dashboard before large follow-up content ships.
 - Off-page backlinks / directories unchanged.

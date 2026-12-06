@@ -56,7 +56,7 @@
 | `/guides/catering-quotation-example/` | catering quotation example | catering quote sample line items | catering-quote |
 | `/guides/freelance-web-design-contract-clauses/` | freelance web design contract clauses | scope IP revisions handover | freelance-web-design-contract |
 | `/guides/how-to-create-a-work-order/` | how to create a work order | how to write a work order | work-order |
-| `/guides/wedding-videography-contract/` | wedding videography contract | wedding video agreement deliverables | videography-contract |
+| `/guides/wedding-videography-contract/` | wedding videography contract | wedding video agreement deliverables | wedding-videography-contract-template |
 | `/guides/contractor-invoice-example/` | contractor invoice example | progress billing example, contractor draw sample | contractor-invoice, progress-invoice |
 | `/guides/invoice-payment-terms/` | invoice payment terms | Net 30, Net 15, EOM, due on receipt | contractor-invoice |
 | `/guides/what-is-a-change-order/` | what is a change order | who prepares change order, RFI vs change order | change-order-template |

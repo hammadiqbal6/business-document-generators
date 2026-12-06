@@ -28,10 +28,9 @@ export const toolToGuides: Record<string, string[]> = {
     'freelance-payment-schedule-milestones',
   ],
   'videography-contract': [
-    'wedding-videography-contract',
     'videography-contract-clauses',
     'photography-contract-clauses',
-    'wedding-vendor-contract-checklist',
+    'freelance-payment-schedule-milestones',
   ],
   'podcast-script-template': ['podcast-script-structure'],
   'real-estate-flyer-template': ['real-estate-flyer-what-to-include'],

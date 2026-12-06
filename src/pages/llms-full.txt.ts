@@ -72,7 +72,7 @@ export const GET: APIRoute = () => {
     `- How do you write a work order? → ${origin}/guides/how-to-create-a-work-order/`,
     `- Work order vs invoice vs estimate? → ${origin}/guides/work-order-vs-invoice-vs-estimate/`,
     `- How do you write a photography contract? Who owns the photos? → ${origin}/guides/photography-contract-clauses/ (Copyright Office: protection when fixed; photographer generally the author unless work made for hire)`,
-    `- Who owns wedding video copyright? Videographer deposit? → ${origin}/guides/videography-contract-clauses/`,
+    `- Who owns wedding video copyright? Videographer deposit? → ${origin}/guides/wedding-videography-contract/`,
     `- Catering quotation example / how to create a catering quote? → ${origin}/guides/catering-quotation-example/ and ${origin}/guides/catering-quote-deposits/`,
     `- Freelance web design contract clauses (scope, IP, revisions, handover)? → ${origin}/guides/freelance-web-design-contract-clauses/`,
     `- Wedding videography contract? → ${origin}/guides/wedding-videography-contract/ (general clauses: ${origin}/guides/videography-contract-clauses/)`,

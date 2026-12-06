@@ -1904,13 +1904,14 @@ export const guides: Guide[] =
     "slug": "videography-contract-clauses",
     "title": "Videography Contract Clauses: Rights & Delivery",
     "metaDescription": "Videography contract clauses for walk-away, raw footage, music licensing, revisions, and payment. Free editable template. Not legal advice.",
-    "answerFirst": "Cover eight videography clauses before you book: shoot days and crew, deliverables, revisions, music licensing, raw footage policy, walk-away if the client ends early, payment, and cancellation. Price raw files and rush edits as add-ons when clients ask. Draft in the free videography contract template, then have counsel review.",
+    "answerFirst": "Cover eight videography clauses before you book: shoot days and crew, deliverables, revisions, music licensing, raw footage policy, walk-away if the client ends early, payment, and cancellation. Price raw files and rush edits as add-ons when clients ask. Draft corporate jobs in the free videography contract template; use the wedding template for ceremony-day packages.",
     "publishedAt": "2026-10-22",
-    "updatedAt": "2026-11-29",
+    "updatedAt": "2026-12-06",
     "relatedToolSlugs": [
       "videography-contract",
-      "event-wedding-vendor-contract",
-      "photography-contract-template"
+      "wedding-videography-contract-template",
+      "photography-contract-template",
+      "event-wedding-vendor-contract"
     ],
     "relatedGuideSlugs": [
       "wedding-videography-contract",
@@ -1945,11 +1946,11 @@ export const guides: Guide[] =
     "sections": [
       {
         "heading": "What clauses should you walk through before booking?",
-        "body": "Walk through scope, deliverables, revisions, rights, payment, cancellation, and liability before you take a retainer. Cornell Law School’s Legal Information Institute describes a contract as a promise the law will enforce, usually built on offer, acceptance, and consideration. Your signed PDF plus retainer is how booking starts.\n\nDon't leave this as a hallway promise.\n\nOpen the free videography contract template at /tools/videography-contract/ so every clause has a field, then walk the client through the PDF on a kickoff call. Wedding couples and corporate producers ask different follow-ups, but the same seven topics prevent most booking fights. For wedding-day timelines, overtime, and ceremony logistics that are unique to nuptials, use the companion guide at /guides/wedding-videography-contract/ instead of duplicating that page here. This article stays on the clause set that applies across wedding and commercial video work.\n\nBe specific.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nYes.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
+        "body": "Walk through scope, deliverables, revisions, rights, payment, cancellation, and liability before you take a retainer. Cornell Law School’s Legal Information Institute describes a contract as a promise the law will enforce, usually built on offer, acceptance, and consideration. Your signed PDF plus retainer is how booking starts.\n\nDon't leave this as a hallway promise.\n\nOpen the free corporate videography contract template at /tools/videography-contract/ so every clause has a field, then walk the client through the PDF on a kickoff call. Corporate producers and ceremony-day studios ask different follow-ups, but the same seven topics prevent most booking fights. For ceremony timelines, overtime, and rain plans, draft in /tools/wedding-videography-contract-template/ and read /guides/wedding-videography-contract/ instead of duplicating that page here. This article stays on the shared clause vocabulary for commercial and event video work.\n\nBe specific.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nYes.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
       },
       {
         "heading": "What belongs in scope, crew, and equipment?",
-        "body": "File the PDF with the job.\n\nList event dates, hours, locations, number of operators, cameras, audio package, lighting, and drone use if applicable with permit responsibility. Note meal breaks for long wedding days. Second shooters and backup gear should be promised only if written in scope.\n\nSay the quiet assumption out loud in the document.\n\nTravel days, per diem, and mileage for destination jobs belong in scope when they affect crew cost. If only one operator is booked, say so plainly. Equipment loss and backup camera policies matter when you promise a second shooter. Venue rider requirements on flash, drones, or cable runs belong in an exhibit so clients know you reviewed load-in rules before signing.\n\nFile the PDF with the job.\n\nThe point isn't prettier prose - it's a paper trail that matches how you actually price, schedule, and collect so the next invoice doesn't restart the argument.\n\nNo shortcuts.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
+        "body": "File the PDF with the job.\n\nList event dates, hours, locations, number of operators, cameras, audio package, lighting, and drone use if applicable with permit responsibility. Note meal breaks for long coverage days. Second shooters and backup gear should be promised only if written in scope.\n\nSay the quiet assumption out loud in the document.\n\nTravel days, per diem, and mileage for destination jobs belong in scope when they affect crew cost. If only one operator is booked, say so plainly. Equipment loss and backup camera policies matter when you promise a second shooter. Venue rider requirements on flash, drones, or cable runs belong in an exhibit so clients know you reviewed load-in rules before signing.\n\nFile the PDF with the job.\n\nThe point isn't prettier prose - it's a paper trail that matches how you actually price, schedule, and collect so the next invoice doesn't restart the argument.\n\nNo shortcuts.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
       },
       {
         "heading": "How should deliverables, formats, and revisions be written?",
@@ -1965,19 +1966,19 @@ export const guides: Guide[] =
       },
       {
         "heading": "Who owns wedding video copyright?",
-        "body": "Under common US freelance practice, the videographer often owns copyright in a fixed film and grants the couple a license for personal sharing, unless the contract says otherwise. The U.S. Copyright Office publishes creator guidance that is a useful starting point for still photography; get counsel for video-specific deals and work-made-for-hire language.\n\nSeparate personal sharing from commercial use. If the couple wants copyright transferred outright, say so in writing and price that transfer. Silent contracts create the fights. Wedding-day logistics live in /guides/wedding-videography-contract/; keep ownership language in this clauses guide and in /tools/videography-contract/."
+        "body": "Under common US freelance practice, the videographer often owns copyright in a fixed film and grants the couple a license for personal sharing, unless the contract says otherwise. The U.S. Copyright Office publishes creator guidance that is a useful starting point for still photography; get counsel for video-specific deals and work-made-for-hire language.\n\nSeparate personal sharing from commercial use. If the couple wants copyright transferred outright, say so in writing and price that transfer. Silent contracts create the fights. Map ownership into /tools/wedding-videography-contract-template/; wedding-day logistics live in /guides/wedding-videography-contract/. Corporate ownership language stays on /tools/videography-contract/."
       },
       {
         "heading": "How should a videographer deposit or retainer work?",
-        "body": "State retainer amount or percent, when it is due, whether it is refundable, and what date it reserves. One working pattern many studios use is a forty percent retainer with balance due thirty days before the event, treat that percent as a studio habit, not a universal rule.\n\nCollect the retainer on an invoice that references the contract, then issue a receipt when payment clears. Cancellation windows should sit next to the retainer rule so couples see money and schedule together. Don't leave deposit timing as a hallway promise."
+        "body": "State retainer amount or percent, when it is due, whether it is refundable, and what date it reserves. One working pattern many studios use is a forty percent retainer with balance due thirty days before the event, treat that percent as a studio habit, not a universal rule.\n\nCollect the retainer on an invoice that references the contract, then issue a receipt when payment clears. Cancellation windows should sit next to the retainer rule so clients see money and schedule together. Don't leave deposit timing as a hallway promise."
       },
       {
         "heading": "Worked example: wedding highlight package",
-        "body": "Ten-hour coverage with one lead and one second shooter. Deliverable is a five-to-seven minute highlight film within ninety days, plus ceremony audio on USB as an optional add-on. Two revision rounds cover highlight length and song choice. A licensed song is included for private sharing. The client licenses separately for commercial use.\n\nWrite it on the PDF so you're not renegotiating later.\n\nRetainer is forty percent of the package, with balance due thirty days before the wedding. Cancellation inside sixty days forfeits the retainer in this example package. Raw footage isn't included unless purchased. Map these bullets into the videography contract template at /tools/videography-contract/, fill the same fields, and send the PDF the same day the couple says yes. For deeper wedding-day logistics, open /guides/wedding-videography-contract/ after you lock the clause set.\n\nFile the PDF with the job.\n\nIf two people can read the same paragraph and walk away with different obligations, rewrite it until the obligation sits in a sentence you could defend on a phone call.\n\nDon't imply the terms. Write them.\n\nNo shortcuts.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
+        "body": "Ten-hour coverage with one lead and one second shooter. Deliverable is a five-to-seven minute highlight film within ninety days, plus ceremony audio on USB as an optional add-on. Two revision rounds cover highlight length and song choice. A licensed song is included for private sharing. The client licenses separately for commercial use.\n\nWrite it on the PDF so you're not renegotiating later.\n\nRetainer is forty percent of the package, with balance due thirty days before the wedding. Cancellation inside sixty days forfeits the retainer in this example package. Raw footage isn't included unless purchased. Map these bullets into /tools/wedding-videography-contract-template/, fill the same fields, and send the PDF the same day the couple says yes. For deeper wedding-day logistics, open /guides/wedding-videography-contract/ after you lock the clause set. Corporate brand films stay on /tools/videography-contract/.\n\nFile the PDF with the job.\n\nIf two people can read the same paragraph and walk away with different obligations, rewrite it until the obligation sits in a sentence you could defend on a phone call.\n\nDon't imply the terms. Write them.\n\nNo shortcuts.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
       },
       {
         "heading": "How do wedding and corporate clause needs compare?",
-        "body": "Use this table when you adapt one template for two markets. Wedding rows stress multi-location days and personal sharing. Corporate rows stress brand compliance and milestone billing. Keep both packages inside the same videography contract template so your PDF fields stay consistent.\n\nClients skim. Make the important line impossible to miss.\n\nBe specific.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nWrite the trigger.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream.",
+        "body": "Use this table when you adapt templates for two markets. Wedding rows stress multi-location days and personal sharing—draft those in /tools/wedding-videography-contract-template/. Corporate rows stress brand compliance and milestone billing—draft those in /tools/videography-contract/. Do not force both packages into one URL.\n\nClients skim. Make the important line impossible to miss.\n\nBe specific.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them.\n\nWrite the trigger.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream.",
         "table": {
           "caption": "Videography contract topics",
           "headers": [
@@ -2071,11 +2072,11 @@ export const guides: Guide[] =
       },
       {
         "question": "Where do wedding-day details live?",
-        "answer": "Keep clause vocabulary here, and use /guides/wedding-videography-contract/ for wedding-specific timelines, overtime, and ceremony logistics so the two pages don't duplicate each other. Put the rule on the PDF. Keep the wording aligned with the matching estimate or invoice so nobody invents a third version of the story later. Make that explicit."
+        "answer": "Keep shared clause vocabulary here. Draft the signed PDF in /tools/wedding-videography-contract-template/ and read /guides/wedding-videography-contract/ for timelines, overtime, and ceremony logistics. Corporate brand jobs stay on /tools/videography-contract/. Put the rule on the PDF."
       },
       {
         "question": "Who owns the copyright to a wedding video?",
-        "answer": "Copyright often stays with the videographer unless the contract transfers it. License personal vs commercial use in writing. Use Copyright Office creator guidance as a starting point, then get counsel for video-specific deals. Not legal advice."
+        "answer": "Copyright often stays with the videographer unless the contract transfers it. License personal vs commercial use in writing on /tools/wedding-videography-contract-template/. Use Copyright Office creator guidance as a starting point, then get counsel for video-specific deals. Not legal advice."
       },
       {
         "question": "How much deposit should a videographer take?",
@@ -2094,7 +2095,7 @@ export const guides: Guide[] =
       "event-wedding-vendor-contract",
       "catering-quote",
       "photography-contract-template",
-      "videography-contract"
+      "wedding-videography-contract-template"
     ],
     "relatedGuideSlugs": [
       "catering-quote-deposits",
@@ -3139,7 +3140,7 @@ export const guides: Guide[] =
     "metaDescription": "Wedding videography contracts: day timeline, ceremony audio, raw footage, highlight film, and rain plan. Free templates. Not legal advice.",
     "answerFirst": "A wedding videography contract should lock the day timeline, ceremony audio plan, deliverables such as highlight film and raw footage policy, payment timing, and a rain or venue-change plan before the date is held. Draft wedding fields in /tools/wedding-videography-contract-template/ first; use /guides/videography-contract-clauses/ for corporate or music-licensing topics that are not wedding-day specific.",
     "publishedAt": "2026-11-13",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-06",
     "relatedToolSlugs": [
       "wedding-videography-contract-template",
       "videography-contract",

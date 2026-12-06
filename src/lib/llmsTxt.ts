@@ -35,7 +35,7 @@ export function buildLlmsTxtBody(): string {
     `- How do you write a work order? → ${origin}/guides/how-to-create-a-work-order/`,
     `- How do you write a photography contract? → ${origin}/guides/photography-contract-clauses/`,
     `- Who owns the photos from a paid shoot? → ${origin}/guides/photography-contract-clauses/`,
-    `- Who owns wedding video copyright? → ${origin}/guides/videography-contract-clauses/`,
+    `- Who owns wedding video copyright? → ${origin}/guides/wedding-videography-contract/`,
     `- How do you create a catering quote? → ${origin}/guides/catering-quote-deposits/`,
     `- Catering quotation example? → ${origin}/guides/catering-quotation-example/`,
     `- Freelance web design contract clauses? → ${origin}/guides/freelance-web-design-contract-clauses/`,

@@ -112,7 +112,7 @@ export const photographyContract: ToolDefinition = {
       },
       {
         heading: 'Wedding-day logistics photographers fight about',
-        body: 'List ceremony vs reception locations, meal break on long days, second-shooter ownership, and overtime hourly rate before the couple books another vendor. Shot lists belong in an addendum so the fee clause stays short.\n\nWhen a videographer shares the day, keep stills usage here and point video terms to /tools/wedding-videography-contract-template/ or /tools/videography-contract/ so deliverables do not collide.',
+        body: 'List ceremony vs reception locations, meal break on long days, second-shooter ownership, and overtime hourly rate before the couple books another vendor. Shot lists belong in an addendum so the fee clause stays short.\n\nWhen a videographer shares the day, keep stills usage here and point video terms to /tools/wedding-videography-contract-template/ so deliverables do not collide.',
       },
       {
         heading: 'Portrait and brand sessions',
@@ -193,7 +193,7 @@ export const videographyContract: ToolDefinition = {
     'Corporate and commercial videography contract: shoot days, deliverables, deposit, licensing, revisions and cancellation. Free PDF/Word. Not legal advice.',
   h1: 'Corporate & Commercial Videography Contract',
   answerFirst:
-    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Customize clauses here and export PDF or DOCX. For wedding-day coverage, use the wedding videography template instead. Not legal advice.',
+    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Customize clauses here and export PDF or DOCX. Not legal advice—have counsel review before you rely on the PDF.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Videography Services Agreement',
@@ -251,7 +251,7 @@ export const videographyContract: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'What to include in a corporate videography contract',
-        body: 'Name the parties, shoot date(s), locations, crew size if it matters, deliverable formats and runtimes, included revision rounds, total fee, deposit, remaining balance timing, and who owns or licenses the finished film. Add music licensing responsibility, talent or location releases, overtime, walk-away rules if the client ends early, and how cancellations or weather holds work.\n\nThis page is for corporate, commercial, and mixed brand-video jobs—not wedding-day coverage. For ceremony-to-reception hours, highlight length, and rain plans, use /tools/wedding-videography-contract-template/ (that URL owns wedding videography contract searches). For milestone-heavy brand productions with channel licenses, you can also start at /tools/video-production-contract/. Free PDF/DOCX—no signup.',
+        body: 'Name the parties, shoot date(s), locations, crew size if it matters, deliverable formats and runtimes, included revision rounds, total fee, deposit, remaining balance timing, and who owns or licenses the finished film. Add music licensing responsibility, talent or location releases, overtime, walk-away rules if the client ends early, and how cancellations or weather holds work.\n\nThis page is for corporate, commercial, and mixed brand-video jobs. Ceremony-to-reception coverage with highlight length and rain plans belongs on /tools/wedding-videography-contract-template/. For milestone-heavy brand productions with channel licenses, you can also start at /tools/video-production-contract/. Free PDF/DOCX—no signup.',
       },
       {
         heading: 'Deposit and payment schedule',
@@ -272,7 +272,7 @@ export const videographyContract: ToolDefinition = {
     ],
     workedExample: {
       heading: 'Worked example: corporate brand film (illustrative)',
-      body: 'Frame & Field Films prices North Shore Wellness a $5,400 brand story: one 90-second 4K hero, three 15-second cutdowns, two revision rounds, and a worldwide license for owned channels and paid social. Deposit $1,800 on signing; balance on final delivery. Raw footage stays with the company unless the client buys an addendum. Weather hold sits on the outdoor plaza day. Numbers are samples—swap your own rates.\n\nNeed a wedding-day film instead? Open /tools/wedding-videography-contract-template/ for ceremony-to-reception coverage, highlight length, and rain-plan defaults. Pair commercial stills with /tools/photography-contract-template/ when a photographer shares the same brand shoot.',
+      body: 'Frame & Field Films prices North Shore Wellness a $5,400 brand story: one 90-second 4K hero, three 15-second cutdowns, two revision rounds, and a worldwide license for owned channels and paid social. Deposit $1,800 on signing; balance on final delivery. Raw footage stays with the company unless the client buys an addendum. Weather hold sits on the outdoor plaza day. Numbers are samples—swap your own rates.\n\nPair commercial stills with /tools/photography-contract-template/ when a photographer shares the same brand shoot. Multi-location ceremony days with rain-plan defaults belong on /tools/wedding-videography-contract-template/ instead of stretching this corporate preset.',
     },
     commonMistakes: [
       'Unlimited revisions with no hourly overflow',
@@ -337,9 +337,9 @@ export const videographyContract: ToolDefinition = {
           'Put it in writing. Common patterns: the client supplies cleared tracks for commercial use, or the videographer licenses a named stock track for listed channels. Silent music clauses cause takedowns. See /guides/videography-contract-clauses/.',
       },
       {
-        question: 'Should I use this page for a wedding videography contract?',
+        question: 'Is this page for ceremony-day film coverage?',
         answer:
-          'No—use /tools/wedding-videography-contract-template/ for wedding-day timeline, highlight film, speech cutdowns, and rain plans. Keep this page for corporate and commercial video jobs. How-to narrative for couples lives at /guides/wedding-videography-contract/.',
+          'No. Keep this page for corporate and commercial brand jobs. Ceremony-to-reception timeline, highlight film, speech cutdowns, and rain plans live on /tools/wedding-videography-contract-template/. Couples’ how-to narrative is at /guides/wedding-videography-contract/.',
       },
       {
         question: 'Is this videography contract template free?',
@@ -350,14 +350,14 @@ export const videographyContract: ToolDefinition = {
     sources: contractSources,
   },
   relatedSlugs: [
-    'wedding-videography-contract-template',
     'video-production-contract',
     'photography-contract-template',
+    'wedding-videography-contract-template',
     'simple-nda',
     'contractor-invoice',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-06',
 };
 
 /** Wedding-day preset of the videography contract fields — GSC: wedding videography / wedding videographer. */
@@ -378,7 +378,7 @@ export const weddingVideographyContract: ToolDefinition = {
     'Free wedding videography contract: day timeline, highlight film, ceremony audio, deposit, rain plan and cancellation. PDF/Word export. Not legal advice.',
   h1: 'Free Wedding Videography Contract Template',
   answerFirst:
-    'A wedding videography contract locks the day timeline, coverage hours, highlight and speech deliverables, deposit, rain or venue-change plan, and usage rights before the date is held. This is Docuklin’s main page for wedding videography contract searches—fill the fields, preview live, and export PDF or DOCX. Not legal advice.',
+    'A wedding videography contract locks the day timeline, coverage hours, highlight and speech deliverables, deposit, rain or venue-change plan, and usage rights before the date is held. This is Docuklin’s primary free wedding videography contract template—fill the fields, preview live, and export PDF or DOCX. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Wedding Videography Services Agreement',
@@ -534,7 +534,7 @@ export const weddingVideographyContract: ToolDefinition = {
     'event-wedding-vendor-contract',
   ],
   publishedAt: '2026-11-25',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-06',
 };
 
 /** Commercial / brand video preset — GSC: video production contract. */

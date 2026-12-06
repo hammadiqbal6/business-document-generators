@@ -73,6 +73,22 @@ const lead = shortLead(tool.answerFirst, 40);
     <p class="lead answer-first">{lead}</p>
   </header>
 
+  {/* LCP: primary tool diagram above the fold — eager + high; keep other images lazy. */}
+  <figure class="tool-figure tool-figure--lcp">
+    <img
+      src={previewImage}
+      width="720"
+      height="400"
+      alt={`Document preview illustration for the ${tool.shortName} template showing typical fields and layout`}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <figcaption>
+      Preview illustration of a filled {tool.shortName.toLowerCase()} — customize yours in the editor below.
+    </figcaption>
+  </figure>
+
   <DocumentGeneratorLazy tool={tool} autoOpen={true} />
 
   <nav class="tool-jump" aria-label="On this page">
@@ -98,20 +114,6 @@ const lead = shortLead(tool.answerFirst, 40);
     <summary>Sample filled preview (static)</summary>
     <SampleDocumentPreview tool={tool} />
   </details>
-
-  <figure class="tool-figure tool-figure--below">
-    <img
-      src={previewImage}
-      width="720"
-      height="400"
-      alt={`Document preview illustration for the ${tool.shortName} template showing typical fields and layout`}
-      loading="lazy"
-      decoding="async"
-    />
-    <figcaption>
-      Illustration of a filled {tool.shortName.toLowerCase()} — customize yours in the editor above.
-    </figcaption>
-  </figure>
 
   <LearnMoreGuides toolSlug={tool.slug} />
 
@@ -162,7 +164,22 @@ const lead = shortLead(tool.answerFirst, 40);
     display: flex;
     align-items: center;
   }
-  .tool-figure--below {
-    margin-top: 1.5rem;
+  /* Compact LCP diagram so the answer-first form shell stays near the fold. */
+  .tool-figure--lcp {
+    margin: 0.35rem 0 0.75rem;
+    max-width: 28rem;
+  }
+  .tool-figure--lcp img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 140px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .tool-figure--lcp figcaption {
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+    color: var(--muted, #4a5c56);
   }
 </style>

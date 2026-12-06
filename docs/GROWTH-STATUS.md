@@ -4,7 +4,7 @@ Living tracker for Docuklin SEO and growth work. **Read this before planning gro
 
 Settled technical SEO policy (IndexNow wiring, jev-seo false alarms, title/schema rules) still lives under **SEO state** in `AGENTS.md`. This file holds current metrics and the work queue.
 
-Last updated: **2026-12-04**
+Last updated: **2026-12-06**
 
 ---
 
@@ -31,7 +31,14 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
-- **2026-12-04 — GSC ranking + policy pack (this PR):**
+- **2026-12-06 — Wedding videography cannibalization + tool LCP (this PR):**
+  - **Approach (no redirect):** GSC (Nov 5–Dec 4) showed `/tools/videography-contract/` still winning wedding queries (e.g. ~40 impressions for “wedding videography contract”, ~39 for “contract for wedding videographer”) while `/tools/wedding-videography-contract-template/` lagged. Pages are **not** near-duplicates (corporate brand-film fields/clauses vs ceremony timeline/rain-plan defaults), so kept both self-canonical URLs and differentiated further instead of a 301.
+  - Corporate tool: removed wedding wording from answer-first lead and FAQ question; deferred ceremony-day coverage with a single internal link; `relatedSlugs` / `toolGuideMap` no longer prioritize the wedding how-to.
+  - Wedding template kept as KEYWORD-MAP + guide primary; clauses guide wedding worked example / copyright / FAQ CTAs → wedding template; vendor checklist related tools → wedding template; llms question maps updated.
+  - **LCP:** restored above-the-fold tool diagram on `/tools/[slug]/` with `loading="eager"` + `fetchpriority="high"` (compact max-height so the form shell stays near the fold); removed the late lazy figure.
+  - Vitest `tests/wedding-videography-cannibalization.test.ts`. Bumped `updatedAt` **2026-12-06** on changed tools/guides. IndexNow / GSC Request indexing: post-deploy only.
+  - Google policy stay-current (2026-12-06): spam policies still Last updated **2026-11-23**; AdSense Program policies **Aug 4, 2026**; Dec 2026 core update still dashboard “Information” (preannounced)—no brief rewrite required. Did **not** change ads.txt or AdSense tag.
+- **2026-12-04 — GSC ranking + policy pack (merged):**
   - Confirmed canonical origin `https://docuklin.com`; Cloudflare Workers Builds deploy from `main` (`npx wrangler deploy && node scripts/indexnow.mjs`).
   - Cannibalization: wedding template owns wedding videography; corporate videography tool refocused; construction quote/estimate primary on construction template; construction guide narrowed to bid-checklist intent; WO vs invoice guide strengthened.
   - Thin tools expanded (tattoo consent, simple NDA, creative/contracts/trade presets). Trust disclaimers strengthened (jurisdiction + licensed attorney).
@@ -193,7 +200,8 @@ In-repo and confirmed off-repo completions.
 
 Prioritized open work. Owner-confirmed gaps preferred over guesses.
 
-0. **After merge/deploy of this GSC SEO PR:** run IndexNow (Workers Builds deploy command); GSC URL Inspection → **Request indexing** for the priority pair `/tools/simple-nda/` + `/guides/construction-estimate-that-wins-jobs/` and the full changed-URL list under Done (2026-12-04). Confirm Dec 2026 core update status on the Search dashboard before large follow-ups.
+0. **After merge/deploy of wedding cannibalization + LCP PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/wedding-videography-contract-template/`, `/tools/videography-contract/`, `/guides/wedding-videography-contract/`, `/guides/videography-contract-clauses/`. Confirm Dec 2026 core update status before large follow-ups.
+0z. **After merge/deploy of 2026-12-04 GSC SEO PR (if not done):** IndexNow + GSC Request indexing for `/tools/simple-nda/` + `/guides/construction-estimate-that-wins-jobs/` and the Done (2026-12-04) URL list.
 0a. **Owner decision:** restore vs keep-gone for `/tools/receipt-generator/` (Publisher Policies risk).
 0b. **After merge/deploy of static ads.txt:** confirm AdSense “ads.txt not found” clears (allow crawler lag); keep Workers Builds `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882` for `adsbygoogle.js` (ads.txt no longer reads it).
 1. **After merge/deploy of the study pricing correction (+ #60 if not done):** run IndexNow (`npm run indexnow` / Workers Builds) — do not change the key; then GSC URL Inspection → Request indexing for `/studies/free-invoice-contract-tools-cost/` and `/studies/`. Re-check Xero after Nov 30 2026 promo end; Joist holiday promo may expire.

@@ -2,7 +2,7 @@
 
 Living audit log. Update when an issue type is found or fixed. Recurring checklist also lives in **`AGENTS.md`**. Policy source: [`docs/google-policy-brief.md`](./google-policy-brief.md) (2026-12-04). Hidden URLs: [`docs/hidden-pages.md`](./hidden-pages.md).
 
-Last audit pass: **2026-12-04** (GSC window Nov 5–Dec 4 2026 + sitewide code review).
+Last audit pass: **2026-12-06** (GSC wedding-videography cannibalization + tool LCP image).
 
 ---
 
@@ -22,7 +22,7 @@ Last audit pass: **2026-12-04** (GSC window Nov 5–Dec 4 2026 + sitewide code r
 
 | Cluster | Competing URLs | Primary | Fix / status |
 |---------|----------------|---------|--------------|
-| Wedding videography contract | `/tools/videography-contract/`, `/tools/wedding-videography-contract-template/`, `/guides/wedding-videography-contract/` | **Tool:** wedding-videography-contract-template; **Guide:** how-to | Corporate refocus on general videography tool; wedding template owns wedding intent; guide CTAs → wedding template (2026-12-04) |
+| Wedding videography contract | `/tools/videography-contract/`, `/tools/wedding-videography-contract-template/`, `/guides/wedding-videography-contract/` | **Tool:** wedding-videography-contract-template; **Guide:** how-to | **2026-12-06:** GSC still showed wedding queries ranking the corporate tool (~40+ impressions on “wedding videography contract” alone). Kept both URLs (distinct field models—not near-duplicates; no 301). Stripped wedding lead/FAQ wording from corporate tool; clauses guide + KEYWORD-MAP + vendor checklist + llms now point wedding CTAs at the wedding template; corporate `toolGuideMap` no longer lists the wedding how-to first. |
 | Construction quote / estimate | `/tools/quote-estimate-generator/`, `/tools/construction-estimate-template/`, `/guides/construction-estimate-that-wins-jobs/` | **Tool:** construction-estimate-template; **Guide:** how-to | Construction titles/H1 lead with quote+estimate; generic estimate defers (2026-12-04) |
 | Video production vs videography | video-production-contract vs videography-contract | production = brand milestones; videography = corporate general | Cross-links kept; no merge |
 | Work order vs invoice vs estimate | guide + three tools | Guide owns compare intent; tools own generators | Guide strengthened; KEYWORD-MAP already distinct |
