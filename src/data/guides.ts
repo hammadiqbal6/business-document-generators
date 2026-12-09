@@ -1766,7 +1766,8 @@ export const guides: Guide[] =
       "how-to-create-a-work-order",
       "invoice-vs-estimate",
       "line-item-totals-explained",
-      "construction-estimate-that-wins-jobs"
+      "construction-estimate-that-wins-jobs",
+      "work-order-vs-purchase-order-vs-invoice"
     ],
     "howTo": [
       "Send an estimate that proposes scope, price, validity, and deposit terms.",
@@ -3444,8 +3445,8 @@ export const guides: Guide[] =
     "updatedAt": "2026-12-09",
     "relatedToolSlugs": [
       "contractor-invoice",
-      "quote-estimate-generator",
-      "invoice-late-fee-calculator"
+      "invoice-late-fee-calculator",
+      "quote-estimate-generator"
     ],
     "relatedGuideSlugs": [
       "contractor-invoice-example",
@@ -3592,8 +3593,8 @@ export const guides: Guide[] =
     "relatedToolSlugs": [
       "change-order-template",
       "construction-estimate-template",
-      "contractor-invoice",
-      "work-order"
+      "work-order",
+      "contractor-invoice"
     ],
     "relatedGuideSlugs": [
       "construction-estimate-that-wins-jobs",

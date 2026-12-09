@@ -74,7 +74,7 @@ export const toolToGuides: Record<string, string[]> = {
     'how-to-create-a-work-order',
     'work-order-vs-purchase-order-vs-invoice',
     'work-order-vs-invoice-vs-estimate',
-    'invoice-vs-estimate',
+    'invoice-vs-estimate'
   ],
 
   'quote-estimate-generator': [
@@ -96,7 +96,7 @@ export const toolToGuides: Record<string, string[]> = {
   'timesheet-template': [
     'line-item-totals-explained',
     'contractor-invoice-example',
-    'what-to-include-on-a-receipt',
+    'what-to-include-on-a-receipt'
   ],
   'service-agreement-template': [
     'what-to-include-in-a-service-agreement',
@@ -107,7 +107,7 @@ export const toolToGuides: Record<string, string[]> = {
   'purchase-order-template': [
     'work-order-vs-purchase-order-vs-invoice',
     'work-order-vs-invoice-vs-estimate',
-    'invoice-vs-estimate',
+    'invoice-vs-estimate'
   ],
   'change-order-template': [
     'what-is-a-change-order',
@@ -126,7 +126,7 @@ export const toolToGuides: Record<string, string[]> = {
     'contractor-invoice-example',
     'invoice-vs-estimate',
     'what-to-include-on-a-receipt',
-    'line-item-totals-explained',
+    'line-item-totals-explained'
   ],
   'roofing-estimate': [
     'construction-estimate-that-wins-jobs',

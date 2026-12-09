@@ -1045,6 +1045,10 @@ export const workOrder: ToolDefinition = {
     ],
     whatToInclude: [
       {
+        heading: 'Work order vs purchase order',
+        body: 'A work order tells your crew what to do; a purchase order tells a supplier what to ship. Compare both against invoices in /guides/work-order-vs-purchase-order-vs-invoice/.',
+      },
+      {
         heading: 'Work order fields crews need',
         body: 'Clear problem statement, site access notes, assigned tech, scheduled window, parts list, and a signature/authorization line so work is approved before overtime starts.',
       },
@@ -1166,6 +1170,10 @@ export const timesheetTemplate: ToolDefinition = {
       'Export PDF/DOCX for payroll or client billing, or save a draft in this browser.',
     ],
     whatToInclude: [
+      {
+        heading: 'Line item totals',
+        body: 'Hour rows should multiply cleanly into a billable subtotal. See /guides/line-item-totals-explained/ for quantity × rate math before you push hours onto a /tools/work-order/ or /tools/contractor-invoice/.',
+      },
       {
         heading: 'What belongs on a timesheet',
         body: 'Name the worker, the pay or billing period, each day worked with hours, and the rate used for that time. Add job or project codes in the description or notes so the sheet ties back to an estimate, work order, or invoice. An approver line helps when a supervisor must sign before payroll runs.',
@@ -1301,6 +1309,10 @@ export const purchaseOrderTemplate: ToolDefinition = {
       'Export PDF/DOCX and send the PO to the vendor before goods ship.',
     ],
     whatToInclude: [
+      {
+        heading: 'Work order vs purchase order vs invoice',
+        body: 'POs buy materials; work orders dispatch labor; invoices collect payment. See /guides/work-order-vs-purchase-order-vs-invoice/ before you mix the three on one PDF.',
+      },
       {
         heading: 'Purchase order fields vendors need',
         body: 'A usable PO has a unique number, date, buyer bill-to, vendor name, ship-to address, line items with quantities and prices, tax treatment, and payment or shipping terms. Job-site ship-to lines should name the superintendent or receiving contact so trucks are not turned away.',
@@ -1874,6 +1886,10 @@ export const invoiceLateFeeCalculator: ToolDefinition = {
     ],
     whatToInclude: [
       {
+        heading: 'Invoice payment terms',
+        body: 'Late fees only stick when the invoice already states due dates and grace periods. Pair this calculator with /guides/invoice-payment-terms/ before you send the PDF.',
+      },
+      {
         heading: 'What this calculator outputs',
         body: 'You get calendar days past due, chargeable days after grace, the fee in dollars, and the new total (original amount + fee). The preview also drafts a one-line late-fee charge and a short payment reminder you can paste into email or onto a revised invoice from /tools/contractor-invoice/ or /tools/cleaning-service-invoice/.',
       },
@@ -2166,6 +2182,10 @@ export const paintingEstimate: ToolDefinition = {
       'Set tax and deposit, check the preview, and export PDF or DOCX.',
     ],
     whatToInclude: [
+      {
+        heading: 'How to quote a job before you paint',
+        body: 'Labor hours, materials, and markup should be decided before the PDF goes out. Walk through /guides/how-to-price-a-job/ (how to quote a job), then fill this painting estimate template.',
+      },
       {
         heading: 'What a painting estimate should spell out',
         body: 'Name every room or exterior elevation. Say how much prep is included—patch size limits, caulk, sanding, masking—and whether primer is full-field or spot only. State coat count and sheen for walls versus trim. Clients fight over “I thought the ceiling was in” more than they fight over the gallon price.\n\nMaterials can sit on their own line when the client picks the brand, or fold into a package rate when you supply a standard line. Note furniture moving, protection of floors, and drying time between coats if the house will be occupied.',

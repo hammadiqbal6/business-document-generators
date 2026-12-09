@@ -171,7 +171,12 @@ export const photographyContract: ToolDefinition = {
     ],
     sources: contractSources,
   },
-  relatedSlugs: ['videography-contract', 'event-wedding-vendor-contract', 'freelance-web-design-contract'],
+  relatedSlugs: [
+    'videography-contract',
+    'event-wedding-vendor-contract',
+    'freelance-web-design-contract',
+    'wedding-videography-contract-template',
+  ],
   publishedAt: '2026-10-19',
   updatedAt: '2026-12-09',
 };
