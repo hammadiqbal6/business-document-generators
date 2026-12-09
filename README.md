@@ -21,7 +21,7 @@ flowchart LR
   Form --> DOCX
 ```
 
-## Tools (33)
+## Tools (35)
 
 | Tool | Path |
 |------|------|
@@ -35,7 +35,9 @@ flowchart LR
 | Cleaning estimate | `/tools/cleaning-estimate/` |
 | Contractor invoice | `/tools/contractor-invoice/` |
 | Progress invoice | `/tools/progress-invoice/` |
+| Deposit / proforma invoice | `/tools/deposit-invoice-template/` |
 | Invoice late fee calculator | `/tools/invoice-late-fee-calculator/` |
+
 | Photography contract | `/tools/photography-contract-template/` |
 | Videography contract | `/tools/videography-contract/` |
 | Wedding videography contract | `/tools/wedding-videography-contract-template/` |
@@ -55,6 +57,7 @@ flowchart LR
 | Independent contractor agreement | `/tools/independent-contractor-agreement/` |
 | Timesheet template | `/tools/timesheet-template/` |
 | Service agreement | `/tools/service-agreement-template/` |
+| Scope of work | `/tools/scope-of-work-template/` |
 | Purchase order | `/tools/purchase-order-template/` |
 | Change order | `/tools/change-order-template/` |
 | Lien waiver | `/tools/lien-waiver-generator/` |
@@ -163,18 +166,28 @@ PR / `main` CI: path-filtered parallel `build` + `test` jobs (npm cache, Astro/V
 
 Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR must refresh both files** (see `AGENTS.md`). Do not invent metrics.
 
+### Done (as of 2026-12-09)
+
+- **Round 2 SEO brief (this PR):** Article JSON-LD `image`; guide CTA contrast ≥4.5:1; meta descriptions brought into 120–155; `requestIdleCallback` hydrate for generators (contractor-invoice TBT); GSC cluster on-page fixes (wedding C1 no-redirect, how-to-quote retitle, cluster phrases); visible user-question H2s; internal linking map + estimates hub intro; new tools `/tools/scope-of-work-template/` + `/tools/deposit-invoice-template/`; new guide `/guides/conditional-vs-unconditional-lien-waivers/`. P0 SVGs from Round 1. ads.txt / AdSense / IndexNow / CSP `_headers` untouched (CSP GA4 hosts noted as owner decision only).
+- **Conditional vs unconditional lien waivers guide:** supporting `/tools/lien-waiver-generator/`; KEYWORD-MAP + `toolGuideMap` + llms; Sources cite Cornell LII, California CSLB, Civil Code §§ 8120–8138, Arizona A.R.S. § 33-1008.
+- **Round 1 (same PR):** 11 missing tool preview SVGs + fallback; construction quote vs free estimate differentiation; CTR titles/metas; GA4 `document_downloaded`; policy brief stay-current for Dec 2026 spam update.
+- See `docs/GROWTH-STATUS.md` for full Done / Remaining and GA4 key-event list.
+
+### Remaining (as of 2026-12-09)
+
+- **Later PR (core-update pacing):** Bid Proposal template + Payment Reminder Letter (brief tools 3–4). Dutch tattoo page, model release, DJ/cleaning/lawn contracts still owner-decision / deferred.
+- **Owner decision (not in this PR):** widen CSP `_headers` for additional GA4 hosts if console violations require it.
+- Owner after merge/deploy: IndexNow + GSC **Request indexing** for new/changed URLs (scope-of-work, deposit-invoice, lien-waiver guide, wedding tool, quote/construction, hubs). Mark GA4 **`document_downloaded`** as a key event.
+- Out of repo (ops): Cloudflare WAF rules for scanner probes (`/.env`, `/wp-admin`, `.aws`) — not implemented in this PR.
+- Owner: decide restore vs keep-gone for receipt generator; supply LinkedIn/X/`PUBLIC_AUTHOR_BIO` when real.
+- Owner: watch December 2026 core **and spam** update dashboard before large follow-up content ships.
+- Off-page backlinks / directories unchanged.
+
 ### Done (as of 2026-12-06)
 
-- **SEO audit follow-ups (this change):** Shortened ~22 branded titles to ≤60 (homepage + tools/guides/hubs); construction title leads with **construction estimate generator**; pressure-washing title leads with **free pressure washing estimate**. Expanded `/studies/` intro (kept indexable—real study already linked). Fixed embed CSP: detach global CSP on `/tools/:slug/embed/*` and re-emit with `frame-ancestors *` (dual CSP was still blocking third-party iframes). Vitest for titles + `_headers`. IndexNow post-deploy only. ads.txt / AdSense untouched.
-- **Wedding videography cannibalization + tool LCP (earlier same day):** GSC still split wedding queries onto `/tools/videography-contract/`; kept both URLs (distinct templates—no 301) and made `/tools/wedding-videography-contract-template/` the clear owner. Tool LCP diagram eager/high. See `docs/GROWTH-STATUS.md`.
-- **GSC SEO + Google policy pack (merged 2026-12-04):** docuklin.com Workers Builds; construction cluster; thin tools; BreadcrumbList; hidden receipt generator; policy docs. See `docs/GROWTH-STATUS.md`.
-
-### Remaining (as of 2026-12-06)
-
-- Owner after merge/deploy + IndexNow: GSC **Request indexing** for homepage, `/tools/construction-estimate-template/`, `/tools/pressure-washing-estimate/`, `/studies/`, plus wedding/corporate URLs from earlier same-day work and any still-open 2026-12-04 priority URLs. Confirm live embed response has a **single** CSP with `frame-ancestors *`.
-- Owner: decide restore vs keep-gone for receipt generator; supply LinkedIn/X/`PUBLIC_AUTHOR_BIO` when real.
-- Owner: watch December 2026 core update dashboard before large follow-up content ships.
-- Off-page backlinks / directories unchanged.
+- **SEO audit follow-ups:** Shortened ~22 branded titles to ≤60; expanded `/studies/` intro; fixed embed CSP `frame-ancestors *`. See `docs/GROWTH-STATUS.md`.
+- **Wedding videography cannibalization + tool LCP:** wedding template owns wedding queries; tool LCP diagram eager/high.
+- **GSC SEO + Google policy pack (merged 2026-12-04):** construction cluster; hidden receipt generator; policy docs.
 
 ### Done (as of 2026-11-29)
 
@@ -192,6 +205,7 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Done (as of 2026-11-25)
 
+- **Deposit / proforma invoice generator** (`/tools/deposit-invoice-template/`): full job total, deposit % or fixed amount, tax, refund terms, balance trigger, proforma “not a tax invoice” + valid-until; California B&P §7159.5 cited from leginfo; hub whichTable + KEYWORD-MAP + llms + Vitest (this PR).
 - **Author / sameAs (earlier PR):** defaults include GitHub + Reddit (`u/ihammadiqbal117`); About bio block strengthened from in-repo facts; env hooks for LinkedIn/X/`PUBLIC_AUTHOR_BIO` remain. Owner must still supply LinkedIn, X handle, longer bio when available.
 - **GSC-priority variants (this PR):** `/tools/wedding-videography-contract-template/`, `/tools/video-production-contract/`, `/tools/landscaping-estimate/`, `/tools/flooring-estimate/`; construction estimate quote-angle content (no title/H1 change); expanded near-page-1 guides; thicker hubs/home/methodology; forms/creative hub metas lengthened. Additive only—no redirects/merges.
 - **Embed backlink credit (this PR):** visible **Made with Docuklin** on embed pages + copy snippet → canonical tool URL, dofollow; README links https://docuklin.com and documents embed usage.
@@ -231,7 +245,7 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 - After merge/deploy of sitemap/SEO (#58) if not done: IndexNow + GSC for `/tools/quote-estimate-generator/`. Also `/tools/videography-contract/` + `/guides/wedding-videography-contract/` if not done after #57.
 - After merge/deploy of geo-consent (#56): confirm GA4 Realtime counts non-EEA visits.
 - Owner: set `PUBLIC_AUTHOR_SAME_AS` / `PUBLIC_ORG_SAME_AS` / `PUBLIC_TWITTER_HANDLE` / longer `PUBLIC_AUTHOR_BIO` when LinkedIn/X profiles exist (defaults already include GitHub + Reddit).
-- Construction lien waiver basics guide still open; Bing verification unset; backlinks needed.
+- Construction lien waiver basics guide done (`/guides/conditional-vs-unconditional-lien-waivers/`); Bing verification unset; backlinks needed.
 - Pause Reddit promo until karma recovers; AdSense approval; Uneed / TinyLaunch (after 2026-12-07).
 - Weekly GSC check — record owner-reported deltas only. No geotargeting from country mix.
 

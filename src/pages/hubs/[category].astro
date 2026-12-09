@@ -31,13 +31,13 @@ const hubCopy: Record<
   }
 > = {
   'estimates-invoices': {
-    title: 'Free Estimate & Invoice Templates (PDF)',
+    title: 'Free Estimate & Invoice Generators (PDF)',
     description:
-      'Free contractor estimate, quote, invoice and work order templates—construction, roofing, painting, landscaping, flooring and more. PDF/Word, no signup.',
+      'Free estimate, construction quote, invoice, and work order generators for contractors—trade presets included. Export PDF/Word with no signup.',
     intro:
-      'Start with the free quote & estimate generator when you need a priced PDF today, then move to invoices and work orders as the job progresses. Also here: construction quotes/estimates, roofing, painting, landscaping, and flooring presets, change orders, purchase orders, timesheets, progress invoices, cleaning and catering quotes—all with live preview and PDF/DOCX export for contractors and freelancers.',
+      'Start with a priced estimate or construction quote when the client needs numbers before work. Convert accepted bids into invoices, progress billings, receipts, work orders, and purchase orders from the same hub—trade presets keep line labels consistent from quote to final bill. Export PDF or Word with no signup.',
     whenToUse:
-      'Lead with the free quote & estimate generator for mixed service scopes. Use the construction estimate template as your construction quote generator for remodel bids with allowances; roofing, painting, landscaping, or flooring presets for trade-specific line items; the change-order template when scope shifts after approval; the purchase-order template when buying materials; the timesheet when tracking hours; the free invoice generator for contractors for deposits and line-item billing; the progress invoice generator for contract draws with retainage; cleaning or catering tools when line items are service packages; and the work order when you need a job ticket for the crew.',
+      'Lead with the free quote & estimate generator for mixed service scopes. Use the construction estimate template as your construction quote generator for remodel bids with allowances; roofing, painting, landscaping, or flooring presets for trade-specific line items; the change-order template when scope shifts after approval; the purchase-order template when buying materials; the timesheet when tracking hours; the deposit invoice template when you need money before work starts (or a proforma); the free invoice generator for contractors for line-item billing; the progress invoice generator for contract draws with retainage; cleaning or catering tools when line items are service packages; and the work order when you need a job ticket for the crew.',
     whatFor: [
       'An estimate or quote proposes price and scope before work starts so the client can approve (or revise) before you mobilize—critical for contractors comparing labor and materials across bids.',
       'An invoice requests payment for a deposit, progress draw, or completed work and should match what was previously agreed on the estimate or quote.',
@@ -74,6 +74,7 @@ const hubCopy: Record<
         { need: 'Buy materials / supplies', toolLabel: 'Purchase order template', toolSlug: 'purchase-order-template', why: 'Vendor PO with quantities' },
         { need: 'Track labor hours', toolLabel: 'Timesheet template', toolSlug: 'timesheet-template', why: 'Daily/weekly hours PDF' },
         { need: 'Bill for work or deposit', toolLabel: 'Free invoice generator for contractors', toolSlug: 'contractor-invoice', why: 'Totals, tax, balance due' },
+        { need: 'Ask for money before work starts', toolLabel: 'Deposit / proforma invoice template', toolSlug: 'deposit-invoice-template', why: 'Full total, deposit due now, balance later' },
         { need: 'Progress draw / retainage', toolLabel: 'Progress invoice generator', toolSlug: 'progress-invoice', why: 'Contract value, % complete, retainage' },
         { need: 'Overdue invoice late fee', toolLabel: 'Invoice late fee calculator', toolSlug: 'invoice-late-fee-calculator', why: 'Days late, fee, reminder wording' },
         { need: 'House cleaning invoice', toolLabel: 'Cleaning service invoice', toolSlug: 'cleaning-service-invoice', why: 'Room/package line items' },
@@ -110,11 +111,11 @@ const hubCopy: Record<
     ],
   },
   contracts: {
-    title: 'Free Contract Templates: Video, Photo, NDA',
+    title: 'Free Video & Photo Contract Templates',
     description:
-      'Free editable contract templates: videography, wedding video, video production, photography, service agreement, freelance, NDA and more. PDF/Word, no signup.',
+      'Free editable contracts: videography, video production, photography, service agreements, freelance web design, NDA, and lien waivers. PDF/Word, no signup.',
     intro:
-      'Start with a videography, wedding videography, or video production contract when usage rights matter, or a photography contract for stills. Also here: service agreements for freelancers and B2B retainers, freelance web design, event/wedding vendor, independent contractor, simple NDA, and lien waiver samples you can edit—then export PDF or DOCX. Not attorney-reviewed.',
+      'Start with a videography or video production contract when usage rights matter, or a photography contract for stills. Ceremony-day film coverage belongs on the wedding videography contract. Also here: service agreements, freelance web design, event vendors, independent contractor forms, simple NDA, and lien waiver samples—then export PDF or DOCX. Not attorney-reviewed.',
     whenToUse:
       'Use the general videography contract for mixed video jobs; the wedding videography contract template for ceremony-to-reception coverage; the video production contract for brand films and milestone billing; photography contracts when still usage rights matter; the freelance web design contract for project milestones and IP; the event/wedding vendor contract for venue dates and force majeure style notes; the independent contractor agreement or service agreement for broader B2B scopes; the simple NDA when you only need a mutual confidentiality starting point; and the lien waiver generator for conditional/unconditional progress or final releases on construction pay apps.',
     whatFor: [
@@ -139,12 +140,13 @@ const hubCopy: Record<
       rows: [
         { need: 'Photo shoot or wedding day', toolLabel: 'Photography contract', toolSlug: 'photography-contract-template', why: 'Coverage hours, usage, retainer' },
         { need: 'General video project', toolLabel: 'Videography contract', toolSlug: 'videography-contract', why: 'Revisions, music, raw footage' },
-        { need: 'Wedding day film', toolLabel: 'Wedding videography contract', toolSlug: 'wedding-videography-contract-template', why: 'Timeline, highlight, rain plan' },
+        { need: 'Wedding day film', toolLabel: 'wedding videography contract', toolSlug: 'wedding-videography-contract-template', why: 'Timeline, highlight, rain plan' },
         { need: 'Brand / commercial video', toolLabel: 'Video production contract', toolSlug: 'video-production-contract', why: 'Milestones, channel license' },
         { need: 'Website build', toolLabel: 'Web design contract', toolSlug: 'freelance-web-design-contract', why: 'Milestones, IP, content deadlines' },
         { need: 'Wedding / event vendor', toolLabel: 'Event vendor contract', toolSlug: 'event-wedding-vendor-contract', why: 'Date, overtime, force majeure' },
         { need: 'Hire a 1099 contractor', toolLabel: 'Independent contractor agreement', toolSlug: 'independent-contractor-agreement', why: 'Scope, payment, IP starting point' },
         { need: 'Ongoing services retainer', toolLabel: 'Service agreement template', toolSlug: 'service-agreement-template', why: 'Term, fees, termination' },
+        { need: 'Define the job before you sign', toolLabel: 'Scope of work template', toolSlug: 'scope-of-work-template', why: 'Included/excluded work, allowances, payment stages' },
         { need: 'Share confidential info before a deal', toolLabel: 'Free simple NDA template', toolSlug: 'simple-nda', why: 'Mutual or one-way confidentiality draft' },
         { need: 'Release lien rights with a pay app', toolLabel: 'Lien waiver generator', toolSlug: 'lien-waiver-generator', why: 'Conditional/unconditional × partial/final' },
       ],
@@ -153,7 +155,7 @@ const hubCopy: Record<
       {
         question: 'Which contract do I need?',
         answer:
-          'Match the job: photography for stills; wedding videography for ceremony-to-reception films; video production for brand/commercial work; general videography when the job spans both; service agreement or independent contractor for broader B2B scopes; freelance web design for site builds; event/wedding vendor for date-bound gigs; NDA for confidentiality only; lien waiver for construction pay apps.',
+          'Match the job: photography for stills; wedding videography for ceremony-to-reception films; video production for brand/commercial work; general videography when the job spans both; scope of work to define one job’s inclusions/exclusions; service agreement or independent contractor for broader B2B scopes; freelance web design for site builds; event/wedding vendor for date-bound gigs; NDA for confidentiality only; lien waiver for construction pay apps.',
       },
       {
         question: 'Where is the free simple NDA template?',

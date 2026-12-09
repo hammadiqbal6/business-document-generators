@@ -48,11 +48,17 @@ describe('branded page titles ≤60 chars', () => {
   it('keeps priority ranking phrases first in construction and pressure-washing titles', () => {
     const construction = allTools.find((t) => t.slug === 'construction-estimate-template')!;
     const pressure = allTools.find((t) => t.slug === 'pressure-washing-estimate')!;
-    expect(construction.title.toLowerCase().startsWith('construction estimate generator')).toBe(true);
+    const quote = allTools.find((t) => t.slug === 'quote-estimate-generator')!;
+    // Own construction quote + estimate; do not lead with the general free-estimate phrase.
+    expect(construction.title.toLowerCase().startsWith('construction quote')).toBe(true);
+    expect(construction.title.toLowerCase()).toContain('estimate');
+    expect(quote.title.toLowerCase().startsWith('free estimate')).toBe(true);
+    expect(quote.title.toLowerCase()).not.toContain('construction');
     expect(pressure.title.toLowerCase().startsWith('free pressure washing estimate')).toBe(true);
     expect(construction.primaryKeyword).toBe('construction estimate generator');
     expect(pressure.primaryKeyword).toBe('free pressure washing estimate');
     expect(buildPageTitle(construction.title).length).toBeLessThanOrEqual(60);
     expect(buildPageTitle(pressure.title).length).toBeLessThanOrEqual(60);
+    expect(buildPageTitle(quote.title).length).toBeLessThanOrEqual(60);
   });
 });

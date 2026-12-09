@@ -31,8 +31,12 @@ function items(values: Record<string, unknown>): LineItem[] {
   return (values.lineItems as LineItem[]) || [];
 }
 
+function clausesFrom(values: Record<string, unknown>, key: string): ClauseItem[] {
+  return ((values[key] as ClauseItem[]) || []).filter((c) => c.enabled);
+}
+
 function enabledClauses(values: Record<string, unknown>): ClauseItem[] {
-  return ((values.clauses as ClauseItem[]) || []).filter((c) => c.enabled);
+  return clausesFrom(values, 'clauses');
 }
 
 function taxFromSubtotal(subtotal: number, taxRate: number): number {
@@ -77,6 +81,41 @@ export function computeProgressBilling(values: Record<string, unknown>): {
     amountDue,
     totalCompleted,
     balanceToFinish,
+  };
+}
+
+/** Deposit / proforma invoice math shared by preview/PDF and tests. */
+export function computeDepositInvoice(values: Record<string, unknown>): {
+  jobTotal: number;
+  taxRate: number;
+  tax: number;
+  grandTotal: number;
+  depositMode: string;
+  depositDue: number;
+  balanceRemaining: number;
+  isProforma: boolean;
+} {
+  const jobTotal = Number(values.jobTotal) || 0;
+  const taxRate = Number(values.taxRate) || 0;
+  const tax = roundCents(jobTotal * (taxRate / 100));
+  const grandTotal = roundCents(jobTotal + tax);
+  const depositMode = str(values.depositMode) || 'percent';
+  const depositDue =
+    depositMode === 'fixed'
+      ? Number(values.depositAmount) || 0
+      : roundCents(grandTotal * ((Number(values.depositPercent) || 0) / 100));
+  const balanceRemaining = Math.max(0, roundCents(grandTotal - depositDue));
+  const docType = str(values.docType) || 'Deposit invoice';
+  const isProforma = /proforma/i.test(docType);
+  return {
+    jobTotal,
+    taxRate,
+    tax,
+    grandTotal,
+    depositMode,
+    depositDue,
+    balanceRemaining,
+    isProforma,
   };
 }
 
@@ -139,6 +178,8 @@ export function buildDocumentBlocks(
       return buildCommercialDoc(tool, values, blocks);
     case 'progress-invoice':
       return buildProgressInvoice(values, blocks);
+    case 'deposit-invoice-template':
+      return buildDepositInvoice(values, blocks);
     case 'purchase-order-template':
       return buildPurchaseOrder(values, blocks);
     case 'timesheet-template':
@@ -161,6 +202,8 @@ export function buildDocumentBlocks(
       return buildIndependentContractor(values, blocks);
     case 'service-agreement-template':
       return buildServiceAgreement(values, blocks);
+    case 'scope-of-work-template':
+      return buildScopeOfWork(values, blocks);
     case 'simple-nda':
       return buildNda(values, blocks);
     case 'lien-waiver-generator':
@@ -427,6 +470,102 @@ function buildProgressInvoice(values: Record<string, unknown>, blocks: DocBlock[
     blocks.push({
       type: 'paragraph',
       text: `Payment instructions: ${str(values.paymentInstructions)}`,
+    });
+  }
+  if (str(values.notes)) {
+    blocks.push({ type: 'paragraph', text: `Notes: ${str(values.notes)}` });
+  }
+  return blocks;
+}
+
+function buildDepositInvoice(values: Record<string, unknown>, blocks: DocBlock[]): DocBlock[] {
+  const billing = computeDepositInvoice(values);
+  const heading = billing.isProforma ? 'Proforma Invoice' : 'Deposit Invoice';
+  blocks[0] = { type: 'heading', text: heading };
+
+  if (billing.isProforma) {
+    blocks.push({
+      type: 'paragraph',
+      text: 'This is not a tax invoice. It states amounts for planning and booking only until you issue a tax invoice under your local rules.',
+    });
+  }
+
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: 'From', value: str(values.companyName) },
+      { label: 'Address', value: str(values.companyAddress) },
+      { label: 'Phone', value: str(values.companyPhone) },
+      { label: 'Email', value: str(values.companyEmail) },
+    ].filter((p) => p.value),
+  });
+
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: billing.isProforma ? 'Proforma #' : 'Invoice #', value: str(values.docNumber) },
+      { label: 'Issue date', value: str(values.issueDate) },
+      { label: 'Valid until', value: str(values.validUntil) },
+      { label: 'Job / estimate #', value: str(values.jobReference) },
+    ].filter((p) => p.value),
+  });
+
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: 'Bill to', value: str(values.clientName) },
+      { label: 'Address', value: str(values.clientAddress) },
+    ].filter((p) => p.value),
+  });
+
+  if (str(values.projectDescription)) {
+    blocks.push({ type: 'subheading', text: 'Project' });
+    blocks.push({ type: 'paragraph', text: str(values.projectDescription) });
+  }
+
+  const depositLabel =
+    billing.depositMode === 'fixed'
+      ? 'Deposit due now (fixed)'
+      : `Deposit due now (${str(values.depositPercent) || 0}%)`;
+
+  blocks.push({ type: 'subheading', text: 'Amounts' });
+  const amountTotals: NonNullable<DocBlock['totals']> = [
+    { label: 'Full job total', value: money(billing.jobTotal) },
+  ];
+  if (billing.taxRate) {
+    amountTotals.push({ label: `Tax (${billing.taxRate}%)`, value: money(billing.tax) });
+  }
+  amountTotals.push({ label: 'Grand total', value: money(billing.grandTotal) });
+  amountTotals.push({ label: depositLabel, value: money(billing.depositDue), emphasize: true });
+  amountTotals.push({
+    label: 'Remaining balance',
+    value: money(billing.balanceRemaining),
+    emphasize: true,
+  });
+  blocks.push({ type: 'totals', totals: amountTotals });
+
+  if (str(values.depositSecures)) {
+    blocks.push({
+      type: 'paragraph',
+      text: `What this deposit secures: ${str(values.depositSecures)}`,
+    });
+  }
+  if (str(values.refundTerms)) {
+    blocks.push({
+      type: 'paragraph',
+      text: `Refund terms: ${str(values.refundTerms)}`,
+    });
+  }
+  if (str(values.balanceDueTrigger)) {
+    blocks.push({
+      type: 'paragraph',
+      text: `Balance due: ${str(values.balanceDueTrigger)}`,
+    });
+  }
+  if (str(values.paymentInstructions)) {
+    blocks.push({
+      type: 'paragraph',
+      text: `Payment details: ${str(values.paymentInstructions)}`,
     });
   }
   if (str(values.notes)) {
@@ -727,6 +866,107 @@ function buildServiceAgreement(values: Record<string, unknown>, blocks: DocBlock
   blocks.push({
     type: 'paragraph',
     text: 'Signature blocks: Provider __________________ Date ______   Client __________________ Date ______',
+  });
+  return blocks;
+}
+
+function buildScopeOfWork(values: Record<string, unknown>, blocks: DocBlock[]): DocBlock[] {
+  blocks[0] = { type: 'heading', text: 'Scope of Work' };
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: 'Contractor', value: str(values.contractorName) },
+      { label: 'Contractor address', value: str(values.contractorAddress) },
+      { label: 'Customer', value: str(values.customerName) },
+      { label: 'Project address', value: str(values.projectAddress) },
+      { label: 'Document date', value: str(values.documentDate) },
+      { label: 'Project / job #', value: str(values.jobNumber) },
+    ].filter((p) => p.value),
+  });
+
+  if (str(values.projectSummary)) {
+    blocks.push({ type: 'subheading', text: 'Project summary' });
+    blocks.push({ type: 'paragraph', text: str(values.projectSummary) });
+  }
+
+  const included = clausesFrom(values, 'includedWork');
+  if (included.length) {
+    blocks.push({ type: 'subheading', text: 'Work included' });
+    blocks.push({ type: 'clauses', clauses: included });
+  }
+
+  const excluded = clausesFrom(values, 'notIncluded');
+  if (excluded.length) {
+    blocks.push({ type: 'subheading', text: 'Work not included' });
+    blocks.push({ type: 'clauses', clauses: excluded });
+  }
+
+  blocks.push({ type: 'subheading', text: 'Materials' });
+  blocks.push({
+    type: 'kv',
+    pairs: [{ label: 'Who supplies materials', value: str(values.materialsProvidedBy) }].filter(
+      (p) => p.value,
+    ),
+  });
+  if (str(values.materialsNotes)) {
+    blocks.push({ type: 'paragraph', text: str(values.materialsNotes) });
+  }
+
+  blocks.push({ type: 'subheading', text: 'Site access and schedule' });
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: 'Planned start date', value: str(values.startDate) },
+      { label: 'Estimated duration', value: str(values.duration) },
+      { label: 'Working hours', value: str(values.workingHours) },
+      { label: 'Site access', value: str(values.siteAccess) },
+      { label: 'Permits', value: str(values.permitsResponsibility) },
+    ].filter((p) => p.value),
+  });
+
+  if (str(values.allowances)) {
+    blocks.push({ type: 'subheading', text: 'Allowances' });
+    blocks.push({ type: 'paragraph', text: str(values.allowances) });
+  }
+
+  const customerDuties = clausesFrom(values, 'customerResponsibilities');
+  if (customerDuties.length) {
+    blocks.push({ type: 'subheading', text: 'Customer responsibilities' });
+    blocks.push({ type: 'clauses', clauses: customerDuties });
+  }
+
+  if (values.changesRequireChangeOrder) {
+    blocks.push({
+      type: 'paragraph',
+      text: 'Changes: Work outside this scope requires a signed written change order before the extra work starts. Record cost and schedule impact on a change-order form.',
+    });
+  }
+
+  if (str(values.completionCriteria)) {
+    blocks.push({ type: 'subheading', text: 'Completion criteria' });
+    blocks.push({ type: 'paragraph', text: str(values.completionCriteria) });
+  }
+
+  const lineItems = items(values);
+  if (lineItems.length) {
+    blocks.push({ type: 'subheading', text: 'Payment stages' });
+    blocks.push(lineTable(lineItems));
+    blocks.push(totalsBlock(lineItems, 0));
+  }
+
+  blocks.push({ type: 'hr' });
+  blocks.push({ type: 'subheading', text: 'Signatures' });
+  blocks.push({
+    type: 'paragraph',
+    text: `Contractor: ${str(values.contractorSigner) || '__________________'}  Signature __________________ Date ______`,
+  });
+  blocks.push({
+    type: 'paragraph',
+    text: `Customer: ${str(values.customerSigner) || '__________________'}  Signature __________________ Date ______`,
+  });
+  blocks.push({
+    type: 'paragraph',
+    text: 'Notice: This scope of work is sample language for discussion. It is not legal advice. Pair it with a signed contract or service agreement when you need binding commercial terms.',
   });
   return blocks;
 }

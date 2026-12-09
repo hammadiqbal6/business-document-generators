@@ -3,9 +3,10 @@
 | URL | Primary keyword | Secondary cluster | Ahrefs evidence |
 |-----|---------------|-------------------|-----------------|
 | `/` | contractor freelancer document templates | free document templates, contractor PDF templates | sitewide; avoid head “invoice template” (KD 43) |
-| `/tools/construction-estimate-template/` | construction estimate generator | construction estimate template, construction quote generator, contractor estimate form, building estimate PDF | near page 1: construction estimate generator; GSC: construction quote generator |
+| `/tools/construction-estimate-template/` | construction estimate generator | **construction quote generator** (primary owner; GSC cannibalization with quote-estimate), construction estimate template, contractor estimate form, building estimate PDF | near page 1: construction estimate generator; GSC: construction quote generator — title leads with Construction Quote |
 | `/tools/contractor-invoice/` | contractor invoice | free invoice generator for contractors, construction invoice template, contractor invoice PDF | long-tail B2B |
 | `/tools/progress-invoice/` | progress invoice | progress billing invoice, progress invoice template, retainage invoice, construction progress invoice | long-tail B2B |
+| `/tools/deposit-invoice-template/` | deposit invoice template | deposit invoice, down payment invoice, proforma invoice template, how to invoice for a deposit | long-tail B2B |
 | `/tools/photography-contract-template/` | photography contract template | wedding photography contract, photographer agreement | 1,100/mo, KD 6 |
 | `/tools/videography-contract/` | videography contract | videographer contract template, video contract template | profession long-tail; wedding → wedding-videography-contract-template; commercial → video-production-contract |
 | `/tools/wedding-videography-contract-template/` | wedding videography contract template | contract for wedding videographer, wedding video agreement, wedding videographer contract | GSC: wedding videography / wedding videographer; guide keeps how-to primary |
@@ -21,13 +22,15 @@
 | `/tools/simple-nda/` | simple NDA | NDA template free, mutual NDA generator | long-tail |
 | `/tools/work-order/` | work order | work order template, service work order form | long-tail |
 | `/tools/receipt-generator/` | — **HIDDEN (gone/404)** | — | See `docs/hidden-pages.md` (Publisher Policies risk) |
-| `/tools/quote-estimate-generator/` | free estimate generator | estimate generator free, free instant quote, quote estimate generator, free quote generator, free estimate maker, free estimates online, billing quote; light construction quote → construction-estimate-template | long-tail; do not chase head “estimate generator free” alone |
+| `/tools/quote-estimate-generator/` | free estimate generator | estimate generator free, free instant quote, quote estimate generator, free quote generator, free estimate maker, free estimates online, **billing quote**; catering/cleaning examples on-page; construction quote → construction-estimate-template only | long-tail; do not chase head “estimate generator free”; do **not** rank for construction quote generator |
 | `/tools/independent-contractor-agreement/` | independent contractor agreement | independent contractor agreement contract, independent contractor agreement template, contractor agreement form | near page 1: independent contractor agreement contract |
 | `/tools/timesheet-template/` | timesheet template | timesheet generator, weekly timesheet PDF | long-tail |
 | `/tools/service-agreement-template/` | service agreement template | service contract template, business service agreement | long-tail |
+| `/tools/scope-of-work-template/` | scope of work template | scope of work template for contractor, scope of work for construction, scope of work generator | long-tail; SOW checklist ≠ service-agreement retainers ≠ change-order deltas |
 | `/tools/purchase-order-template/` | purchase order template | purchase order form, PO template free | long-tail |
 | `/tools/change-order-template/` | change order template | construction change order template, change order form | long-tail |
-| `/tools/lien-waiver-generator/` | lien waiver generator | lien waiver template, conditional lien waiver, unconditional lien waiver, partial lien waiver, final lien waiver | long-tail |
+| `/tools/lien-waiver-generator/` | lien waiver generator | lien waiver template, partial lien waiver, final lien waiver | long-tail; comparison intent → conditional-vs-unconditional-lien-waivers guide |
+| `/guides/conditional-vs-unconditional-lien-waivers/` | conditional vs unconditional lien waivers | conditional lien waiver, unconditional lien waiver, progress vs final lien waiver, should I sign lien waiver before payment | supports lien-waiver-generator |
 | `/tools/invoice-late-fee-calculator/` | invoice late fee calculator | late fee calculator invoice, invoice overdue fee, late payment fee calculator | long-tail |
 | `/tools/roofing-estimate/` | roofing estimate template | roofing estimate, roof replacement estimate, shingle roof quote | trade preset of construction estimate |
 | `/tools/painting-estimate/` | painting estimate template | painting estimate, house painting quote, interior painting estimate | trade preset of construction estimate |
@@ -62,7 +65,7 @@
 | `/guides/what-is-a-change-order/` | what is a change order | who prepares change order, RFI vs change order | change-order-template |
 | `/guides/work-order-vs-purchase-order-vs-invoice/` | work order vs purchase order | work order vs purchase order vs invoice, PO vs work order, work order vs invoice | near page 1: work order vs purchase order; tools: work-order, purchase-order-template |
 | `/guides/freelance-contract-what-to-include/` | what should a freelance contract include | can I write my own freelance contract | freelance-web-design-contract |
-| `/guides/how-to-price-a-job/` | how to price a job | job markup, labor materials markup | quote-estimate-generator, construction-estimate-template |
+| `/guides/how-to-price-a-job/` | how to quote a job | how to price a job, job markup, labor materials markup | quote-estimate-generator, construction-estimate-template, painting-estimate, cleaning-estimate, handyman-estimate |
 | `/guides/what-to-include-in-a-service-agreement/` | what to include in a service agreement | service agreement checklist | service-agreement-template |
 | `/guides/service-agreement-vs-contract/` | service agreement vs contract | is a service agreement a contract | service-agreement-template, independent-contractor-agreement |
 | `/studies/` | document tool studies | original pricing research, invoice software comparison | hub for data studies |

@@ -19,9 +19,17 @@ export const toolToGuides: Record<string, string[]> = {
   ],
   'progress-invoice': [
     'contractor-invoice-example',
+    'conditional-vs-unconditional-lien-waivers',
     'line-item-totals-explained',
     'invoice-vs-estimate',
     'construction-estimate-that-wins-jobs',
+  ],
+  'deposit-invoice-template': [
+    'invoice-payment-terms',
+    'contractor-invoice-example',
+    'invoice-vs-estimate',
+    'line-item-totals-explained',
+    'how-to-write-a-business-estimate',
   ],
   'photography-contract-template': [
     'photography-contract-clauses',
@@ -74,12 +82,13 @@ export const toolToGuides: Record<string, string[]> = {
     'how-to-create-a-work-order',
     'work-order-vs-purchase-order-vs-invoice',
     'work-order-vs-invoice-vs-estimate',
-    'invoice-vs-estimate',
+    'invoice-vs-estimate'
   ],
 
   'quote-estimate-generator': [
     'how-to-write-a-business-estimate',
     'how-to-price-a-job',
+    'invoice-payment-terms',
     'invoice-vs-estimate',
     'construction-estimate-that-wins-jobs',
     'work-order-vs-invoice-vs-estimate',
@@ -95,7 +104,7 @@ export const toolToGuides: Record<string, string[]> = {
   'timesheet-template': [
     'line-item-totals-explained',
     'contractor-invoice-example',
-    'what-to-include-on-a-receipt',
+    'what-to-include-on-a-receipt'
   ],
   'service-agreement-template': [
     'what-to-include-in-a-service-agreement',
@@ -103,18 +112,27 @@ export const toolToGuides: Record<string, string[]> = {
     'freelance-contract-what-to-include',
     'nda-basics-for-freelancers',
   ],
+  'scope-of-work-template': [
+    'construction-estimate-that-wins-jobs',
+    'what-is-a-change-order',
+    'what-to-include-in-a-service-agreement',
+    'service-agreement-vs-contract',
+    'work-order-vs-invoice-vs-estimate',
+  ],
   'purchase-order-template': [
     'work-order-vs-purchase-order-vs-invoice',
     'work-order-vs-invoice-vs-estimate',
-    'invoice-vs-estimate',
+    'invoice-vs-estimate'
   ],
   'change-order-template': [
     'what-is-a-change-order',
+    'conditional-vs-unconditional-lien-waivers',
     'construction-estimate-that-wins-jobs',
     'work-order-vs-invoice-vs-estimate',
     'invoice-vs-estimate',
   ],
   'lien-waiver-generator': [
+    'conditional-vs-unconditional-lien-waivers',
     'construction-estimate-that-wins-jobs',
     'contractor-invoice-example',
     'work-order-vs-invoice-vs-estimate',
@@ -125,7 +143,7 @@ export const toolToGuides: Record<string, string[]> = {
     'contractor-invoice-example',
     'invoice-vs-estimate',
     'what-to-include-on-a-receipt',
-    'line-item-totals-explained',
+    'line-item-totals-explained'
   ],
   'roofing-estimate': [
     'construction-estimate-that-wins-jobs',
@@ -293,6 +311,7 @@ export const guideToGuides: Record<string, string[]> = {
     'invoice-vs-estimate',
     'construction-estimate-that-wins-jobs',
     'what-to-include-on-a-receipt',
+    'conditional-vs-unconditional-lien-waivers',
   ],
   'invoice-payment-terms': [
     'contractor-invoice-example',
@@ -303,6 +322,12 @@ export const guideToGuides: Record<string, string[]> = {
     'construction-estimate-that-wins-jobs',
     'how-to-price-a-job',
     'work-order-vs-invoice-vs-estimate',
+    'conditional-vs-unconditional-lien-waivers',
+  ],
+  'conditional-vs-unconditional-lien-waivers': [
+    'what-is-a-change-order',
+    'contractor-invoice-example',
+    'construction-estimate-that-wins-jobs',
   ],
   'work-order-vs-purchase-order-vs-invoice': [
     'work-order-vs-invoice-vs-estimate',
@@ -359,6 +384,7 @@ export const hubToGuides: Record<string, string[]> = {
     'freelance-payment-schedule-milestones',
     'nda-basics-for-freelancers',
     'wedding-vendor-contract-checklist',
+    'conditional-vs-unconditional-lien-waivers',
   ],
   forms: ['tattoo-consent-documentation', 'rental-application-fair-housing'],
   'creative-templates': ['podcast-script-structure', 'real-estate-flyer-what-to-include'],

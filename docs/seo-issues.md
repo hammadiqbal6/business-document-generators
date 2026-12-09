@@ -2,7 +2,7 @@
 
 Living audit log. Update when an issue type is found or fixed. Recurring checklist also lives in **`AGENTS.md`**. Policy source: [`docs/google-policy-brief.md`](./google-policy-brief.md) (2026-12-04). Hidden URLs: [`docs/hidden-pages.md`](./hidden-pages.md).
 
-Last audit pass: **2026-12-06** (title length ≤60, `/studies/` intro, embed `frame-ancestors`).
+Last audit pass: **2026-12-09** (missing tool preview SVGs, construction quote cannibalization, CTR titles, GA4 `document_downloaded`).
 
 ---
 
@@ -23,7 +23,7 @@ Last audit pass: **2026-12-06** (title length ≤60, `/studies/` intro, embed `f
 | Cluster | Competing URLs | Primary | Fix / status |
 |---------|----------------|---------|--------------|
 | Wedding videography contract | `/tools/videography-contract/`, `/tools/wedding-videography-contract-template/`, `/guides/wedding-videography-contract/` | **Tool:** wedding-videography-contract-template; **Guide:** how-to | **2026-12-06:** GSC still showed wedding queries ranking the corporate tool (~40+ impressions on “wedding videography contract” alone). Kept both URLs (distinct field models—not near-duplicates; no 301). Stripped wedding lead/FAQ wording from corporate tool; clauses guide + KEYWORD-MAP + vendor checklist + llms now point wedding CTAs at the wedding template; corporate `toolGuideMap` no longer lists the wedding how-to first. |
-| Construction quote / estimate | `/tools/quote-estimate-generator/`, `/tools/construction-estimate-template/`, `/guides/construction-estimate-that-wins-jobs/` | **Tool:** construction-estimate-template; **Guide:** how-to | Tool title/H1 lead with **construction estimate generator** (quote secondary); generic estimate defers (2026-12-06) |
+| Construction quote / estimate | `/tools/quote-estimate-generator/`, `/tools/construction-estimate-template/`, `/guides/construction-estimate-that-wins-jobs/` | **Tool:** construction-estimate-template; **Guide:** how-to | **2026-12-09:** GSC still gave most “construction quote generator” impressions to quote-estimate (~35 vs ~10). Construction title/H1/meta now lead with **Construction Quote & Estimate**; quote-estimate explicitly not-for-construction + FAQ + trade/billing-quote sections; KEYWORD-MAP + Vitest `quote-construction-cannibalization` |
 | Video production vs videography | video-production-contract vs videography-contract | production = brand milestones; videography = corporate general | Cross-links kept; no merge |
 | Work order vs invoice vs estimate | guide + three tools | Guide owns compare intent; tools own generators | Guide strengthened; KEYWORD-MAP already distinct |
 
@@ -42,6 +42,7 @@ Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per UR
 
 | Finding | Pages | Fix / status |
 |---------|-------|--------------|
+| Tool LCP/schema diagrams 404 | 11 tools referencing `/images/tools/<slug>.svg` without files | **2026-12-09:** added missing SVGs; `resolveToolPreviewImage` fallback; Vitest + `scripts/audit/tool-preview-images.mjs` |
 | Construction estimate guide “discovered not indexed” (owner GSC) | `/guides/construction-estimate-that-wins-jobs/` | Already in sitemap; bumped `updatedAt`; inbound from construction tool + hubs; post-deploy IndexNow + GSC Request indexing (owner) |
 | Simple NDA “unknown” (owner) | `/tools/simple-nda/` | Already in sitemap + contracts hub which-table; content expanded; post-deploy Request indexing |
 | Receipt generator removed from public catalog | `/tools/receipt-generator/` | **Hidden gone (404)** — see hidden-pages.md |
@@ -80,6 +81,6 @@ Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per UR
 ## Owner TODOs (not invented in code)
 
 1. Add real author LinkedIn / X / longer bio via `PUBLIC_AUTHOR_*` when profiles exist.
-2. After deploy: IndexNow + GSC Request indexing for changed/new-priority URLs; confirm Dec 2026 core update status before large follow-up ships.
+2. After deploy: IndexNow + GSC Request indexing for changed/new-priority URLs; confirm Dec 2026 core **and spam** update status before large follow-up ships. Mark GA4 key event `document_downloaded`.
 3. Decide whether to restore receipt generator with stricter legitimate-use framing, or keep gone.
 4. AdSense account “Check account information” is an owner/payments issue — agents must not alter ads.txt or ad code for that.

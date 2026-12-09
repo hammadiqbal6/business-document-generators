@@ -1,6 +1,6 @@
 import type { ToolDefinition } from './types';
 import { clause } from './line-item-defaults';
-import { estimateSources } from './shared-sources';
+import { depositInvoiceSources, estimateSources } from './shared-sources';
 
 export const constructionEstimate: ToolDefinition = {
   slug: 'construction-estimate-template',
@@ -15,12 +15,12 @@ export const constructionEstimate: ToolDefinition = {
     'contractor estimate form',
     'building estimate template PDF',
   ],
-  title: 'Construction Estimate Generator (Free Quote)',
+  title: 'Construction Quote & Estimate Generator',
   metaDescription:
-    'Free construction quote and estimate generator: scope, labor, materials, allowances, tax, deposit and validity. No signup—export PDF or Word.',
-  h1: 'Construction Estimate Generator (Free Quote)',
+    'Free construction quote generator for remodel bids: scope, labor, materials, allowances, tax, deposit, validity. Export PDF/Word—no signup.',
+  h1: 'Construction Quote & Estimate Generator',
   answerFirst:
-    'Use this free construction quote and estimate generator to price a remodel or bid with scope, labor and material lines, allowances, tax, deposit, and a validity date—no signup, no watermark. Preview live and export PDF or DOCX. For mixed non-construction services, use the general estimate generator instead.',
+    'This is Docuklin’s construction quote generator (and construction estimate generator) for remodel and multi-trade bids: scope, labor and material lines, allowances, tax, deposit, and a validity date—no signup, no watermark. Preview live and export PDF or DOCX. Mixed consulting or light service quotes belong on the free estimate generator, not here.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Construction Estimate',
@@ -154,14 +154,16 @@ export const constructionEstimate: ToolDefinition = {
       {
         question: 'Is this also a construction quote generator?',
         answer:
-          'Yes. Use this page when you need a construction quote or estimate with remodel-style allowances, labor/material lines, tax, and deposit. Label the PDF “Quote” or “Estimate” to match how you talk to the client. For a lighter service quote, use /tools/quote-estimate-generator/.',
+          'Yes—this is Docuklin’s primary construction quote generator URL (and construction estimate generator). Use it for remodel-style allowances, labor/material lines, tax, and deposit. Label the PDF “Quote” or “Estimate” to match how you talk to the client. For a lighter mixed-service quote without remodel fields, use /tools/quote-estimate-generator/.',
       },
     ],
     sources: estimateSources,
   },
   relatedSlugs: [
     'contractor-invoice',
+    'deposit-invoice-template',
     'quote-estimate-generator',
+    'scope-of-work-template',
     'change-order-template',
     'roofing-estimate',
     'painting-estimate',
@@ -171,7 +173,7 @@ export const constructionEstimate: ToolDefinition = {
     'pressure-washing-estimate',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-09',
 };
 
 export const contractorInvoice: ToolDefinition = {
@@ -188,10 +190,10 @@ export const contractorInvoice: ToolDefinition = {
   ],
   title: 'Free Contractor Invoice Generator (PDF)',
   metaDescription:
-    'Create a contractor invoice with line items, tax, deposit and payment terms. Free PDF, no signup. Progress billing and lien waiver links.',
+    'Free contractor invoice generator: line items, tax, deposit, due date, and payment terms. Export PDF/Word with no signup—then mark paid when funds clear.',
   h1: 'Free Invoice Generator for Contractors',
   answerFirst:
-    'Create a free contractor invoice with no signup: invoice number, dates, client, line items, tax, amount due, and payment instructions. Preview it live and download PDF or DOCX in your browser—nothing is uploaded. Pair accepted estimates with this invoice, then send a receipt when payment clears.',
+    'Create a free contractor invoice with no signup: invoice number, dates, client, line items, tax, amount due, and payment instructions. Preview it live and download PDF or DOCX in your browser—nothing is uploaded. Pair accepted estimates with this invoice, then send a receipt when payment clears. Payment-term wording: /guides/invoice-payment-terms/.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Invoice',
@@ -243,6 +245,10 @@ export const contractorInvoice: ToolDefinition = {
       'Export PDF/DOCX or print from preview.',
     ],
     whatToInclude: [
+      {
+        heading: 'What makes a contractor invoice valid',
+        body: 'A usable contractor invoice names the parties, invoice number, invoice date, due date, itemized work or materials, totals, tax if you collect it, and payment instructions. Those elements are standard business practice for clear billing—not a universal legal checklist. Keep payment terms aligned with /guides/invoice-payment-terms/ (invoice payment terms).\n\nInvoice numbers can include letters; just keep them unique per job so AP and your books match. After acceptance of an estimate, reuse the same line labels here. For deposit-only bills before work starts, use a dedicated deposit invoice when available, or state the deposit clearly on this invoice.',
+      },
       {
         heading: 'Invoice essentials for contractors',
         body: 'Include a unique invoice number, service dates or period, reference to the estimate or contract (or PO), taxable vs non-taxable amounts, amount already paid, balance due, and how to pay. Progress invoices should state the percent complete or milestone billed.\n\nThe live preview on this page is the document clients see—check line labels against the accepted estimate before you export. No signup and no watermark on the PDF.',
@@ -318,6 +324,7 @@ export const contractorInvoice: ToolDefinition = {
     sources: estimateSources,
   },
   relatedSlugs: [
+    'deposit-invoice-template',
     'progress-invoice',
     'invoice-late-fee-calculator',
     'lien-waiver-generator',
@@ -326,7 +333,7 @@ export const contractorInvoice: ToolDefinition = {
     'work-order',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-09',
 };
 
 export const cleaningInvoice: ToolDefinition = {
@@ -472,10 +479,10 @@ export const cateringQuote: ToolDefinition = {
     'event catering quote',
     'per guest catering quote',
   ],
-  title: 'Catering Quote Template: Per-Guest Pricing (Free)',
+  title: 'Free Catering Quote Generator (Per Guest)',
   metaDescription:
-    'Catering quote with guest count, per-head menu packages, service fee, tax and deposit. Free PDF/Word generator with a sample quote.',
-  h1: 'Free Catering Quote Template Generator',
+    'Free catering quote generator: guest count, per-head packages, service fee, tax, and deposit. Sample quote included—export PDF/Word, no signup.',
+  h1: 'Free Catering Quote Generator',
   answerFirst:
     'A catering quote lists event date, guest count, menu, per-guest or package pricing, staff or delivery fees, service charge versus gratuity, tax, and deposit terms. Fill those fields here, preview live, and export PDF or DOCX in your browser. Deposit percents in the sample are a working pattern for that job, not an official rule.',
   applicationCategory: 'BusinessApplication',
@@ -598,9 +605,13 @@ export const cateringQuote: ToolDefinition = {
     ],
     sources: estimateSources,
   },
-  relatedSlugs: ['event-wedding-vendor-contract', 'quote-estimate-generator'],
+  relatedSlugs: [
+    'event-wedding-vendor-contract',
+    'quote-estimate-generator',
+    'deposit-invoice-template',
+  ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-09',
 };
 
 export const quoteEstimate: ToolDefinition = {
@@ -616,13 +627,14 @@ export const quoteEstimate: ToolDefinition = {
     'service estimate PDF',
     'free quote generator',
     'free instant quote',
+    'billing quote',
   ],
-  title: 'Free Estimate Generator: Quote Estimate PDF',
+  title: 'Free Estimate & Quote Generator (PDF)',
   metaDescription:
-    'Free estimate generator for quotes online: line items, tax, deposit, and expiry date. Quote estimate generator with PDF/Word export—no signup, no watermark.',
-  h1: 'Free Estimate Generator (Quote Estimate Maker)',
+    'Free estimate and quote generator: line items, tax, validity date, PDF/Word—no signup or watermark. Service quotes only; not remodel construction bids.',
+  h1: 'Free Estimate & Quote Generator',
   answerFirst:
-    'Use this free estimate generator to make a general service quote or estimate in minutes with no signup and no watermark: parties, job description, line items, tax, total, and how long the price holds. For remodel construction quotes with allowances, use the construction quote generator instead. Preview live, then export PDF or Word.',
+    'Use this free estimate generator for general service quotes and billing quotes—consulting, cleaning, catering handoffs, IT, and mixed scopes—with no signup and no watermark: parties, job description, line items, tax, total, and how long the price holds. Remodel construction quotes with allowances belong on the construction quote generator. Preview live, then export PDF or Word.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Estimate',
@@ -685,6 +697,10 @@ export const quoteEstimate: ToolDefinition = {
     ],
     whatToInclude: [
       {
+        heading: 'Estimate vs quote: which should you send?',
+        body: 'Both propose price before work. A quote is often treated as a firmer offer; an estimate signals the total may move after discovery. Label the PDF clearly, set a valid-until date, and say whether prices can change. Whether either document becomes binding depends on wording and local law—general information only, not legal advice.\n\nFor remodel construction quotes with allowances, use /tools/construction-estimate-template/ (construction estimate generator). Deep comparison: /guides/invoice-vs-estimate/.',
+      },
+      {
         heading: 'What a free estimate generator should fill in',
         body: 'Parties, a measurable job description, line items with quantity × rate, tax if you collect it, a grand total, and a validity (expiry) date. Optional logo brands the preview locally. Switch the label to Quote when your industry expects that word—the math stays the same. Walk through the full process in /guides/how-to-write-a-business-estimate/.',
       },
@@ -713,13 +729,21 @@ export const quoteEstimate: ToolDefinition = {
         body: 'Painting interiors with prep, primer, and sq ft coats: /tools/painting-estimate/. Roof tear-off and shingles by the square: /tools/roofing-estimate/. Handyman punch lists: /tools/handyman-estimate/. Pressure washing by the sq ft or building face: /tools/pressure-washing-estimate/. Recurring house cleans before you invoice: /tools/cleaning-estimate/. Multi-trade remodel bids with allowances: /tools/construction-estimate-template/. Per-guest catering with service fee: /tools/catering-quote/. Stay on this page for mixed services, consulting, and light single-trade scopes that do not need those niche fields.',
       },
       {
+        heading: 'Catering, cleaning, and construction quote examples',
+        body: 'Catering: guest count × per-head package plus service fee belongs on /tools/catering-quote/ (see also /guides/catering-quotation-example/). On this general form you can sketch a simple flat event fee, but you will miss guest-count fields.\n\nCleaning: a one-time deep-clean quote can use rooms or hours here; recurring visit packages and add-ons fit better on /tools/cleaning-estimate/, then bill with /tools/cleaning-service-invoice/.\n\nConstruction: kitchen remodels, multi-trade scopes, allowances, and “construction quote generator” searches must use /tools/construction-estimate-template/—not this page. This URL stays the free service estimate / billing quote generator.',
+      },
+      {
+        heading: 'Billing quote wording and payment terms',
+        body: 'A billing quote is still a pre-work price: label the PDF Quote or Estimate, show the total, and say how the client accepts (reply, deposit, or signed acceptance). Put deposit percent or a flat deposit amount in Notes, plus when the balance is due after work starts.\n\nAfter acceptance, Convert to invoice and set invoice payment terms (due on receipt, Net 15, Net 30, or EOM) on /tools/contractor-invoice/. Plain-English term definitions: /guides/invoice-payment-terms/. Do not paste Net 30 onto the estimate unless you mean the invoice will use the same clock—clients confuse “price valid until” with “payment due.”',
+      },
+      {
         heading: 'Next step after acceptance: invoice, then receipt',
         body: 'When the client accepts, use Convert to invoice (or open /tools/contractor-invoice/) so line items match what they approved. After a deposit or final payment clears, mark the invoice paid and keep a payment receipt in the job file. Keep estimate number → invoice number → receipt notes in the same job folder.',
       },
     ],
     workedExample: {
       heading: 'Worked example: free instant quote (consulting)',
-      body: 'Sample estimate E-901 prices a half-day office network assessment at $450 plus four hours of configuration documentation at $95/hr for an $830 pre-tax total, valid 14 days. Change the label to Quote for a free instant quote PDF the client can approve by email. Hardware stays in Notes as “quoted separately after assessment.”\n\nKitchen remodels, multi-trade bids, and construction quote searches should use /tools/construction-estimate-template/ instead of stretching this consulting sample.\n\nAfter Taylor accepts, Convert to invoice carries the lines into /tools/contractor-invoice/; when the deposit clears, /guides/what-to-include-on-a-receipt/ confirms payment.',
+      body: 'Sample estimate E-901 prices a half-day office network assessment at $450 plus four hours of configuration documentation at $95/hr for an $830 pre-tax total, valid 14 days. Change the label to Quote for a free instant quote PDF the client can approve by email. Hardware stays in Notes as “quoted separately after assessment.”\n\nKitchen remodels, multi-trade bids, and construction quote searches should use /tools/construction-estimate-template/ instead of stretching this consulting sample.\n\nAfter Taylor accepts, Convert to invoice carries the lines into /tools/contractor-invoice/ with Net 15 (or whatever you agreed—see /guides/invoice-payment-terms/); when the deposit clears, /guides/what-to-include-on-a-receipt/ confirms payment.',
     },
     commonMistakes: [
       'No validity date',
@@ -774,11 +798,22 @@ export const quoteEstimate: ToolDefinition = {
         answer:
           'No. An estimate proposes price; it does not request payment. Issue a separate invoice after acceptance—use Convert to invoice on this page or /tools/contractor-invoice/, and keep the estimate number as a reference. See /guides/invoice-vs-estimate/.',
       },
+      {
+        question: 'Is this a construction quote generator?',
+        answer:
+          'No. This page is the free general estimate / service quote / billing quote generator. For a construction quote generator with remodel allowances, labor/material lines, and deposit math, use /tools/construction-estimate-template/.',
+      },
+      {
+        question: 'Where do payment terms like Net 30 go?',
+        answer:
+          'Put price validity on the estimate (valid-until date). Put Net 15 / Net 30 / due-on-receipt language on the invoice after acceptance. Definitions and examples: /guides/invoice-payment-terms/.',
+      },
     ],
     sources: estimateSources,
   },
   relatedSlugs: [
     'contractor-invoice',
+    'deposit-invoice-template',
     'construction-estimate-template',
     'roofing-estimate',
     'painting-estimate',
@@ -790,7 +825,7 @@ export const quoteEstimate: ToolDefinition = {
     'catering-quote',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-09',
 };
 
 export const receiptGenerator: ToolDefinition = {
@@ -961,7 +996,7 @@ export const workOrder: ToolDefinition = {
   secondaryKeywords: ['work order template', 'job work order form', 'service work order PDF'],
   title: 'Work Order Template: Free Generator (PDF)',
   metaDescription:
-    'Create a work order with job address, scope, assigned tech, parts and sign-off. Free PDF and Word, no signup.',
+    'Free work order template: job address, scope, assigned tech, parts list, and customer sign-off. Live preview plus PDF/Word export—no signup.',
   h1: 'Free Work Order Generator',
   answerFirst:
     'A work order authorizes and tracks a job: who requested it, where, what tasks, who is assigned, materials, and customer approval. Fill this template in your browser, preview it, and export PDF or DOCX without uploading.',
@@ -1018,6 +1053,10 @@ export const workOrder: ToolDefinition = {
     ],
     whatToInclude: [
       {
+        heading: 'Work order vs purchase order',
+        body: 'A work order tells your crew what to do; a purchase order tells a supplier what to ship. Compare both against invoices in /guides/work-order-vs-purchase-order-vs-invoice/.',
+      },
+      {
         heading: 'Work order fields crews need',
         body: 'Clear problem statement, site access notes, assigned tech, scheduled window, parts list, and a signature/authorization line so work is approved before overtime starts.',
       },
@@ -1066,6 +1105,7 @@ export const workOrder: ToolDefinition = {
     'contractor-invoice',
     'purchase-order-template',
     'change-order-template',
+    'scope-of-work-template',
   ],
   publishedAt: '2026-10-19',
   updatedAt: '2026-12-04',
@@ -1084,7 +1124,7 @@ export const timesheetTemplate: ToolDefinition = {
   ],
   title: 'Free Timesheet Template: Hours Calculator',
   metaDescription:
-    'Weekly timesheet with hours by day, hourly rate, overtime and totals. Fill online, download PDF. No signup.',
+    'Free weekly timesheet template: hours by day, hourly rate, overtime, and totals. Fill online and download PDF or Word—nothing uploaded.',
   h1: 'Free Timesheet Template',
   answerFirst:
     'A timesheet template records who worked, which days, how many hours, the hourly rate, and the period total so payroll or client billing can match time to money. Enter hours by day below, review the live total, and export PDF or DOCX in your browser.',
@@ -1139,6 +1179,10 @@ export const timesheetTemplate: ToolDefinition = {
       'Export PDF/DOCX for payroll or client billing, or save a draft in this browser.',
     ],
     whatToInclude: [
+      {
+        heading: 'Line item totals',
+        body: 'Hour rows should multiply cleanly into a billable subtotal. See /guides/line-item-totals-explained/ for quantity × rate math before you push hours onto a /tools/work-order/ or /tools/contractor-invoice/.',
+      },
       {
         heading: 'What belongs on a timesheet',
         body: 'Name the worker, the pay or billing period, each day worked with hours, and the rate used for that time. Add job or project codes in the description or notes so the sheet ties back to an estimate, work order, or invoice. An approver line helps when a supervisor must sign before payroll runs.',
@@ -1218,7 +1262,7 @@ export const purchaseOrderTemplate: ToolDefinition = {
   ],
   title: 'Purchase Order Template (Free PDF & Word)',
   metaDescription:
-    'Purchase order with PO number, vendor, ship-to, line items, tax and terms. Free PDF/Word, no signup.',
+    'Free purchase order template: PO number, vendor, ship-to address, line items, tax, and terms. Preview live and export PDF or Word—no signup.',
   h1: 'Free Purchase Order Template',
   answerFirst:
     'A purchase order (PO) tells a vendor what to supply: PO number, dates, bill-to and ship-to addresses, line items with quantities and rates, tax, and a total. Fill this template in your browser, preview the PO, and download PDF or DOCX without uploading data.',
@@ -1274,6 +1318,10 @@ export const purchaseOrderTemplate: ToolDefinition = {
       'Export PDF/DOCX and send the PO to the vendor before goods ship.',
     ],
     whatToInclude: [
+      {
+        heading: 'Work order vs purchase order vs invoice',
+        body: 'POs buy materials; work orders dispatch labor; invoices collect payment. See /guides/work-order-vs-purchase-order-vs-invoice/ before you mix the three on one PDF.',
+      },
       {
         heading: 'Purchase order fields vendors need',
         body: 'A usable PO has a unique number, date, buyer bill-to, vendor name, ship-to address, line items with quantities and prices, tax treatment, and payment or shipping terms. Job-site ship-to lines should name the superintendent or receiving contact so trucks are not turned away.',
@@ -1484,6 +1532,7 @@ export const changeOrderTemplate: ToolDefinition = {
     'progress-invoice',
     'work-order',
     'lien-waiver-generator',
+    'scope-of-work-template',
   ],
   publishedAt: '2026-11-13',
   updatedAt: '2026-11-22',
@@ -1699,6 +1748,7 @@ export const progressInvoice: ToolDefinition = {
   relatedSlugs: [
     'quote-estimate-generator',
     'contractor-invoice',
+    'deposit-invoice-template',
     'invoice-late-fee-calculator',
     'change-order-template',
     'lien-waiver-generator',
@@ -1706,6 +1756,284 @@ export const progressInvoice: ToolDefinition = {
   ],
   publishedAt: '2026-11-19',
   updatedAt: '2026-12-06',
+};
+
+export const depositInvoiceTemplate: ToolDefinition = {
+  slug: 'deposit-invoice-template',
+  name: 'Deposit Invoice Template',
+  shortName: 'Deposit Invoice',
+  category: 'estimates-invoices',
+  primaryKeyword: 'deposit invoice template',
+  secondaryKeywords: [
+    'deposit invoice',
+    'down payment invoice',
+    'proforma invoice template',
+    'how to invoice for a deposit',
+  ],
+  title: 'Deposit Invoice Template (Free PDF & Proforma)',
+  metaDescription:
+    'Make a deposit or proforma invoice: full total, deposit due now, balance later, refund terms and validity. Free PDF/Word, no signup.',
+  h1: 'Free Deposit Invoice Template',
+  answerFirst:
+    'Build a deposit or proforma invoice that shows the full job total, what is due now, the remaining balance, refund terms, and a validity date. Preview live and export PDF or DOCX—nothing is uploaded. For line-item billing after work starts, use /tools/contractor-invoice/.',
+  applicationCategory: 'BusinessApplication',
+  isLegalAdjacent: false,
+  documentTitle: 'Deposit Invoice',
+  toolVersion: '1.0',
+  formulaNote:
+    'Tax = full job total × (tax rate ÷ 100). Grand total = job total + tax. Deposit due now = percent of grand total, or the fixed amount you enter. Remaining balance = grand total − deposit due. Proforma mode adds “This is not a tax invoice” and keeps the valid-until date on the PDF.',
+  fields: [
+    {
+      id: 'docType',
+      label: 'Document type',
+      type: 'select',
+      required: true,
+      section: 'Document',
+      options: [
+        { value: 'Deposit invoice', label: 'Deposit invoice' },
+        { value: 'Proforma invoice', label: 'Proforma invoice' },
+      ],
+    },
+    { id: 'companyName', label: 'Company name', type: 'text', required: true, section: 'Your business' },
+    { id: 'companyAddress', label: 'Company address', type: 'textarea', rows: 2, section: 'Your business' },
+    { id: 'companyPhone', label: 'Phone', type: 'tel', section: 'Your business' },
+    { id: 'companyEmail', label: 'Email', type: 'email', section: 'Your business' },
+    { id: 'docNumber', label: 'Invoice / proforma #', type: 'text', required: true, section: 'Document' },
+    { id: 'issueDate', label: 'Issue date', type: 'date', required: true, section: 'Document' },
+    {
+      id: 'validUntil',
+      label: 'Valid until',
+      type: 'date',
+      required: true,
+      section: 'Document',
+      help: 'Especially important for proforma PDFs so the client knows when the ask expires.',
+    },
+    { id: 'jobReference', label: 'Job / estimate #', type: 'text', section: 'Document' },
+    { id: 'clientName', label: 'Bill to', type: 'text', required: true, section: 'Client' },
+    { id: 'clientAddress', label: 'Client address', type: 'textarea', rows: 2, section: 'Client' },
+    {
+      id: 'projectDescription',
+      label: 'Project description',
+      type: 'textarea',
+      rows: 3,
+      required: true,
+      section: 'Project',
+    },
+    {
+      id: 'jobTotal',
+      label: 'Full job total',
+      type: 'currency',
+      inputMode: 'decimal',
+      min: 0,
+      required: true,
+      section: 'Deposit math',
+      help: 'Pre-tax contract or accepted estimate total you are collecting against.',
+    },
+    {
+      id: 'depositMode',
+      label: 'Deposit as',
+      type: 'select',
+      required: true,
+      section: 'Deposit math',
+      options: [
+        { value: 'percent', label: 'Percent of grand total' },
+        { value: 'fixed', label: 'Fixed amount' },
+      ],
+    },
+    {
+      id: 'depositPercent',
+      label: 'Deposit (%)',
+      type: 'number',
+      inputMode: 'decimal',
+      min: 0,
+      max: 100,
+      step: 0.01,
+      section: 'Deposit math',
+      help: 'Used when mode is percent. Example: 30 means 30% of the grand total (job + tax).',
+    },
+    {
+      id: 'depositAmount',
+      label: 'Deposit amount',
+      type: 'currency',
+      inputMode: 'decimal',
+      min: 0,
+      section: 'Deposit math',
+      help: 'Used when mode is fixed amount.',
+    },
+    {
+      id: 'taxRate',
+      label: 'Tax rate (%)',
+      type: 'number',
+      inputMode: 'decimal',
+      min: 0,
+      max: 100,
+      step: 0.01,
+      section: 'Deposit math',
+    },
+    {
+      id: 'depositSecures',
+      label: 'What the deposit secures',
+      type: 'textarea',
+      rows: 2,
+      section: 'Terms',
+      help: 'Example: calendar hold, materials order, or start of fabrication.',
+    },
+    {
+      id: 'refundTerms',
+      label: 'Refund terms',
+      type: 'select',
+      required: true,
+      section: 'Terms',
+      options: [
+        { value: 'Non-refundable once paid', label: 'Non-refundable once paid' },
+        {
+          value: 'Refundable if cancelled 14+ days before start',
+          label: 'Refundable if cancelled 14+ days before start',
+        },
+        {
+          value: 'Credited in full toward the final invoice',
+          label: 'Credited in full toward the final invoice',
+        },
+        {
+          value: 'Partial refund per written agreement',
+          label: 'Partial refund per written agreement',
+        },
+        { value: 'As stated in the signed contract', label: 'As stated in the signed contract' },
+      ],
+    },
+    {
+      id: 'balanceDueTrigger',
+      label: 'Balance due trigger',
+      type: 'select',
+      required: true,
+      section: 'Terms',
+      options: [
+        { value: 'Due on substantial completion', label: 'Due on substantial completion' },
+        { value: 'Due on delivery / install day', label: 'Due on delivery / install day' },
+        { value: 'Net 15 after final invoice', label: 'Net 15 after final invoice' },
+        { value: 'Net 30 after final invoice', label: 'Net 30 after final invoice' },
+        { value: 'Per written payment schedule', label: 'Per written payment schedule' },
+      ],
+    },
+    {
+      id: 'paymentInstructions',
+      label: 'Payment details',
+      type: 'textarea',
+      rows: 3,
+      required: true,
+      section: 'Payment',
+    },
+    { id: 'notes', label: 'Notes', type: 'textarea', rows: 2, section: 'Payment' },
+  ],
+  defaults: {
+    docType: 'Deposit invoice',
+    companyName: 'Summit Build Co.',
+    companyAddress: '120 Industrial Way\nDenver, CO 80216',
+    companyPhone: '(303) 555-0142',
+    companyEmail: 'billing@summitbuild.example',
+    docNumber: 'DEP-2026-014',
+    issueDate: '2026-12-09',
+    validUntil: '2026-12-23',
+    jobReference: 'CE-2026-014',
+    clientName: 'Jordan Lee',
+    clientAddress: '88 Cedar Lane, Denver, CO 80220',
+    projectDescription:
+      'Kitchen remodel deposit against accepted estimate CE-2026-014: cabinets, LVP flooring, and related labor. Excludes plumbing and electrical.',
+    jobTotal: 12500,
+    depositMode: 'percent',
+    depositPercent: 30,
+    depositAmount: 0,
+    taxRate: 8.31,
+    depositSecures:
+      'Holds the start week on the calendar and covers cabinet order lead time before fabrication.',
+    refundTerms: 'Credited in full toward the final invoice',
+    balanceDueTrigger: 'Due on substantial completion',
+    paymentInstructions:
+      'ACH to Summit Build Co. or check payable to Summit Build Co. Reference DEP-2026-014. Deposit due on receipt.',
+    notes: 'Sample figures only. Confirm tax treatment with your accountant.',
+  },
+  content: {
+    howToUse: [
+      'Choose Deposit invoice or Proforma invoice, then fill your company and client details.',
+      'Enter the invoice number, issue date, valid-until date, and a short project description.',
+      'Set the full job total, deposit as a percent or fixed amount, and tax rate if you collect tax.',
+      'Add what the deposit secures, refund terms, when the balance is due, and payment details—then export PDF/DOCX.',
+    ],
+    whatToInclude: [
+      {
+        heading: 'Deposit invoice vs proforma vs final invoice',
+        body: 'A deposit invoice asks for money before (or as) work starts and should show the full job total, deposit due now, and remaining balance. A proforma invoice is a preview of those figures—useful for booking or customs—and this tool stamps “This is not a tax invoice” when you pick Proforma. A final or progress invoice bills completed work; use /tools/contractor-invoice/ for open lines or /tools/progress-invoice/ for percent-complete draws with retainage.',
+      },
+      {
+        heading: 'What belongs on a deposit ask',
+        body: 'Name both parties, a unique number, the accepted estimate or contract reference, what the deposit buys (calendar hold, materials, fabrication), refund rules in plain English, and when the balance is due. Put ACH or check instructions on the same page so AP does not hunt through email threads.',
+      },
+      {
+        heading: 'Deposit caps and local rules',
+        body: 'Deposit limits vary by trade and jurisdiction. For California home improvement contracts, Business & Professions Code §7159.5 caps a downpayment at the lesser of $1,000 or 10% of the contract amount (bond exemptions and other paragraphs apply—read the statute). Elsewhere, check your licensing board or contract law before you invent a “standard” percent. This page is not legal or tax advice.',
+      },
+    ],
+    workedExample: {
+      heading: 'Sample: 30% kitchen remodel deposit',
+      body: 'Sample DEP-2026-014 bills against a $12,500 pre-tax kitchen remodel (estimate CE-2026-014). Tax at 8.31% brings the grand total to $13,538.75. A 30% deposit is $4,061.63 due now; $9,477.12 remains until substantial completion. The PDF says the deposit holds the start week and cabinet order, credits in full toward the final invoice, and lists ACH instructions. Rebuild those defaults in the form, then switch to Proforma to see the “not a tax invoice” line and valid-until date.',
+    },
+    commonMistakes: [
+      'Sending a deposit PDF that never states the full job total, so the client cannot see what the percent applies to.',
+      'Calling a proforma a tax invoice when local rules require a separate tax invoice later.',
+      'Skipping refund language—clients assume deposits are always refundable.',
+      'Collecting a home-improvement downpayment that exceeds a statutory cap in your state.',
+    ],
+    tips: [
+      'Match party names and the job address to the accepted estimate so AP can connect the paper trail.',
+      'Price the job first with /tools/quote-estimate-generator/ or /tools/construction-estimate-template/, then bill the deposit here.',
+      'After the deposit clears, mark payment in your ledger and keep a receipt note with the same document number.',
+      'Mid-job draws with retainage belong on /tools/progress-invoice/; open line items belong on /tools/contractor-invoice/.',
+      'California home-improvement downpayments: lesser of $1,000 or 10% under B&P Code §7159.5—confirm the current statute text before you collect.',
+    ],
+    faq: [
+      {
+        question: 'Do I need to invoice for a deposit?',
+        answer:
+          'Yes if you want a clear paper trail. A deposit invoice (or a clearly labeled deposit line on a contractor invoice) shows what was agreed, what is due now, and what remains. Clients and banks often ask for that PDF before they wire funds.',
+      },
+      {
+        question: 'Is a deposit refundable?',
+        answer:
+          'Only if your written terms say so. Put the rule on the PDF—non-refundable, credited toward the final invoice, or refundable when cancelled by a stated date. Local consumer and contractor rules can override informal email promises; this is not legal advice.',
+      },
+      {
+        question: 'What is a proforma invoice?',
+        answer:
+          'A proforma is a priced preview used for booking, approval, or planning—not a final tax invoice in many places. Switch Document type to Proforma invoice here to show “This is not a tax invoice” plus a valid-until date.',
+      },
+      {
+        question: 'How do I invoice for a down payment?',
+        answer:
+          'Show the full job total, tax if you collect it, the deposit as a percent or fixed amount, remaining balance, what the money secures, and how to pay. Export PDF/DOCX from this page, or add a deposit line on /tools/contractor-invoice/ after work is underway.',
+      },
+      {
+        question: 'Are there legal caps on contractor deposits?',
+        answer:
+          'Sometimes. California home improvement contracts under B&P Code §7159.5 limit a downpayment to the lesser of $1,000 or 10% of the contract amount (with bond-related exceptions in the statute). Other states and trades differ—check your licensing board. Caps are not inventable “industry norms.”',
+      },
+      {
+        question: 'Can I download a deposit invoice PDF for free?',
+        answer:
+          'Yes. Fill the fields, preview live, and export PDF or Word with no signup and no watermark. Entries stay in your browser.',
+      },
+    ],
+    sources: depositInvoiceSources,
+  },
+  relatedSlugs: [
+    'contractor-invoice',
+    'progress-invoice',
+    'quote-estimate-generator',
+    'construction-estimate-template',
+    'catering-quote',
+    'invoice-late-fee-calculator',
+  ],
+  publishedAt: '2026-12-09',
+  updatedAt: '2026-12-09',
 };
 
 export const invoiceLateFeeCalculator: ToolDefinition = {
@@ -1847,6 +2175,10 @@ export const invoiceLateFeeCalculator: ToolDefinition = {
     ],
     whatToInclude: [
       {
+        heading: 'Invoice payment terms',
+        body: 'Late fees only stick when the invoice already states due dates and grace periods. Pair this calculator with /guides/invoice-payment-terms/ before you send the PDF.',
+      },
+      {
         heading: 'What this calculator outputs',
         body: 'You get calendar days past due, chargeable days after grace, the fee in dollars, and the new total (original amount + fee). The preview also drafts a one-line late-fee charge and a short payment reminder you can paste into email or onto a revised invoice from /tools/contractor-invoice/ or /tools/cleaning-service-invoice/.',
       },
@@ -1928,7 +2260,7 @@ export const roofingEstimate: ToolDefinition = {
   ],
   title: 'Roofing Estimate Template (Free Tear-Off)',
   metaDescription:
-    'Roofing estimate with tear-off, underlayment, shingles, flashing, labor and permits. Free PDF/Word template.',
+    'Free roofing estimate template: tear-off, underlayment, shingles, flashing, labor, permits, and tax. Export PDF/Word with a live preview—no signup.',
   h1: 'Free Roofing Estimate Template',
   answerFirst:
     'A roofing estimate prices a reroof or repair by the square: tear-off, underlayment, shingles, flashing, disposal, and any decking allowance. Fill those lines here, preview the totals, and export PDF or DOCX in your browser. Sample rates are illustrative—use your supplier quotes.',
@@ -2077,10 +2409,10 @@ export const paintingEstimate: ToolDefinition = {
     'interior painting estimate',
     'painter estimate PDF',
   ],
-  title: 'Painting Estimate Template (Free Sq Ft Pricing)',
+  title: 'Free Painting Estimate Generator (PDF)',
   metaDescription:
-    'Painting estimate with prep, primer, coats, paint cost, labor and tax. Free PDF/Word template with a worked interior example.',
-  h1: 'Free Painting Estimate Template',
+    'Free painting estimate generator: prep, primer, coats, sq ft or rooms, materials, labor, and tax. Export PDF/Word—no signup.',
+  h1: 'Free Painting Estimate Generator',
   answerFirst:
     'A painting estimate lists prep, primer, finish coats, rooms or square footage, and materials so the client sees what is in the price. Build yours here with a live preview and PDF or DOCX export. Sample rates teach the math—swap in your labor and paint costs.',
   applicationCategory: 'BusinessApplication',
@@ -2139,6 +2471,10 @@ export const paintingEstimate: ToolDefinition = {
       'Set tax and deposit, check the preview, and export PDF or DOCX.',
     ],
     whatToInclude: [
+      {
+        heading: 'How to quote a job before you paint',
+        body: 'Labor hours, materials, and markup should be decided before the PDF goes out. Walk through /guides/how-to-price-a-job/ (how to quote a job), then fill this painting estimate template.',
+      },
       {
         heading: 'What a painting estimate should spell out',
         body: 'Name every room or exterior elevation. Say how much prep is included—patch size limits, caulk, sanding, masking—and whether primer is full-field or spot only. State coat count and sheen for walls versus trim. Clients fight over “I thought the ceiling was in” more than they fight over the gallon price.\n\nMaterials can sit on their own line when the client picks the brand, or fold into a package rate when you supply a standard line. Note furniture moving, protection of floors, and drying time between coats if the house will be occupied.',
@@ -2206,7 +2542,7 @@ export const paintingEstimate: ToolDefinition = {
     'flooring-estimate',
   ],
   publishedAt: '2026-11-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-09',
 };
 
 /** Trade preset — landscaping / hardscape estimate (supports estimate cluster; long-tail). */
@@ -2645,7 +2981,7 @@ export const pressureWashingEstimate: ToolDefinition = {
   ],
   title: 'Free Pressure Washing Estimate (PDF)',
   metaDescription:
-    'Pressure washing estimate with house wash, driveway, deck, soft wash and tax. Free PDF/Word—no signup. Live preview.',
+    'Free pressure washing estimate: house wash, driveway, deck, soft wash, tax, and deposit. Live preview and PDF/Word export—no signup required.',
   h1: 'Free Pressure Washing Estimate',
   answerFirst:
     'A pressure washing estimate prices surfaces by the square foot or elevation: house wash, driveway, deck, soft wash, and any detergent or travel fee. Build yours here with a live preview and free PDF or DOCX export—no signup. Sample rates are illustrative.',

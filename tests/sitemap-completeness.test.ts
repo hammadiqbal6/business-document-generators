@@ -50,10 +50,11 @@ describe('sitemap completeness inventory', () => {
     const { buildPageTitle } = await import('../src/lib/seo');
     const tool = getToolBySlug('quote-estimate-generator');
     expect(tool).toBeTruthy();
-    expect(tool!.title.toLowerCase()).toContain('free estimate generator');
-    expect(tool!.title.toLowerCase()).toContain('quote estimate');
-    expect(tool!.h1.toLowerCase()).toContain('free estimate generator');
-    expect(tool!.metaDescription.toLowerCase()).toContain('quote estimate generator');
+    expect(tool!.title.toLowerCase()).toContain('free estimate');
+    expect(tool!.title.toLowerCase()).toContain('quote');
+    expect(tool!.h1.toLowerCase()).toContain('free estimate');
+    expect(tool!.metaDescription.toLowerCase()).toMatch(/quote generator|estimate & quote/);
+    expect(tool!.metaDescription.toLowerCase()).toContain('not remodel construction');
     expect(buildPageTitle(tool!.title).length).toBeLessThanOrEqual(65);
     expect(tool!.metaDescription.length).toBeGreaterThanOrEqual(70);
     expect(tool!.metaDescription.length).toBeLessThanOrEqual(160);

@@ -1,5 +1,5 @@
 # Google Search + AdSense policy brief: getyardtally.com & docuklin.com
-Researched 2026-12-04 (Asia/Karachi). Primary sources first, news second. Every point cites a URL.
+Researched 2026-12-04 (Asia/Karachi); stay-current re-check **2026-12-09**. Primary sources first, news second. Every point cites a URL.
 **Re-verify before each change**: see section 8. If a source below disagrees with this file, the source wins.
 
 Sites: getyardtally.com = home and garden calculators + guides. docuklin.com = business document generators/templates
@@ -10,8 +10,9 @@ Sites: getyardtally.com = home and garden calculators + guides. docuklin.com = b
 
 | Date (2026 unless noted) | What happened | Source |
 |---|---|---|
+| Dec 8 | **December 2026 spam update** listed on the Search Status Dashboard (status: Information as of 2026-12-09 check)—avoid shipping bulk low-value / scaled pages during the rollout window | https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history |
 | Dec 1-4 | Search Central docs: "AI features" page merged into the AI optimization guide (Dec 2); new Search Console AI-click/query-group reporting (Dec 1); "preferred sources" renamed **Favorites** (Dec 1) | https://developers.google.com/search/updates |
-| Nov 24 | **December 2026 core update preannounced** (first time Google has preannounced a core update). Focus: understanding and ranking relevant content "including for longer and more complex questions" + personalized results. "Scheduled to be released in December 2026"; as of the reports it was not live yet | https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X ; https://searchengineland.com/google-preannounced-the-december-2026-core-update-but-it-is-not-live-or-active-yet-502947 ; https://www.seroundtable.com/google-december-2026-core-update-42615.html |
+| Nov 24 | **December 2026 core update preannounced** (first time Google has preannounced a core update). Focus: understanding and ranking relevant content "including for longer and more complex questions" + personalized results. "Scheduled to be released in December 2026"; as of the 2026-12-09 dashboard check it was still Information (not marked complete) | https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X ; https://searchengineland.com/google-preannounced-the-december-2026-core-update-but-it-is-not-live-or-active-yet-502947 ; https://www.seroundtable.com/google-december-2026-core-update-42615.html |
 | Nov 24 | New "ranking" docs section, including "How to stay informed on Google Search ranking updates" (says when Google gives advance notice, incl. CMA UK fair-ranking requirements) | https://developers.google.com/search/docs/ranking/stay-informed ; https://searchengineland.com/google-releases-new-search-ranking-transparency-hub-502957 |
 | Nov 10 to Nov 24 | **November 2026 core update** (third core update of 2026) | https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history ; https://searchengineland.com/google-november-2026-core-update-rollout-is-now-complete-502268 |
 | Nov 23 | Spam policies page updated: FAQ added to the **back button hijacking** policy (also applies when ad scripts cause it) | https://developers.google.com/search/docs/essentials/spam-policies |
@@ -31,8 +32,13 @@ Sites: getyardtally.com = home and garden calculators + guides. docuklin.com = b
 | Dec 11-29, 2025 | December 2025 core update | same dashboard |
 | Aug 4, 2026 | AdSense Program policies page last updated | https://support.google.com/adsense/answer/48182 |
 
-Takeaway: Google has run 3 core updates + 4 spam updates in 2026, and a 4th core update is due in December. Scaled/low-effort
-(often AI) content is the main enforcement theme. **Don't ship bulk page generation right before or during a rollout.**
+Takeaway: Google has run 3 core updates in 2026 so far, a 4th core update is due in December, and a **December 2026 spam update**
+is on the dashboard (Information as of 2026-12-09). Scaled/low-effort (often AI) content remains the main enforcement theme.
+**Don't ship bulk page generation right before or during a rollout.** Prefer extending existing URLs.
+
+Stay-current note (2026-12-09): spam policies page still **Last updated 2026-11-23**
+(https://developers.google.com/search/docs/essentials/spam-policies); AdSense Program policies still **Aug 4, 2026**
+(https://support.google.com/adsense/answer/48182). No brief rewrite beyond the Dec 8 spam-update row.
 
 ---
 ## 2. Hard rules (MUST NOT do)

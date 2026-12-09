@@ -1,6 +1,6 @@
 import type { ToolDefinition } from './types';
 import { clause } from './line-item-defaults';
-import { contractSources, lienWaiverSources } from './shared-sources';
+import { contractSources, lienWaiverSources, scopeOfWorkSources } from './shared-sources';
 
 const legalNotice =
   'This generator produces editable sample language for discussion. It is not legal advice, not a law-firm product, and not a substitute for an attorney licensed in your jurisdiction. Laws vary by location and situation.';
@@ -19,12 +19,12 @@ export const photographyContract: ToolDefinition = {
     'wedding photography contract',
     'portrait photography agreement',
   ],
-  title: 'Photography Contract Template (Free PDF)',
+  title: 'Free Photography Contract Template (PDF)',
   metaDescription:
-    'Photography contract with retainer, deliverables, usage rights and cancellation. Free PDF/Word generator for photographers.',
+    'Free photography contract template: retainer, deliverables, usage rights, and cancellation. Export PDF/Word—no signup. Not legal advice.',
   h1: 'Free Photography Contract Template',
   answerFirst:
-    'A photography contract template sets the shoot date, location, fee, deliverables, turnaround, cancellation terms, and image usage rights between photographer and client. Customize the editable clauses below, preview the agreement, and export PDF or DOCX. Not legal advice—review with counsel before signing.',
+    'A free photography contract template sets the shoot date, location, fee, deliverables, turnaround, cancellation terms, and image usage rights. Customize the editable clauses, preview, and export PDF or DOCX. Not legal advice—review with counsel before signing.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Photography Services Agreement',
@@ -171,9 +171,14 @@ export const photographyContract: ToolDefinition = {
     ],
     sources: contractSources,
   },
-  relatedSlugs: ['videography-contract', 'event-wedding-vendor-contract', 'freelance-web-design-contract'],
+  relatedSlugs: [
+    'videography-contract',
+    'event-wedding-vendor-contract',
+    'freelance-web-design-contract',
+    'wedding-videography-contract-template',
+  ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-09',
 };
 
 export const videographyContract: ToolDefinition = {
@@ -188,12 +193,12 @@ export const videographyContract: ToolDefinition = {
     'freelance videographer agreement',
     'corporate videography contract',
   ],
-  title: 'Corporate Videography Contract Template',
+  title: 'Free Corporate Videography Contract (PDF)',
   metaDescription:
-    'Corporate and commercial videography contract: shoot days, deliverables, deposit, licensing, revisions and cancellation. Free PDF/Word. Not legal advice.',
-  h1: 'Corporate & Commercial Videography Contract',
+    'Free corporate videography contract: shoot days, deliverables, deposit, licensing, revisions, cancellation. PDF/Word export. Not legal advice.',
+  h1: 'Free Corporate Videography Contract',
   answerFirst:
-    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Customize clauses here and export PDF or DOCX. Not legal advice—have counsel review before you rely on the PDF.',
+    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Ceremony-day coverage belongs on the wedding-day template linked below. For brand milestone films, use the video production contract. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Videography Services Agreement',
@@ -250,8 +255,12 @@ export const videographyContract: ToolDefinition = {
     ],
     whatToInclude: [
       {
+        heading: 'Filming a wedding?',
+        body: 'Use the wedding videography contract at /tools/wedding-videography-contract-template/ for ceremony-to-reception coverage, highlight length, speech cutdowns, and rain plans. Keep this page for corporate and commercial brand films. Milestone-heavy productions with channel licenses: /tools/video-production-contract/ (video production contract).',
+      },
+      {
         heading: 'What to include in a corporate videography contract',
-        body: 'Name the parties, shoot date(s), locations, crew size if it matters, deliverable formats and runtimes, included revision rounds, total fee, deposit, remaining balance timing, and who owns or licenses the finished film. Add music licensing responsibility, talent or location releases, overtime, walk-away rules if the client ends early, and how cancellations or weather holds work.\n\nThis page is for corporate, commercial, and mixed brand-video jobs. Ceremony-to-reception coverage with highlight length and rain plans belongs on /tools/wedding-videography-contract-template/. For milestone-heavy brand productions with channel licenses, you can also start at /tools/video-production-contract/. Free PDF/DOCX—no signup.',
+        body: 'Name the parties, shoot date(s), locations, crew size if it matters, deliverable formats and runtimes, included revision rounds, total fee, deposit, remaining balance timing, and who owns or licenses the finished film. Add music licensing responsibility, talent or location releases, overtime, walk-away rules if the client ends early, and how cancellations or weather holds work.\n\nThis page is for corporate, commercial, and mixed brand-video jobs only. Free PDF/DOCX—no signup.',
       },
       {
         heading: 'Deposit and payment schedule',
@@ -357,7 +366,7 @@ export const videographyContract: ToolDefinition = {
     'contractor-invoice',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-09',
 };
 
 /** Wedding-day preset of the videography contract fields — GSC: wedding videography / wedding videographer. */
@@ -378,7 +387,7 @@ export const weddingVideographyContract: ToolDefinition = {
     'Free wedding videography contract: day timeline, highlight film, ceremony audio, deposit, rain plan and cancellation. PDF/Word export. Not legal advice.',
   h1: 'Free Wedding Videography Contract Template',
   answerFirst:
-    'A wedding videography contract locks the day timeline, coverage hours, highlight and speech deliverables, deposit, rain or venue-change plan, and usage rights before the date is held. This is Docuklin’s primary free wedding videography contract template—fill the fields, preview live, and export PDF or DOCX. Not legal advice.',
+    'A wedding videography contract—also called a contract for wedding videographer, wedding video agreement, or wedding film contract—locks the day timeline, coverage hours, highlight deliverables, deposit, and rain plan before the date is held. Fill this free template, preview live, and export PDF or DOCX. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Wedding Videography Services Agreement',
@@ -711,12 +720,12 @@ export const freelanceWebContract: ToolDefinition = {
   category: 'contracts',
   primaryKeyword: 'freelance web design contract',
   secondaryKeywords: ['web design contract template', 'freelance contract template', 'website development agreement'],
-  title: 'Freelance Web Design Contract Template (Free)',
+  title: 'Free Web Design Contract Template (PDF)',
   metaDescription:
-    'Web design contract with scope, milestones, revisions, IP transfer and kill fee. Free PDF/Word generator.',
+    'Free web design and web development contract: scope, milestones, revisions, IP transfer, and kill fee. Export PDF/Word—no signup. Not legal advice.',
   h1: 'Free Freelance Web Design Contract',
   answerFirst:
-    'A freelance web design contract defines scope, milestones, payment schedule, revision limits, and when intellectual property transfers to the client. Use this editable template to draft terms, preview them, and export PDF or DOCX. Not legal advice.',
+    'A freelance web design and web development contract defines scope, milestones, payment schedule, revision limits, and when intellectual property transfers to the client. Use this editable template to draft terms, preview them, and export PDF or DOCX. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Freelance Web Design Agreement',
@@ -812,7 +821,7 @@ export const freelanceWebContract: ToolDefinition = {
   },
   relatedSlugs: ['independent-contractor-agreement', 'simple-nda', 'service-agreement-template'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-09',
 };
 
 export const eventVendorContract: ToolDefinition = {
@@ -1247,6 +1256,7 @@ export const independentContractorAgreement: ToolDefinition = {
     sources: contractSources,
   },
   relatedSlugs: [
+    'scope-of-work-template',
     'freelance-web-design-contract',
     'simple-nda',
     'service-agreement-template',
@@ -1268,9 +1278,9 @@ export const serviceAgreementTemplate: ToolDefinition = {
     'service contract template',
     'business service agreement',
   ],
-  title: 'Service Agreement Template (Free, Word & PDF)',
+  title: 'Free Service Agreement Template (PDF)',
   metaDescription:
-    'Service agreement with parties, scope, fees, term, IP and termination. Free Word and PDF generator, not legal advice.',
+    'Free service agreement template: parties, scope of work, fees, term, IP, and termination. Export Word or PDF in your browser. Not legal advice.',
   h1: 'Free Service Agreement Template',
   answerFirst:
     'A service agreement template sets who is hiring whom, what services are included, how fees and invoices work, how long the term runs, and what happens if either party ends early. Fill the fields, edit clauses, and export PDF or DOCX in your browser. Not legal advice.',
@@ -1417,13 +1427,14 @@ export const serviceAgreementTemplate: ToolDefinition = {
     sources: contractSources,
   },
   relatedSlugs: [
+    'scope-of-work-template',
     'independent-contractor-agreement',
     'freelance-web-design-contract',
     'simple-nda',
     'quote-estimate-generator',
   ],
   publishedAt: '2026-11-13',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-09',
 };
 
 export const lienWaiverGenerator: ToolDefinition = {
@@ -1441,7 +1452,7 @@ export const lienWaiverGenerator: ToolDefinition = {
   ],
   title: 'Free Lien Waiver Generator (Conditional/Final)',
   metaDescription:
-    'Fill a conditional or unconditional, partial or final lien waiver. Free PDF. State rules vary; not legal advice.',
+    'Fill a conditional or unconditional, partial or final lien waiver for construction pay apps. Free PDF export. State rules vary; not legal advice.',
   h1: 'Free Lien Waiver Generator',
   answerFirst:
     'A lien waiver releases mechanic’s-lien rights for a stated payment—conditional until funds clear or unconditional after payment, and partial through a date or final at closeout. Pick the type, fill parties and amount, preview, export PDF or DOCX. State forms vary; not legal advice.',
@@ -1554,7 +1565,7 @@ export const lienWaiverGenerator: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'Conditional vs unconditional, in job-site English',
-        body: 'Conditional means the release kicks in when the stated payment is actually received. Unconditional means you are saying you already got paid—or you are giving up lien rights the moment you sign. On progress draws I almost never sign unconditional until the deposit hits the bank. If a GC pushes for unconditional before funding, ask for a joint check or wait until the wire clears.',
+        body: 'Conditional means the release kicks in when the stated payment is actually received. Unconditional means you are saying you already got paid—or you are giving up lien rights the moment you sign. On progress draws I almost never sign unconditional until the deposit hits the bank. If a GC pushes for unconditional before funding, ask for a joint check or wait until the wire clears. Longer comparison: /guides/conditional-vs-unconditional-lien-waivers/.',
       },
       {
         heading: 'Partial (progress) vs final',
@@ -1578,6 +1589,7 @@ export const lienWaiverGenerator: ToolDefinition = {
     tips: [
       legalNotice,
       lienWaiverStateNote,
+      'Read /guides/conditional-vs-unconditional-lien-waivers/ before you pick conditional vs unconditional on a live pay app.',
       'Pair each waiver with the matching contractor invoice or pay app in your records.',
       'Photo or PDF the signed waiver with the deposit confirmation when you switch from conditional to unconditional.',
     ],
@@ -1590,7 +1602,7 @@ export const lienWaiverGenerator: ToolDefinition = {
       {
         question: 'What is the difference between conditional and unconditional lien waivers?',
         answer:
-          'A conditional waiver takes effect only when the listed payment is actually received. An unconditional waiver is effective when signed, so you should use it after payment has cleared—not as a promise that you will get paid later.',
+          'A conditional waiver takes effect only when the listed payment is actually received. An unconditional waiver is effective when signed, so you should use it after payment has cleared—not as a promise that you will get paid later. Longer walkthrough: /guides/conditional-vs-unconditional-lien-waivers/.',
       },
       {
         question: 'When should I use a partial vs final lien waiver?',
@@ -1610,17 +1622,320 @@ export const lienWaiverGenerator: ToolDefinition = {
       {
         question: 'Should subcontractors sign unconditional waivers before payday?',
         answer:
-          'Usually no. Sign conditional with the pay app, then issue unconditional after the funds clear if the GC still needs one. Giving up lien rights before payment leaves you with fewer remedies if a check bounces or a bankruptcy hits mid-stream.',
+          'Usually no. Sign conditional with the pay app, then issue unconditional after the funds clear if the GC still needs one. Giving up lien rights before payment leaves you with fewer remedies if a check bounces or a bankruptcy hits mid-stream. See /guides/conditional-vs-unconditional-lien-waivers/.',
       },
     ],
     sources: lienWaiverSources,
   },
   relatedSlugs: [
     'progress-invoice',
-    'change-order-template',
     'contractor-invoice',
+    'change-order-template',
     'construction-estimate-template',
   ],
   publishedAt: '2026-11-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-09',
+};
+
+export const scopeOfWorkTemplate: ToolDefinition = {
+  slug: 'scope-of-work-template',
+  name: 'Scope of Work Template',
+  shortName: 'Scope of Work',
+  category: 'contracts',
+  primaryKeyword: 'scope of work template',
+  secondaryKeywords: [
+    'scope of work template for contractor',
+    'scope of work for construction',
+    'scope of work generator',
+  ],
+  title: 'Scope of Work Template for Contractors (Free)',
+  metaDescription:
+    'Build a scope of work for a job: included and excluded work, materials, access, allowances, schedule and payment stages. Free PDF/Word, no signup.',
+  h1: 'Free Scope of Work Template Generator',
+  answerFirst:
+    'A scope of work lists what a contractor will and will not do on a job—materials, access, allowances, schedule, and payment stages—so both sides share one checklist before signing. Fill the fields, preview, export PDF or Word. Not legal advice.',
+  applicationCategory: 'BusinessApplication',
+  isLegalAdjacent: true,
+  documentTitle: 'Scope of Work',
+  toolVersion: '1.0',
+  fields: [
+    { id: 'contractorName', label: 'Contractor / company', type: 'text', required: true, section: 'Parties' },
+    { id: 'contractorAddress', label: 'Contractor address', type: 'textarea', rows: 2, section: 'Parties' },
+    { id: 'customerName', label: 'Customer / owner', type: 'text', required: true, section: 'Parties' },
+    { id: 'projectAddress', label: 'Project address', type: 'textarea', rows: 2, required: true, section: 'Parties' },
+    { id: 'documentDate', label: 'Document date', type: 'date', required: true, section: 'Project' },
+    { id: 'jobNumber', label: 'Project / job #', type: 'text', section: 'Project' },
+    {
+      id: 'projectSummary',
+      label: 'Project summary',
+      type: 'textarea',
+      rows: 3,
+      required: true,
+      section: 'Project',
+      help: 'One short paragraph describing the job in plain language.',
+    },
+    { id: 'includedWork', label: 'Work included', type: 'clauses', section: 'Included work' },
+    { id: 'notIncluded', label: 'Work not included', type: 'clauses', section: 'Not included' },
+    {
+      id: 'materialsProvidedBy',
+      label: 'Who supplies materials',
+      type: 'select',
+      required: true,
+      section: 'Materials',
+      options: [
+        { value: 'Contractor supplies listed materials', label: 'Contractor supplies listed materials' },
+        { value: 'Customer supplies listed materials', label: 'Customer supplies listed materials' },
+        { value: 'Split — see materials notes', label: 'Split — see materials notes' },
+      ],
+    },
+    {
+      id: 'materialsNotes',
+      label: 'Materials list / notes',
+      type: 'textarea',
+      rows: 3,
+      section: 'Materials',
+      help: 'Brand, grade, color, or “owner-supplied fixture” lines belong here.',
+    },
+    { id: 'startDate', label: 'Planned start date', type: 'date', section: 'Site access & schedule' },
+    { id: 'duration', label: 'Estimated duration', type: 'text', placeholder: '8–10 working days', section: 'Site access & schedule' },
+    {
+      id: 'workingHours',
+      label: 'Working hours',
+      type: 'text',
+      placeholder: 'Mon–Fri 8:00 AM–5:00 PM',
+      section: 'Site access & schedule',
+    },
+    {
+      id: 'siteAccess',
+      label: 'Site access notes',
+      type: 'textarea',
+      rows: 2,
+      section: 'Site access & schedule',
+      help: 'Keys, codes, parking, pets, occupied home rules.',
+    },
+    {
+      id: 'allowances',
+      label: 'Allowances',
+      type: 'textarea',
+      rows: 3,
+      section: 'Allowances',
+      help: 'Dollar caps for selections still open (tile, fixtures). Label sample figures as examples.',
+    },
+    {
+      id: 'customerResponsibilities',
+      label: 'Customer responsibilities',
+      type: 'clauses',
+      section: 'Customer responsibilities',
+    },
+    {
+      id: 'permitsResponsibility',
+      label: 'Permits',
+      type: 'select',
+      required: true,
+      section: 'Permits & changes',
+      options: [
+        { value: 'Contractor pulls required permits', label: 'Contractor pulls required permits' },
+        { value: 'Customer obtains required permits', label: 'Customer obtains required permits' },
+        { value: 'No permit required for this scope', label: 'No permit required for this scope' },
+        { value: 'To be confirmed before start', label: 'To be confirmed before start' },
+      ],
+    },
+    {
+      id: 'changesRequireChangeOrder',
+      label: 'Changes require a signed written change order before extra work starts',
+      type: 'checkbox',
+      section: 'Permits & changes',
+      help: 'Keep mid-job upgrades on a change-order form (price + schedule) instead of a text thread.',
+    },
+    {
+      id: 'completionCriteria',
+      label: 'Completion criteria',
+      type: 'textarea',
+      rows: 3,
+      required: true,
+      section: 'Completion & payment',
+      help: 'What “done” looks like—punch list, clean-up, final walkthrough.',
+    },
+    {
+      id: 'lineItems',
+      label: 'Payment stages',
+      type: 'lineItems',
+      section: 'Completion & payment',
+      help: 'Use description for the stage name; quantity × rate for the stage amount (SAMPLE figures only).',
+    },
+    { id: 'contractorSigner', label: 'Contractor signer name', type: 'text', section: 'Signatures' },
+    { id: 'customerSigner', label: 'Customer signer name', type: 'text', section: 'Signatures' },
+  ],
+  defaults: {
+    contractorName: 'Summit Build Co.',
+    contractorAddress: '120 Industrial Way\nDenver, CO 80216',
+    customerName: 'Jordan Lee',
+    projectAddress: '88 Cedar Lane, Denver, CO 80220',
+    documentDate: '2026-12-09',
+    jobNumber: 'SOW-2026-088',
+    projectSummary:
+      'Hall bath remodel: demo existing tub/shower surround, install new alcove tub and tile surround, replace vanity and toilet, paint walls. Guest bath only; no master bath work.',
+    includedWork: [
+      clause(
+        'demo',
+        'Demo and haul-off',
+        'Remove existing tub, surround, vanity, and toilet. Haul debris to a licensed disposal site. Protect hallway floors with ram board during demo.',
+      ),
+      clause(
+        'plumbing-rough',
+        'Plumbing rough-in for tub and vanity',
+        'Re-use existing supply and drain locations unless a change order moves fixtures. Pressure-test before close-up.',
+      ),
+      clause(
+        'tile',
+        'Tub surround tile',
+        'Install owner-selected ceramic tile on three walls to 72 in above the tub deck, with cement board and waterproofing membrane. Include soap niche centered on the long wall.',
+      ),
+      clause(
+        'fixtures',
+        'Vanity, faucet, and toilet set',
+        'Install customer-supplied 36 in vanity, faucet, and elongated toilet. Include supply stops and braided lines. Caulk wet edges.',
+      ),
+      clause(
+        'paint',
+        'Paint walls and ceiling',
+        'Two coats latex on walls and ceiling after patching demo scars. Color per customer selection sample.',
+      ),
+    ],
+    notIncluded: [
+      clause(
+        'electrical',
+        'Electrical upgrades',
+        'No new circuits, GFCI swaps, or lighting changes. Fan replacement is out of scope unless added by change order.',
+      ),
+      clause(
+        'flooring',
+        'Flooring outside the bath',
+        'Hall and bedroom flooring repairs are excluded. Bath floor tile only as listed in materials notes.',
+      ),
+      clause(
+        'unknown',
+        'Concealed damage beyond allowance',
+        'Rot, mold remediation, or framing repairs beyond the substrate allowance require a written change order before repair starts.',
+      ),
+    ],
+    materialsProvidedBy: 'Split — see materials notes',
+    materialsNotes:
+      'SAMPLE materials list (illustrative, not a price quote): contractor supplies cement board, thinset, grout, waterproofing, and paint. Customer supplies tub, tile, vanity, faucet, and toilet. Unused owner materials remain customer property.',
+    startDate: '2026-12-15',
+    duration: '8–10 working days after start (SAMPLE)',
+    workingHours: 'Mon–Fri 8:00 AM–5:00 PM',
+    siteAccess:
+      'Customer provides garage keypad code and clears vanity cabinets before day one. Dog will be crated during work hours.',
+    allowances:
+      'SAMPLE allowances (illustrative only): $400 substrate / framing repair allowance after demo; $250 tile overage for waste and cuts. Selections above allowance are billed on a signed change order.',
+    customerResponsibilities: [
+      clause(
+        'selections',
+        'Finish selections',
+        'Provide final tile, paint, and fixture selections at least five business days before start so materials can arrive on site.',
+      ),
+      clause(
+        'clear-access',
+        'Clear access and utilities',
+        'Keep a path from the garage to the bath clear. Water and power stay on during work hours unless the crew asks for a shutoff.',
+      ),
+      clause(
+        'decisions',
+        'Same-day decisions',
+        'Name one decision-maker reachable by phone for site questions so crews are not idle waiting on texts.',
+      ),
+    ],
+    permitsResponsibility: 'Contractor pulls required permits',
+    changesRequireChangeOrder: true,
+    completionCriteria:
+      'Substantial completion when tub, vanity, and toilet function; tile grouted; walls painted; bath broom-clean; and a joint punch list is signed. Final payment follows punch-list close-out per the payment stages.',
+    lineItems: [
+      { description: 'Deposit on signing (SAMPLE)', quantity: 1, unit: 'ls', rate: 3500 },
+      { description: 'Progress draw after waterproofing inspection (SAMPLE)', quantity: 1, unit: 'ls', rate: 4200 },
+      { description: 'Final payment after punch list (SAMPLE)', quantity: 1, unit: 'ls', rate: 2800 },
+    ],
+    contractorSigner: 'A. Nguyen, Summit Build Co.',
+    customerSigner: 'Jordan Lee',
+  },
+  content: {
+    howToUse: [
+      'Name the contractor, customer, and project address, then summarize the job in one short paragraph.',
+      'Toggle included and excluded work clauses; edit materials, access, allowances, and permits.',
+      'Set payment stages as line items and keep the change-order checkbox on when extras need written approval.',
+      'Export PDF or DOCX for both parties to review—this is not legal advice.',
+    ],
+    whatToInclude: [
+      {
+        heading: 'What a contractor scope of work should spell out',
+        body: 'List parties and the job address, then what is in, what is out, who buys materials, how you reach the site, open allowances, customer duties, permits, how changes get approved, what “done” means, and how payment stages line up with the work. Vague phrases like “remodel bathroom as discussed” are how punch-list fights start.\n\nI keep exclusions next to inclusions on the same PDF so the owner cannot miss them. If a selection is still open, put a dollar allowance on it instead of hoping everyone remembers the showroom conversation.',
+      },
+      {
+        heading: 'Scope of work vs service agreement vs statement of work',
+        body: 'A scope of work (SOW) is the job checklist: tasks, boundaries, schedule cues, and often payment stages for that project. A service agreement usually covers the ongoing commercial relationship—term, fees, termination, IP—across visits or a retainer. “Statement of work” is the phrase many consulting and IT shops use for the same project checklist idea.\n\nOn a one-off remodel I want a signed SOW (or SOW exhibit) plus a contract or service agreement that carries the legal boilerplate. Use /tools/service-agreement-template/ when you are selling ongoing maintenance. Use this page when you need to pin down one construction or trade job before crews roll.',
+      },
+      {
+        heading: 'Pair the SOW with estimates and change orders',
+        body: 'Price the job on /tools/construction-estimate-template/ (or a trade estimate), then lock the accepted scope here so the estimate lines and the field checklist match. When the owner upgrades tile mid-job or demo exposes rotten framing past the allowance, stop and issue /tools/change-order-template/ before ordering extras. Crew direction for a single day still belongs on /tools/work-order/.',
+      },
+    ],
+    workedExample: {
+      heading: 'Worked example: hall bath remodel (SAMPLE figures)',
+      body: 'Summit Build drafts SOW-2026-088 for Jordan Lee’s hall bath: demo, tub surround tile, vanity/toilet set, and paint are in; electrical upgrades and hallway flooring are out. Materials are split—crew buys mud and paint; owner buys tub, tile, and fixtures. SAMPLE payment stages (illustrative only, not rate advice): $3,500 deposit, $4,200 after waterproofing inspection, $2,800 after punch list. A $400 substrate allowance and a signed-change-order rule sit in the PDF so concealed damage does not turn into a verbal freebie.',
+    },
+    commonMistakes: [
+      'Writing “complete bathroom remodel” with no exclusion list.',
+      'Leaving allowances blank when finishes are still being shopped.',
+      'Starting extras on a text OK instead of a signed change order.',
+      'Treating this educational template as attorney-reviewed counsel.',
+    ],
+    tips: [
+      legalNotice,
+      'Put SAMPLE or illustrative on example dollar amounts so nobody treats demo figures as a bid.',
+      'Link payment stages to visible milestones (inspection, punch list), not calendar vibes.',
+      'If door-to-door home solicitation rules might apply, read the FTC Cooling-Off Rule in Sources—many ordinary booked remodel jobs are outside that rule, but some sales meetings are not.',
+    ],
+    faq: [
+      {
+        question: 'Is a scope of work a contract?',
+        answer:
+          'A signed scope of work can be part of a binding deal when it shows offer, acceptance, and consideration under your local rules, especially if it is attached to or referenced by a contract. A SOW alone may be incomplete if payment, termination, or liability terms live elsewhere. Cornell LII’s contract overview is a starting point—not legal advice.',
+      },
+      {
+        question: 'What is the difference between a scope of work and a statement of work?',
+        answer:
+          'In the field they usually mean the same thing: a written description of project work, boundaries, and often milestones. “Statement of work” shows up more in consulting and IT; tradespeople often say “scope of work.” Pick clear inclusions and exclusions either way.',
+      },
+      {
+        question: 'What should a scope of work template for a contractor include?',
+        answer:
+          'Parties, project address, included and excluded work, materials responsibility, site access and schedule cues, allowances, customer duties, permits, change-order rules, completion criteria, and payment stages. Add signature lines so both sides acknowledge the checklist.',
+      },
+      {
+        question: 'How is a construction scope of work different from an estimate?',
+        answer:
+          'An estimate prices the job. A scope of work defines what that price covers. Many jobs need both: a construction estimate for dollars and a SOW (or SOW section inside the contract) for boundaries. When scope shifts, use a change order rather than rewriting history on the estimate.',
+      },
+      {
+        question: 'Do I still need a service agreement if I have a scope of work?',
+        answer:
+          'Often yes for the commercial terms—how invoices run, how either side ends the relationship, IP, and liability limits. The SOW can be an exhibit. Ongoing retainers may fit /tools/service-agreement-template/ better than a one-job SOW.',
+      },
+      {
+        question: 'Is this scope of work generator legal advice?',
+        answer:
+          'No. It produces editable sample language for discussion. It is not a law-firm product, not attorney-reviewed, and not a substitute for a licensed attorney or for required permit or consumer notices in your jurisdiction.',
+      },
+    ],
+    sources: scopeOfWorkSources,
+  },
+  relatedSlugs: [
+    'service-agreement-template',
+    'change-order-template',
+    'construction-estimate-template',
+    'independent-contractor-agreement',
+    'work-order',
+  ],
+  publishedAt: '2026-12-09',
+  updatedAt: '2026-12-09',
 };

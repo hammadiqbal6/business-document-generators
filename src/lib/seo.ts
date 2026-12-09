@@ -1,5 +1,6 @@
 import { siteConfig } from '../config/site';
 import type { FaqItem, ToolDefinition } from '../data/tools/types';
+import { resolveToolPreviewImage } from './toolPreviewImage';
 
 export function absoluteUrl(path: string): string {
   const base = siteConfig.siteUrl.replace(/\/$/, '');
@@ -212,7 +213,7 @@ export function howToJsonLd(opts: {
 
 export function toolPageGraphJsonLd(tool: ToolDefinition, pageUrl: string) {
   const citations = tool.content.sources.map((s) => s.url);
-  const diagram = absoluteUrl(`/images/tools/${tool.slug}.svg`);
+  const diagram = absoluteUrl(resolveToolPreviewImage(tool.slug));
   // One WebApplication + one WebPage. Author/publisher are @id refs only —
   // Person/Organization nodes come from BaseLayout (avoid duplicate types).
   return {
@@ -309,7 +310,14 @@ export function articleJsonLd(opts: {
   path: string;
   publishedAt: string;
   updatedAt: string;
+  /** Absolute or site-relative OG image path already used by Head.astro */
+  image?: string;
 }) {
+  const imageUrl = opts.image
+    ? opts.image.startsWith('http')
+      ? opts.image
+      : absoluteUrl(opts.image)
+    : undefined;
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -317,6 +325,7 @@ export function articleJsonLd(opts: {
     description: opts.description,
     datePublished: `${opts.publishedAt}T00:00:00+05:00`,
     dateModified: `${opts.updatedAt}T00:00:00+05:00`,
+    ...(imageUrl ? { image: [imageUrl] } : {}),
     author: [
       {
         '@type': 'Person',
