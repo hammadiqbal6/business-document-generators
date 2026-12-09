@@ -21,7 +21,7 @@ flowchart LR
   Form --> DOCX
 ```
 
-## Tools (34)
+## Tools (35)
 
 | Tool | Path |
 |------|------|
@@ -168,13 +168,16 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Done (as of 2026-12-09)
 
-- **Conditional vs unconditional lien waivers guide:** `/guides/conditional-vs-unconditional-lien-waivers/` — comparison guide supporting `/tools/lien-waiver-generator/`; KEYWORD-MAP + `toolGuideMap` + llms question maps + contracts hub; Sources cite Cornell LII, California CSLB, California Civil Code §§ 8120–8138, Arizona A.R.S. § 33-1008. Closes Remaining “Construction lien waiver basics guide.” IndexNow / GSC Request indexing: post-deploy only.
-- **On-repo SEO/growth fixes (this change):** Added 11 missing `/images/tools/<slug>.svg` previews + fallback + Vitest/audit gate. Differentiated construction quote ownership onto `/tools/construction-estimate-template/` vs free service estimate on `/tools/quote-estimate-generator/` (titles/meta/H1/content/FAQ/links). CTR title/meta refresh on high-impression zero-click pages. GA4 `document_downloaded` once per successful PDF/DOCX export (mark as key event). Policy brief stay-current for Dec 2026 spam update. IndexNow / GSC Request indexing: post-deploy only. ads.txt / AdSense untouched.
+- **Round 2 SEO brief (this PR):** Article JSON-LD `image`; guide CTA contrast ≥4.5:1; meta descriptions brought into 120–155; `requestIdleCallback` hydrate for generators (contractor-invoice TBT); GSC cluster on-page fixes (wedding C1 no-redirect, how-to-quote retitle, cluster phrases); visible user-question H2s; internal linking map + estimates hub intro; new tools `/tools/scope-of-work-template/` + `/tools/deposit-invoice-template/`; new guide `/guides/conditional-vs-unconditional-lien-waivers/`. P0 SVGs from Round 1. ads.txt / AdSense / IndexNow / CSP `_headers` untouched (CSP GA4 hosts noted as owner decision only).
+- **Conditional vs unconditional lien waivers guide:** supporting `/tools/lien-waiver-generator/`; KEYWORD-MAP + `toolGuideMap` + llms; Sources cite Cornell LII, California CSLB, Civil Code §§ 8120–8138, Arizona A.R.S. § 33-1008.
+- **Round 1 (same PR):** 11 missing tool preview SVGs + fallback; construction quote vs free estimate differentiation; CTR titles/metas; GA4 `document_downloaded`; policy brief stay-current for Dec 2026 spam update.
 - See `docs/GROWTH-STATUS.md` for full Done / Remaining and GA4 key-event list.
 
 ### Remaining (as of 2026-12-09)
 
-- Owner after merge/deploy: IndexNow + GSC **Request indexing** for changed URLs (especially `/guides/conditional-vs-unconditional-lien-waivers/`, quote-estimate, construction estimate, hubs, high-impression tools). Mark GA4 **`document_downloaded`** as a key event.
+- **Later PR (core-update pacing):** Bid Proposal template + Payment Reminder Letter (brief tools 3–4). Dutch tattoo page, model release, DJ/cleaning/lawn contracts still owner-decision / deferred.
+- **Owner decision (not in this PR):** widen CSP `_headers` for additional GA4 hosts if console violations require it.
+- Owner after merge/deploy: IndexNow + GSC **Request indexing** for new/changed URLs (scope-of-work, deposit-invoice, lien-waiver guide, wedding tool, quote/construction, hubs). Mark GA4 **`document_downloaded`** as a key event.
 - Out of repo (ops): Cloudflare WAF rules for scanner probes (`/.env`, `/wp-admin`, `.aws`) — not implemented in this PR.
 - Owner: decide restore vs keep-gone for receipt generator; supply LinkedIn/X/`PUBLIC_AUTHOR_BIO` when real.
 - Owner: watch December 2026 core **and spam** update dashboard before large follow-up content ships.
