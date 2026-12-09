@@ -310,7 +310,14 @@ export function articleJsonLd(opts: {
   path: string;
   publishedAt: string;
   updatedAt: string;
+  /** Absolute or site-relative OG image path already used by Head.astro */
+  image?: string;
 }) {
+  const imageUrl = opts.image
+    ? opts.image.startsWith('http')
+      ? opts.image
+      : absoluteUrl(opts.image)
+    : undefined;
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -318,6 +325,7 @@ export function articleJsonLd(opts: {
     description: opts.description,
     datePublished: `${opts.publishedAt}T00:00:00+05:00`,
     dateModified: `${opts.updatedAt}T00:00:00+05:00`,
+    ...(imageUrl ? { image: [imageUrl] } : {}),
     author: [
       {
         '@type': 'Person',

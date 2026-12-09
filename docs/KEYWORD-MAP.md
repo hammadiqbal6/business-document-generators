@@ -62,7 +62,7 @@
 | `/guides/what-is-a-change-order/` | what is a change order | who prepares change order, RFI vs change order | change-order-template |
 | `/guides/work-order-vs-purchase-order-vs-invoice/` | work order vs purchase order | work order vs purchase order vs invoice, PO vs work order, work order vs invoice | near page 1: work order vs purchase order; tools: work-order, purchase-order-template |
 | `/guides/freelance-contract-what-to-include/` | what should a freelance contract include | can I write my own freelance contract | freelance-web-design-contract |
-| `/guides/how-to-price-a-job/` | how to price a job | job markup, labor materials markup | quote-estimate-generator, construction-estimate-template |
+| `/guides/how-to-price-a-job/` | how to quote a job | how to price a job, job markup, labor materials markup | quote-estimate-generator, construction-estimate-template, painting-estimate, cleaning-estimate, handyman-estimate |
 | `/guides/what-to-include-in-a-service-agreement/` | what to include in a service agreement | service agreement checklist | service-agreement-template |
 | `/guides/service-agreement-vs-contract/` | service agreement vs contract | is a service agreement a contract | service-agreement-template, independent-contractor-agreement |
 | `/studies/` | document tool studies | original pricing research, invoice software comparison | hub for data studies |

@@ -24,7 +24,7 @@ export const photographyContract: ToolDefinition = {
     'Free photography contract template: retainer, deliverables, usage rights, and cancellation. Export PDF/Word—no signup. Not legal advice.',
   h1: 'Free Photography Contract Template',
   answerFirst:
-    'A photography contract template sets the shoot date, location, fee, deliverables, turnaround, cancellation terms, and image usage rights between photographer and client. Customize the editable clauses below, preview the agreement, and export PDF or DOCX. Not legal advice—review with counsel before signing.',
+    'A free photography contract template sets the shoot date, location, fee, deliverables, turnaround, cancellation terms, and image usage rights. Customize the editable clauses, preview, and export PDF or DOCX. Not legal advice—review with counsel before signing.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Photography Services Agreement',
@@ -193,7 +193,7 @@ export const videographyContract: ToolDefinition = {
     'Free corporate videography contract: shoot days, deliverables, deposit, licensing, revisions, cancellation. PDF/Word export. Not legal advice.',
   h1: 'Free Corporate Videography Contract',
   answerFirst:
-    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Customize clauses here and export PDF or DOCX. Not legal advice—have counsel review before you rely on the PDF.',
+    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Filming a wedding? Use the wedding videography contract. For brand milestone films, use the video production contract. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Videography Services Agreement',
@@ -250,8 +250,12 @@ export const videographyContract: ToolDefinition = {
     ],
     whatToInclude: [
       {
+        heading: 'Filming a wedding?',
+        body: 'Use the wedding videography contract at /tools/wedding-videography-contract-template/ for ceremony-to-reception coverage, highlight length, speech cutdowns, and rain plans. Keep this page for corporate and commercial brand films. Milestone-heavy productions with channel licenses: /tools/video-production-contract/ (video production contract).',
+      },
+      {
         heading: 'What to include in a corporate videography contract',
-        body: 'Name the parties, shoot date(s), locations, crew size if it matters, deliverable formats and runtimes, included revision rounds, total fee, deposit, remaining balance timing, and who owns or licenses the finished film. Add music licensing responsibility, talent or location releases, overtime, walk-away rules if the client ends early, and how cancellations or weather holds work.\n\nThis page is for corporate, commercial, and mixed brand-video jobs. Ceremony-to-reception coverage with highlight length and rain plans belongs on /tools/wedding-videography-contract-template/. For milestone-heavy brand productions with channel licenses, you can also start at /tools/video-production-contract/. Free PDF/DOCX—no signup.',
+        body: 'Name the parties, shoot date(s), locations, crew size if it matters, deliverable formats and runtimes, included revision rounds, total fee, deposit, remaining balance timing, and who owns or licenses the finished film. Add music licensing responsibility, talent or location releases, overtime, walk-away rules if the client ends early, and how cancellations or weather holds work.\n\nThis page is for corporate, commercial, and mixed brand-video jobs only. Free PDF/DOCX—no signup.',
       },
       {
         heading: 'Deposit and payment schedule',
@@ -378,7 +382,7 @@ export const weddingVideographyContract: ToolDefinition = {
     'Free wedding videography contract: day timeline, highlight film, ceremony audio, deposit, rain plan and cancellation. PDF/Word export. Not legal advice.',
   h1: 'Free Wedding Videography Contract Template',
   answerFirst:
-    'A wedding videography contract locks the day timeline, coverage hours, highlight and speech deliverables, deposit, rain or venue-change plan, and usage rights before the date is held. This is Docuklin’s primary free wedding videography contract template—fill the fields, preview live, and export PDF or DOCX. Not legal advice.',
+    'A wedding videography contract—also called a contract for wedding videographer, wedding video agreement, or wedding film contract—locks the day timeline, coverage hours, highlight deliverables, deposit, and rain plan before the date is held. Fill this free template, preview live, and export PDF or DOCX. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Wedding Videography Services Agreement',
@@ -713,10 +717,10 @@ export const freelanceWebContract: ToolDefinition = {
   secondaryKeywords: ['web design contract template', 'freelance contract template', 'website development agreement'],
   title: 'Free Web Design Contract Template (PDF)',
   metaDescription:
-    'Free web design contract: scope, milestones, revisions, IP transfer, and kill fee. Export PDF/Word—no signup. Not legal advice.',
+    'Free web design and web development contract: scope, milestones, revisions, IP transfer, and kill fee. Export PDF/Word—no signup. Not legal advice.',
   h1: 'Free Freelance Web Design Contract',
   answerFirst:
-    'A freelance web design contract defines scope, milestones, payment schedule, revision limits, and when intellectual property transfers to the client. Use this editable template to draft terms, preview them, and export PDF or DOCX. Not legal advice.',
+    'A freelance web design and web development contract defines scope, milestones, payment schedule, revision limits, and when intellectual property transfers to the client. Use this editable template to draft terms, preview them, and export PDF or DOCX. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Freelance Web Design Agreement',
@@ -1270,7 +1274,7 @@ export const serviceAgreementTemplate: ToolDefinition = {
   ],
   title: 'Free Service Agreement Template (PDF)',
   metaDescription:
-    'Free service agreement template: parties, scope, fees, term, IP, and termination. Export Word/PDF—no signup. Not legal advice.',
+    'Free service agreement template: parties, scope of work, fees, term, IP, and termination. Export Word or PDF in your browser. Not legal advice.',
   h1: 'Free Service Agreement Template',
   answerFirst:
     'A service agreement template sets who is hiring whom, what services are included, how fees and invoices work, how long the term runs, and what happens if either party ends early. Fill the fields, edit clauses, and export PDF or DOCX in your browser. Not legal advice.',
@@ -1441,7 +1445,7 @@ export const lienWaiverGenerator: ToolDefinition = {
   ],
   title: 'Free Lien Waiver Generator (Conditional/Final)',
   metaDescription:
-    'Fill a conditional or unconditional, partial or final lien waiver. Free PDF. State rules vary; not legal advice.',
+    'Fill a conditional or unconditional, partial or final lien waiver for construction pay apps. Free PDF export. State rules vary; not legal advice.',
   h1: 'Free Lien Waiver Generator',
   answerFirst:
     'A lien waiver releases mechanic’s-lien rights for a stated payment—conditional until funds clear or unconditional after payment, and partial through a date or final at closeout. Pick the type, fill parties and amount, preview, export PDF or DOCX. State forms vary; not legal advice.',

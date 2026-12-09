@@ -262,5 +262,16 @@ function shellValue(field: FieldDef): string {
     }
   }
 
-  document.querySelectorAll('.generator-lazy').forEach(wireLazyGenerator);
+  // Defer wiring until idle so editor-heavy tool pages (e.g. contractor invoice)
+  // spend less main-thread time before first interaction (Lighthouse TBT).
+  function scheduleLazyWiring() {
+    const roots = document.querySelectorAll('.generator-lazy');
+    const run = () => roots.forEach(wireLazyGenerator);
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(run, { timeout: 1200 });
+    } else {
+      setTimeout(run, 1);
+    }
+  }
+  scheduleLazyWiring();
 </script>

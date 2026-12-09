@@ -18,7 +18,7 @@ export const tattooConsent: ToolDefinition = {
     'Free printable tattoo consent form: ID check, design, health disclosure, aftercare, signature. Export PDF/Word. Not legal or medical advice.',
   h1: 'Free Tattoo Consent Form (Printable)',
   answerFirst:
-    'A tattoo consent form records client identity, design placement, health disclosures, risk and aftercare acknowledgements, and permission to proceed. Customize this studio template in your browser and export PDF or DOCX. Not legal or medical advice—follow your local body-art licensing rules.',
+    'A tattoo consent form (printable PDF) records client identity, design placement, health disclosures, risk and aftercare acknowledgements, and permission to proceed. Customize this studio template and export PDF or DOCX. Not legal or medical advice—follow local body-art licensing rules.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Tattoo Consent & Release',
@@ -344,6 +344,10 @@ export const podcastScript: ToolDefinition = {
     ],
     whatToInclude: [
       {
+        heading: 'Podcast episode outline',
+        body: 'Use this podcast outline template to sequence cold open, intro, segments or interview beats, transitions, CTA, and outro before you record. The same form works as a podcast episode template for show notes after the take.\n\nDeep structure notes: /guides/podcast-script-structure/.',
+      },
+      {
         heading: 'Script vs outline',
         body: 'Interview shows often use bullet cues; narrative shows need tighter scripts. Either way, mark timed segments, ad slots, and pronunciation notes for names.\n\nPut the FTC-style sponsorship reminder in Intro & housekeeping when a read is paid—disclose before listeners hear the ad, not buried in post-roll show notes.',
       },
@@ -423,10 +427,10 @@ export const realEstateFlyer: ToolDefinition = {
   ],
   title: 'Real Estate Flyer Template: Free Listing Maker',
   metaDescription:
-    'Build a real estate listing flyer: price, beds/baths, features, agent contact, open house. Live preview; export PDF/DOCX.',
+    'Free real estate flyer / property flyer maker: beds, baths, features, photos, and agent contact. Live preview and PDF/Word export—no signup.',
   h1: 'Free Real Estate Flyer Template',
   answerFirst:
-    'A real estate flyer template highlights price, beds and baths, key features, location highlights, open-house times, and agent contact for a listing or open house. Fill this free generator, preview the flyer copy layout, and export PDF or DOCX in your browser.',
+    'A real estate flyer (property flyer) lists address, beds/baths, key features, photos, and agent contact so buyers can scan the listing fast. Fill this property flyer maker in your browser and export PDF or DOCX—nothing is uploaded.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Property Flyer',

@@ -244,6 +244,10 @@ export const contractorInvoice: ToolDefinition = {
     ],
     whatToInclude: [
       {
+        heading: 'What makes a contractor invoice valid',
+        body: 'A usable contractor invoice names the parties, invoice number, invoice date, due date, itemized work or materials, totals, tax if you collect it, and payment instructions. Those elements are standard business practice for clear billing—not a universal legal checklist. Keep payment terms aligned with /guides/invoice-payment-terms/ (invoice payment terms).\n\nInvoice numbers can include letters; just keep them unique per job so AP and your books match. After acceptance of an estimate, reuse the same line labels here. For deposit-only bills before work starts, use a dedicated deposit invoice when available, or state the deposit clearly on this invoice.',
+      },
+      {
         heading: 'Invoice essentials for contractors',
         body: 'Include a unique invoice number, service dates or period, reference to the estimate or contract (or PO), taxable vs non-taxable amounts, amount already paid, balance due, and how to pay. Progress invoices should state the percent complete or milestone billed.\n\nThe live preview on this page is the document clients see—check line labels against the accepted estimate before you export. No signup and no watermark on the PDF.',
       },
@@ -620,7 +624,7 @@ export const quoteEstimate: ToolDefinition = {
   ],
   title: 'Free Estimate & Quote Generator (PDF)',
   metaDescription:
-    'Free estimate & quote generator: line items, tax, validity date, PDF/Word—no signup, no watermark. Service/billing quotes only; not remodel construction quotes.',
+    'Free estimate and quote generator: line items, tax, validity date, PDF/Word—no signup or watermark. Service quotes only; not remodel construction bids.',
   h1: 'Free Estimate & Quote Generator',
   answerFirst:
     'Use this free estimate generator for general service quotes and billing quotes—consulting, cleaning, catering handoffs, IT, and mixed scopes—with no signup and no watermark: parties, job description, line items, tax, total, and how long the price holds. Remodel construction quotes with allowances belong on the construction quote generator. Preview live, then export PDF or Word.',
@@ -685,6 +689,10 @@ export const quoteEstimate: ToolDefinition = {
       'Export PDF or DOCX, save a draft in localStorage, or use Convert to invoice to carry line items into the contractor invoice tool.',
     ],
     whatToInclude: [
+      {
+        heading: 'Estimate vs quote: which should you send?',
+        body: 'Both propose price before work. A quote is often treated as a firmer offer; an estimate signals the total may move after discovery. Label the PDF clearly, set a valid-until date, and say whether prices can change. Whether either document becomes binding depends on wording and local law—general information only, not legal advice.\n\nFor remodel construction quotes with allowances, use /tools/construction-estimate-template/ (construction estimate generator). Deep comparison: /guides/invoice-vs-estimate/.',
+      },
       {
         heading: 'What a free estimate generator should fill in',
         body: 'Parties, a measurable job description, line items with quantity × rate, tax if you collect it, a grand total, and a validity (expiry) date. Optional logo brands the preview locally. Switch the label to Quote when your industry expects that word—the math stays the same. Walk through the full process in /guides/how-to-write-a-business-estimate/.',
@@ -980,7 +988,7 @@ export const workOrder: ToolDefinition = {
   secondaryKeywords: ['work order template', 'job work order form', 'service work order PDF'],
   title: 'Work Order Template: Free Generator (PDF)',
   metaDescription:
-    'Create a work order with job address, scope, assigned tech, parts and sign-off. Free PDF and Word, no signup.',
+    'Free work order template: job address, scope, assigned tech, parts list, and customer sign-off. Live preview plus PDF/Word export—no signup.',
   h1: 'Free Work Order Generator',
   answerFirst:
     'A work order authorizes and tracks a job: who requested it, where, what tasks, who is assigned, materials, and customer approval. Fill this template in your browser, preview it, and export PDF or DOCX without uploading.',
@@ -1103,7 +1111,7 @@ export const timesheetTemplate: ToolDefinition = {
   ],
   title: 'Free Timesheet Template: Hours Calculator',
   metaDescription:
-    'Weekly timesheet with hours by day, hourly rate, overtime and totals. Fill online, download PDF. No signup.',
+    'Free weekly timesheet template: hours by day, hourly rate, overtime, and totals. Fill online and download PDF or Word—nothing uploaded.',
   h1: 'Free Timesheet Template',
   answerFirst:
     'A timesheet template records who worked, which days, how many hours, the hourly rate, and the period total so payroll or client billing can match time to money. Enter hours by day below, review the live total, and export PDF or DOCX in your browser.',
@@ -1237,7 +1245,7 @@ export const purchaseOrderTemplate: ToolDefinition = {
   ],
   title: 'Purchase Order Template (Free PDF & Word)',
   metaDescription:
-    'Purchase order with PO number, vendor, ship-to, line items, tax and terms. Free PDF/Word, no signup.',
+    'Free purchase order template: PO number, vendor, ship-to address, line items, tax, and terms. Preview live and export PDF or Word—no signup.',
   h1: 'Free Purchase Order Template',
   answerFirst:
     'A purchase order (PO) tells a vendor what to supply: PO number, dates, bill-to and ship-to addresses, line items with quantities and rates, tax, and a total. Fill this template in your browser, preview the PO, and download PDF or DOCX without uploading data.',
@@ -1947,7 +1955,7 @@ export const roofingEstimate: ToolDefinition = {
   ],
   title: 'Roofing Estimate Template (Free Tear-Off)',
   metaDescription:
-    'Roofing estimate with tear-off, underlayment, shingles, flashing, labor and permits. Free PDF/Word template.',
+    'Free roofing estimate template: tear-off, underlayment, shingles, flashing, labor, permits, and tax. Export PDF/Word with a live preview—no signup.',
   h1: 'Free Roofing Estimate Template',
   answerFirst:
     'A roofing estimate prices a reroof or repair by the square: tear-off, underlayment, shingles, flashing, disposal, and any decking allowance. Fill those lines here, preview the totals, and export PDF or DOCX in your browser. Sample rates are illustrative—use your supplier quotes.',
@@ -2664,7 +2672,7 @@ export const pressureWashingEstimate: ToolDefinition = {
   ],
   title: 'Free Pressure Washing Estimate (PDF)',
   metaDescription:
-    'Pressure washing estimate with house wash, driveway, deck, soft wash and tax. Free PDF/Word—no signup. Live preview.',
+    'Free pressure washing estimate: house wash, driveway, deck, soft wash, tax, and deposit. Live preview and PDF/Word export—no signup required.',
   h1: 'Free Pressure Washing Estimate',
   answerFirst:
     'A pressure washing estimate prices surfaces by the square foot or elevation: house wash, driveway, deck, soft wash, and any detergent or travel fee. Build yours here with a live preview and free PDF or DOCX export—no signup. Sample rates are illustrative.',

@@ -910,7 +910,8 @@ export const guides: Guide[] =
         "heading": "How should sales hand off to billing?",
         "body": "When a salesperson emails an estimate PDF, billing should receive the signed copy before the first invoice goes out so line labels match. Mismatched labels between estimate and invoice are a top reason small businesses lose disputes, so CRM notes should link estimate ID, contract sign date, and first invoice number. CRM notes should link estimate ID, contract sign date, and first invoice number.\n\nDon't leave this as a hallway promise.\n\nWeekly review of open estimates past validity catches jobs that never converted to invoices. When you refund a deposit or correct a billing error, issue a credit memo or voided invoice with a new number rather than editing the original PDF. Accounting systems need an audit trail.\n\nNote on the credit memo which estimate or invoice it reverses so the client's AP team can reconcile. Export clients may need estimates in one currency and invoices in another. State the exchange rate date on both documents. Retainer invoices for agencies should reference the statement of work period so retainers aren't confused with deposits on goods.\n\nWhen a client asks months later what was included, you want a PDF that answers without a scavenger hunt through old emails, voicemails, and half-remembered site walkthroughs.\n\nDon't imply the terms. Write them."
       }
-    ],
+    ,
+      {"heading": "Is an estimate or a quote binding?", "body": "It depends on wording and jurisdiction. A firm quote that a client accepts can form a contract; a clearly labeled estimate is often treated as a rough price that may change after discovery. Say which rules apply on the PDF.\\n\\nPrimary explainers to read alongside your counsel: Business Queensland on preparing a business quote (https://www.business.qld.gov.au/running-business/marketing-sales/sales/quotes) and similar consumer-protection pages in your country. Not legal advice. Draft numbers in /tools/quote-estimate-generator/."}],
     "faq": [
       {
         "question": "Is a quote the same as an estimate?",
@@ -1406,7 +1407,9 @@ export const guides: Guide[] =
         "heading": "How do payment methods change what you record?",
         "body": "Card payments: note the processor confirmation or last four digits when available so chargebacks are easy to match. Bank transfers: include the transfer date and any reference the client put in the memo line. Checks: record the check number and the bank deposit date if it differs from the day you received the check.\n\nOn my jobs, vague language always costs someone time.\n\nCash: name who accepted the payment when your policy requires it, and avoid leaving cash receipts without a serial number. Whatever the method, the amount on the receipt should match what hit the bank or processor, not a rounded guess from a text message.\n\nThe point isn't prettier prose - it's a paper trail that matches how you actually price, schedule, and collect so the next invoice doesn't restart the argument.\n\nKeep the copy.\n\nWhen someone disputes a number six months later, the only thing that helps is a document with uneven, plain sentences that still spell out quantity, rate, due date, and what happens if the scope changes midstream."
       }
-    ],
+    ,
+      {"heading": "How to fill out a receipt of payment", "body": "Write who paid, who received the money, the amount, the payment method, the date paid, the invoice or job reference, and any remaining balance. Mark the matching invoice paid in your records the same day.\\n\\nThere is no general U.S. federal rule that every small-business payment needs a receipt. Some states require receipts for certain cash rent payments—check local landlord-tenant statutes when you collect rent in cash. This guide is general information, not legal advice. Do not use Docuklin to forge payment proofs."},
+      {"heading": "Can an invoice be a receipt?", "body": "An invoice requests payment; a receipt confirms payment was received. You can turn a paid invoice into a receipt by recording the amount paid, date, method, and zero balance due—but keep the labels honest so AP and tax files stay clear.\\n\\nSee /guides/invoice-vs-estimate/ for how invoices sit beside estimates and quotes."}],
     "faq": [
       {
         "question": "Do I need a receipt if I sent an invoice?",
@@ -2534,7 +2537,7 @@ export const guides: Guide[] =
   {
     "slug": "how-to-write-a-business-estimate",
     "title": "How to Write a Business Estimate or Quote",
-    "metaDescription": "Write a business estimate or quote with scope, line items, tax, deposit, and validity. Cleaning, painting, plumbing, and consulting examples plus a free tool.",
+    "metaDescription": "Write a business estimate or quote: scope, line items, tax, deposit, and a validity date. Clear examples plus a free generator—no invented rates.",
     "answerFirst": "A business estimate or quote names the client, describes measurable scope, prices labor and materials on clear lines, shows tax and any deposit, and ends with a validity date. Clients compare service quotes on clarity first. Draft it in the free estimate generator, then reuse the same lines when you invoice accepted work.",
     "publishedAt": "2026-11-13",
     "updatedAt": "2026-11-22",
@@ -3542,7 +3545,12 @@ export const guides: Guide[] =
         "heading": "What if the client pays late?",
         "body": "Start with a polite reminder that quotes the invoice number and due date. Many late payments are AP backlog, not refusal. If your contract allows a late fee, point to that clause; don't invent a fee on the fly. Keep every reminder in writing.\n\nStop new work if the contract lets you pause for nonpayment and the risk is real. Issue a statement that lists open invoices instead of resending five separate PDFs without a total. When partial payment arrives, apply it on the next invoice or a credit memo so the balance stays clear.\n\nPayment terms don't replace a contract. They sit inside one. If the relationship is only a verbal yes, tighten the paperwork before the next phase. For field crews who need a job ticket separate from billing, keep the work order out of the invoice PDF so AP still sees a clean payment request."
       }
-    ],
+    ,
+      {"heading": "What does net 30 mean?", "body": "Net 30 means the full invoice amount is due 30 calendar days after the invoice date, unless your contract says business days. Put the calendar due date on the PDF so AP does not have to count.\n\nNet 15 works the same way with a 15-day clock. Due on receipt means pay when the invoice arrives. EOM usually means payment is due at the end of the month in which you billed—confirm the exact cut-off in writing.\n\nThis is practice language for small-business invoices, not legal advice. For definitions of common credit terms used in business billing, see a standard reference such as Corporate Finance Institute's glossary on net terms (verify the page before you cite it live) and always match the due date printed on the invoice."},
+      {"heading": "Does net 30 mean business days?", "body": "Unless the contract or invoice says \"business days,\" net 30 is usually counted in calendar days, including weekends and holidays. If you need business-day counting, write that phrase and still print the resulting calendar due date.\n\nAP teams disagree less when they see \"Due: 15 January 2027\" instead of only \"Net 30.\""},
+      {"heading": "How to write net 30 on an invoice (use the real due date)", "body": "Write the term and the date: \"Payment terms: Net 30. Due date: 15 January 2027.\" Point the due date field in /tools/contractor-invoice/ at that same day. If you offer early-pay discounts, spell them beside the term.\n\nKeep the same wording on the estimate notes when you quoted the job so finance is not reconciling two clocks."},
+      {"heading": "What is 2/10 net 30?", "body": "2/10 net 30 means the buyer may take a 2% discount if they pay within 10 days; otherwise the full amount is due in 30 days. Example: on a $1,000 invoice, pay $980 by day 10 or $1,000 by day 30.\n\nOnly offer a discount you can afford, and show both the discounted amount and the full amount on the invoice so AP can code it cleanly."},
+      {"heading": "When to send an invoice", "body": "As a working practice—not a legal rule—many contractors send the invoice the same day a deposit is due or a milestone is accepted. Waiting weeks makes collections harder and muddies job-cost records.\n\nSome jurisdictions set outer limits for certain invoice types; check your contract and local rules. For overdue math after the due date, use the invoice late fee calculator at /tools/invoice-late-fee-calculator/."}],
     "faq": [
       {
         "question": "Is Net 30 thirty business days or calendar days?",
@@ -3681,7 +3689,8 @@ export const guides: Guide[] =
           ]
         }
       }
-    ],
+    ,
+      {"heading": "How to price a change order", "body": "Price added work at direct cost (labor and materials you can document) plus whatever overhead and profit your prime contract allows—shown as separate lines when the owner wants transparency. Credit deleted work the same way.\\n\\nDo not treat any \"standard markup\" percentage you hear on a jobsite as a rule; write your method into the contract before the job starts. Sample lines in /tools/change-order-template/ are illustrative only."}],
     "faq": [
       {
         "question": "Is a text message enough to approve a change?",
@@ -3812,7 +3821,8 @@ export const guides: Guide[] =
         "heading": "How should offices train staff on the three documents?",
         "body": "Teach a one-line test. If the question is \"are we allowed to buy or sell this?\" think PO. If the question is \"what should the tech do Tuesday?\" think work order. If the question is \"please pay us\" think invoice.\n\nPut PO numbers on work orders and invoices. Put work-order numbers on invoices when the client requires them. Never ask AP to dig through a CMMS export to find what you're billing.\n\nFor building the work-order fields themselves, see /guides/how-to-create-a-work-order/. For progress invoice layout, see /guides/contractor-invoice-example/. The SBA's stay-legally-compliant guidance is a reminder that tidy records are part of running the business, not busywork. Review the log monthly."
       }
-    ],
+    ,
+      {"heading": "When should you issue a purchase order?", "body": "Issue a purchase order when you are the buyer authorizing a vendor to supply materials or services at stated quantities and prices. It sits upstream of the vendor invoice and is not the same as a work order for your own crew.\\n\\nDraft the PO in /tools/purchase-order-template/. Keep the crew ticket on /tools/work-order/."}],
     "faq": [
       {
         "question": "What is the difference between a work order and a purchase order?",
@@ -3981,15 +3991,17 @@ export const guides: Guide[] =
   },
   {
     "slug": "how-to-price-a-job",
-    "title": "How to Price a Job: Labor, Materials, Markup",
+    "title": "How to Quote a Job: Labor, Materials & Markup",
     "metaDescription": "Price a job with labor, materials, and markup you can defend. Illustrative examples plus free estimate templates. No invented market rates.",
-    "answerFirst": "To price a job, estimate labor hours you can defend, add materials from supplier quotes, then apply markup that covers overhead and risk. Write the result as clear line items on an estimate or quote with a validity date. Label sample numbers as examples, not as industry-wide rates.",
+    "answerFirst": "To quote a job—also called pricing a job—add defendable labor, materials from supplier quotes, and markup for overhead and risk, then put the total on an estimate with a validity date. Samples here are illustrative, not market rates.",
     "publishedAt": "2026-11-22",
     "updatedAt": "2026-12-09",
     "relatedToolSlugs": [
       "quote-estimate-generator",
-      "construction-estimate-template",
-      "contractor-invoice"
+      "painting-estimate",
+      "cleaning-estimate",
+      "handyman-estimate",
+      "construction-estimate-template"
     ],
     "relatedGuideSlugs": [
       "how-to-write-a-business-estimate",
@@ -4316,7 +4328,8 @@ export const guides: Guide[] =
         "heading": "Quick gut check before you sign",
         "body": "Ask three questions out loud. Who pays whom, and when? What happens if the work expands? How do we end this cleanly?\n\nIf you can't answer those from the PDF without a scavenger hunt, the document isn't ready. Open /guides/what-to-include-in-a-service-agreement/ for the checklist, draft in /tools/service-agreement-template/, and get a licensed attorney for anything that still feels fuzzy."
       }
-    ],
+    ,
+      {"heading": "Does a service agreement need to be signed?", "body": "A signature (or another clear acceptance) is the usual way to show both parties agreed. Whether an unsigned writing still binds anyone depends on local contract law and the facts. Treat signatures as the safe default and have counsel review high-stakes deals.\\n\\nDraft the PDF with the service agreement template at /tools/service-agreement-template/. This is general information, not legal advice."}],
     "faq": [
       {
         "question": "Is a service agreement a contract?",
