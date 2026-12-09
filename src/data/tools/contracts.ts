@@ -198,7 +198,7 @@ export const videographyContract: ToolDefinition = {
     'Free corporate videography contract: shoot days, deliverables, deposit, licensing, revisions, cancellation. PDF/Word export. Not legal advice.',
   h1: 'Free Corporate Videography Contract',
   answerFirst:
-    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Filming a wedding? Use the wedding videography contract. For brand milestone films, use the video production contract. Not legal advice.',
+    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Ceremony-day coverage belongs on the wedding-day template linked below. For brand milestone films, use the video production contract. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Videography Services Agreement',
