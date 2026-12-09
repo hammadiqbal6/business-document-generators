@@ -1565,7 +1565,7 @@ export const lienWaiverGenerator: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'Conditional vs unconditional, in job-site English',
-        body: 'Conditional means the release kicks in when the stated payment is actually received. Unconditional means you are saying you already got paid—or you are giving up lien rights the moment you sign. On progress draws I almost never sign unconditional until the deposit hits the bank. If a GC pushes for unconditional before funding, ask for a joint check or wait until the wire clears.',
+        body: 'Conditional means the release kicks in when the stated payment is actually received. Unconditional means you are saying you already got paid—or you are giving up lien rights the moment you sign. On progress draws I almost never sign unconditional until the deposit hits the bank. If a GC pushes for unconditional before funding, ask for a joint check or wait until the wire clears. Longer comparison: /guides/conditional-vs-unconditional-lien-waivers/.',
       },
       {
         heading: 'Partial (progress) vs final',
@@ -1589,6 +1589,7 @@ export const lienWaiverGenerator: ToolDefinition = {
     tips: [
       legalNotice,
       lienWaiverStateNote,
+      'Read /guides/conditional-vs-unconditional-lien-waivers/ before you pick conditional vs unconditional on a live pay app.',
       'Pair each waiver with the matching contractor invoice or pay app in your records.',
       'Photo or PDF the signed waiver with the deposit confirmation when you switch from conditional to unconditional.',
     ],
@@ -1601,7 +1602,7 @@ export const lienWaiverGenerator: ToolDefinition = {
       {
         question: 'What is the difference between conditional and unconditional lien waivers?',
         answer:
-          'A conditional waiver takes effect only when the listed payment is actually received. An unconditional waiver is effective when signed, so you should use it after payment has cleared—not as a promise that you will get paid later.',
+          'A conditional waiver takes effect only when the listed payment is actually received. An unconditional waiver is effective when signed, so you should use it after payment has cleared—not as a promise that you will get paid later. Longer walkthrough: /guides/conditional-vs-unconditional-lien-waivers/.',
       },
       {
         question: 'When should I use a partial vs final lien waiver?',
@@ -1621,19 +1622,19 @@ export const lienWaiverGenerator: ToolDefinition = {
       {
         question: 'Should subcontractors sign unconditional waivers before payday?',
         answer:
-          'Usually no. Sign conditional with the pay app, then issue unconditional after the funds clear if the GC still needs one. Giving up lien rights before payment leaves you with fewer remedies if a check bounces or a bankruptcy hits mid-stream.',
+          'Usually no. Sign conditional with the pay app, then issue unconditional after the funds clear if the GC still needs one. Giving up lien rights before payment leaves you with fewer remedies if a check bounces or a bankruptcy hits mid-stream. See /guides/conditional-vs-unconditional-lien-waivers/.',
       },
     ],
     sources: lienWaiverSources,
   },
   relatedSlugs: [
     'progress-invoice',
-    'change-order-template',
     'contractor-invoice',
+    'change-order-template',
     'construction-estimate-template',
   ],
   publishedAt: '2026-11-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-09',
 };
 
 export const scopeOfWorkTemplate: ToolDefinition = {

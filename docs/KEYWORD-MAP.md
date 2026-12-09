@@ -29,7 +29,8 @@
 | `/tools/scope-of-work-template/` | scope of work template | scope of work template for contractor, scope of work for construction, scope of work generator | long-tail; SOW checklist ≠ service-agreement retainers ≠ change-order deltas |
 | `/tools/purchase-order-template/` | purchase order template | purchase order form, PO template free | long-tail |
 | `/tools/change-order-template/` | change order template | construction change order template, change order form | long-tail |
-| `/tools/lien-waiver-generator/` | lien waiver generator | lien waiver template, conditional lien waiver, unconditional lien waiver, partial lien waiver, final lien waiver | long-tail |
+| `/tools/lien-waiver-generator/` | lien waiver generator | lien waiver template, partial lien waiver, final lien waiver | long-tail; comparison intent → conditional-vs-unconditional-lien-waivers guide |
+| `/guides/conditional-vs-unconditional-lien-waivers/` | conditional vs unconditional lien waivers | conditional lien waiver, unconditional lien waiver, progress vs final lien waiver, should I sign lien waiver before payment | supports lien-waiver-generator |
 | `/tools/invoice-late-fee-calculator/` | invoice late fee calculator | late fee calculator invoice, invoice overdue fee, late payment fee calculator | long-tail |
 | `/tools/roofing-estimate/` | roofing estimate template | roofing estimate, roof replacement estimate, shingle roof quote | trade preset of construction estimate |
 | `/tools/painting-estimate/` | painting estimate template | painting estimate, house painting quote, interior painting estimate | trade preset of construction estimate |

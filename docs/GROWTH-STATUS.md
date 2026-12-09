@@ -32,6 +32,7 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
+- **2026-12-09 — Conditional vs unconditional lien waivers guide:** `/guides/conditional-vs-unconditional-lien-waivers/` — answer-first comparison (conditional vs unconditional, progress vs final, when to sign, notarization depends on state, should you sign before payday), worked example, visible FAQ, Sources (Cornell LII mechanic’s lien, California CSLB forms, California Civil Code §§ 8120–8138, Arizona A.R.S. § 33-1008). Wired `toolGuideMap` (lien-waiver-generator primary), KEYWORD-MAP, llms / llms-full question maps, contracts hub, inbound from contractor-invoice / change-order / construction-estimate guides; tool content links bumped. Closes Remaining item “Construction lien waiver basics guide.” No FAQPage chasing; no 50-state table; ads/CSP/IndexNow untouched. IndexNow / GSC Request indexing: post-deploy only.
 - **2026-12-09 — On-repo SEO/growth fixes (this PR):**
   - **P0 tool preview images:** 11 missing `/images/tools/<slug>.svg` files added (trade presets, wedding/video production contracts, lien waiver, late-fee calculator). Tool pages + JSON-LD use `resolveToolPreviewImage()` with fallback to the flagship estimate SVG. Vitest `tests/tool-preview-images.test.ts` + audit step `scripts/audit/tool-preview-images.mjs`.
   - **Construction quote cannibalization:** GSC showed “construction quote generator” mostly ranking `/tools/quote-estimate-generator/`. Differentiated in place (no new pages): construction title/H1/meta lead with **Construction Quote & Estimate**; quote-estimate title/meta/H1 stay on free service estimate / billing quote and explicitly defer construction; added catering/cleaning/construction trade section + billing-quote/payment-terms section + FAQ; `toolGuideMap` + KEYWORD-MAP + Vitest `quote-construction-cannibalization`.
@@ -225,7 +226,7 @@ Prioritized open work. Owner-confirmed gaps preferred over guesses.
 1b. **After merge/deploy of sitemap/SEO (#58) if not done:** IndexNow + GSC for `/tools/quote-estimate-generator/`; also `/tools/videography-contract/` and `/guides/wedding-videography-contract/` if not done after #57.
 1c. **After merge/deploy of earlier variant PR (if not done):** IndexNow + GSC Request indexing for new tools (`wedding-videography-contract-template`, `video-production-contract`, `landscaping-estimate`, `flooring-estimate`) and substantially thickened pages. Confirm cookies/privacy/terms stay noindex and out of sitemap; embeds/404 stay intentional noindex.
 2. **Owner must supply (when real profiles exist):** LinkedIn URL(s), X/Twitter profile URL + `PUBLIC_TWITTER_HANDLE`, optional longer `PUBLIC_AUTHOR_BIO`, optional brand `PUBLIC_ORG_SAME_AS`. Defaults already ship GitHub + Reddit; do not invent missing socials.
-3. **Construction lien waiver basics guide** (SEO-GUIDE content calendar) — still open.
+3. **Construction lien waiver basics guide** — **done** as `/guides/conditional-vs-unconditional-lien-waivers/` (2026-12-09).
 4. **Bing Webmaster verification** — currently **unset** (owner).
 5. **Backlinks / directory / embed outreach** — ongoing off-page; site still has essentially none beyond minor listings.
 6. **Reddit:** pause promo/launch posts until karma recovers.
