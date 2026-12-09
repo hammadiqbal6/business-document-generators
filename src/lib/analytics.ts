@@ -11,6 +11,8 @@ export type AnalyticsEvent =
   | 'tool_opened'
   | 'tool_export_pdf'
   | 'tool_export_docx'
+  /** Fires once after a successful PDF or DOCX download — preferred GA4 key event. */
+  | 'document_downloaded'
   | 'tool_convert_to_invoice'
   | 'tool_copy_share_link'
   | 'tool_share_email'

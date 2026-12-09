@@ -13,10 +13,10 @@ export const tattooConsent: ToolDefinition = {
     'tattoo waiver template',
     'tattoo client consent PDF',
   ],
-  title: 'Tattoo Consent Form Template (Free PDF)',
+  title: 'Free Tattoo Consent Form (Printable PDF)',
   metaDescription:
-    'Free tattoo consent and release form: ID check, design, health disclosure, aftercare and signature. Printable PDF/Word. Not legal or medical advice.',
-  h1: 'Free Tattoo Consent Form Template',
+    'Free printable tattoo consent form: ID check, design, health disclosure, aftercare, signature. Export PDF/Word. Not legal or medical advice.',
+  h1: 'Free Tattoo Consent Form (Printable)',
   answerFirst:
     'A tattoo consent form records client identity, design placement, health disclosures, risk and aftercare acknowledgements, and permission to proceed. Customize this studio template in your browser and export PDF or DOCX. Not legal or medical advice—follow your local body-art licensing rules.',
   applicationCategory: 'BusinessApplication',
@@ -147,7 +147,7 @@ export const tattooConsent: ToolDefinition = {
   },
   relatedSlugs: ['simple-nda', 'photography-contract-template'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-09',
 };
 
 export const rentalApplication: ToolDefinition = {
@@ -294,9 +294,9 @@ export const podcastScript: ToolDefinition = {
     'interview podcast outline',
     'podcast show notes template',
   ],
-  title: 'Podcast Script Template: Free Episode Planner',
+  title: 'Free Podcast Script Template (Episode PDF)',
   metaDescription:
-    'Plan a podcast episode script: cold open, segments, interview cues, CTA, and show notes. Live preview; export PDF/DOCX in your browser.',
+    'Free podcast script template: cold open, segments, interview cues, CTA, and show notes. Live preview; export PDF/DOCX—no signup.',
   h1: 'Free Podcast Script Template',
   answerFirst:
     'A podcast script template outlines the cold open, intro, segments or interview beats, transitions, CTA, and outro so hosts stay on time and on message. Fill this planner in your browser, preview the rundown, and export PDF or DOCX—nothing is uploaded.',
@@ -407,7 +407,7 @@ export const podcastScript: ToolDefinition = {
   },
   relatedSlugs: ['real-estate-flyer-template', 'videography-contract', 'quote-estimate-generator'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-09',
 };
 
 export const realEstateFlyer: ToolDefinition = {

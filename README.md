@@ -163,18 +163,24 @@ PR / `main` CI: path-filtered parallel `build` + `test` jobs (npm cache, Astro/V
 
 Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR must refresh both files** (see `AGENTS.md`). Do not invent metrics.
 
+### Done (as of 2026-12-09)
+
+- **On-repo SEO/growth fixes (this change):** Added 11 missing `/images/tools/<slug>.svg` previews + fallback + Vitest/audit gate. Differentiated construction quote ownership onto `/tools/construction-estimate-template/` vs free service estimate on `/tools/quote-estimate-generator/` (titles/meta/H1/content/FAQ/links). CTR title/meta refresh on high-impression zero-click pages. GA4 `document_downloaded` once per successful PDF/DOCX export (mark as key event). Policy brief stay-current for Dec 2026 spam update. IndexNow / GSC Request indexing: post-deploy only. ads.txt / AdSense untouched.
+- See `docs/GROWTH-STATUS.md` for full Done / Remaining and GA4 key-event list.
+
+### Remaining (as of 2026-12-09)
+
+- Owner after merge/deploy: IndexNow + GSC **Request indexing** for changed URLs (especially quote-estimate, construction estimate, hubs, high-impression tools). Mark GA4 **`document_downloaded`** as a key event.
+- Out of repo (ops): Cloudflare WAF rules for scanner probes (`/.env`, `/wp-admin`, `.aws`) — not implemented in this PR.
+- Owner: decide restore vs keep-gone for receipt generator; supply LinkedIn/X/`PUBLIC_AUTHOR_BIO` when real.
+- Owner: watch December 2026 core **and spam** update dashboard before large follow-up content ships.
+- Off-page backlinks / directories unchanged.
+
 ### Done (as of 2026-12-06)
 
-- **SEO audit follow-ups (this change):** Shortened ~22 branded titles to ≤60 (homepage + tools/guides/hubs); construction title leads with **construction estimate generator**; pressure-washing title leads with **free pressure washing estimate**. Expanded `/studies/` intro (kept indexable—real study already linked). Fixed embed CSP: detach global CSP on `/tools/:slug/embed/*` and re-emit with `frame-ancestors *` (dual CSP was still blocking third-party iframes). Vitest for titles + `_headers`. IndexNow post-deploy only. ads.txt / AdSense untouched.
-- **Wedding videography cannibalization + tool LCP (earlier same day):** GSC still split wedding queries onto `/tools/videography-contract/`; kept both URLs (distinct templates—no 301) and made `/tools/wedding-videography-contract-template/` the clear owner. Tool LCP diagram eager/high. See `docs/GROWTH-STATUS.md`.
-- **GSC SEO + Google policy pack (merged 2026-12-04):** docuklin.com Workers Builds; construction cluster; thin tools; BreadcrumbList; hidden receipt generator; policy docs. See `docs/GROWTH-STATUS.md`.
-
-### Remaining (as of 2026-12-06)
-
-- Owner after merge/deploy + IndexNow: GSC **Request indexing** for homepage, `/tools/construction-estimate-template/`, `/tools/pressure-washing-estimate/`, `/studies/`, plus wedding/corporate URLs from earlier same-day work and any still-open 2026-12-04 priority URLs. Confirm live embed response has a **single** CSP with `frame-ancestors *`.
-- Owner: decide restore vs keep-gone for receipt generator; supply LinkedIn/X/`PUBLIC_AUTHOR_BIO` when real.
-- Owner: watch December 2026 core update dashboard before large follow-up content ships.
-- Off-page backlinks / directories unchanged.
+- **SEO audit follow-ups:** Shortened ~22 branded titles to ≤60; expanded `/studies/` intro; fixed embed CSP `frame-ancestors *`. See `docs/GROWTH-STATUS.md`.
+- **Wedding videography cannibalization + tool LCP:** wedding template owns wedding queries; tool LCP diagram eager/high.
+- **GSC SEO + Google policy pack (merged 2026-12-04):** construction cluster; hidden receipt generator; policy docs.
 
 ### Done (as of 2026-11-29)
 

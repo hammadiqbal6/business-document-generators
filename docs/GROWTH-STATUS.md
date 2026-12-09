@@ -4,13 +4,13 @@ Living tracker for Docuklin SEO and growth work. **Read this before planning gro
 
 Settled technical SEO policy (IndexNow wiring, jev-seo false alarms, title/schema rules) still lives under **SEO state** in `AGENTS.md`. This file holds current metrics and the work queue.
 
-Last updated: **2026-12-06**
+Last updated: **2026-12-09**
 
 ---
 
 ## Baseline metrics
 
-As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC** row from owner on **2026-11-25**; **indexing snapshot 2026-12-04** from owner URL Inspection export (`docs/docuklin-indexing.md`); **Search Analytics last 30 days (Nov 5–Dec 4 2026, owner task brief):** **2** clicks, **1,740** impressions, avg position **64.9** (mostly US).
+As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC** row from owner on **2026-11-25**; **indexing snapshot 2026-12-04** from owner URL Inspection export (`docs/docuklin-indexing.md`); **Search Analytics last 30 days (Nov 5–Dec 4 2026, owner task brief):** **2** clicks, **1,740** impressions, avg position **64.9** (mostly US). **GSC API pull 2026-12-09** (property `https://docuklin.com/`, Nov 5–Dec 7): top pages by impressions include `/tools/quote-estimate-generator/` (~465 imp, 1 click, pos ~65), `/tools/videography-contract/` (~272), `/tools/tattoo-consent-form-template/` (~164), `/hubs/contracts/` (~148); query **construction quote generator** still split (~35 imp on quote-estimate vs ~10 on construction template).
 
 | Source | Fact |
 |--------|------|
@@ -21,6 +21,7 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 | GSC (last 28 days → 2026-11-17) | **0** clicks, **486** impressions, avg position **58.9** |
 | GSC (last 3 months → ~2026-11-25, owner) | **1** click, **763** impressions, avg position **62.4**; top queries: estimate generator, estimate generator free, wedding videography contract, construction quote generator, free estimate, video production contract; top pages: `/tools/videography-contract/`, `/hubs/contracts/`, `/tools/quote-estimate-generator/` |
 | GSC (last 30 days → 2026-12-04, owner brief) | **2** clicks, **1,740** impressions, avg position **64.9** |
+| GSC API (Nov 5–Dec 7 2026, this PR) | Quote-estimate ~465 impressions / 1 click; construction quote generator still cannibalized toward quote-estimate before this fix |
 | Indexing (GSC URL Inspection of sitemap, 2026-12-04) | **72** Submitted and indexed / **74** sitemap URLs; **2** Discovered – currently not indexed: `/tools/simple-nda/`, `/guides/construction-estimate-that-wins-jobs/`; Breadcrumbs rich results PASS (0 errors) on 68 URLs |
 | GA4 (28 days) | **3** users (pre–geo consent grant outside EEA/UK/CH; Cloudflare page views include bots) |
 | Domain rating | Ahrefs-style DR **2** (owner-reported, earlier window) |
@@ -31,6 +32,13 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
+- **2026-12-09 — On-repo SEO/growth fixes (this PR):**
+  - **P0 tool preview images:** 11 missing `/images/tools/<slug>.svg` files added (trade presets, wedding/video production contracts, lien waiver, late-fee calculator). Tool pages + JSON-LD use `resolveToolPreviewImage()` with fallback to the flagship estimate SVG. Vitest `tests/tool-preview-images.test.ts` + audit step `scripts/audit/tool-preview-images.mjs`.
+  - **Construction quote cannibalization:** GSC showed “construction quote generator” mostly ranking `/tools/quote-estimate-generator/`. Differentiated in place (no new pages): construction title/H1/meta lead with **Construction Quote & Estimate**; quote-estimate title/meta/H1 stay on free service estimate / billing quote and explicitly defer construction; added catering/cleaning/construction trade section + billing-quote/payment-terms section + FAQ; `toolGuideMap` + KEYWORD-MAP + Vitest `quote-construction-cannibalization`.
+  - **CTR titles/meta:** refreshed high-impression zero-click tools/hubs/guides (videography, tattoo consent, painting, photography, podcast, freelance web, service agreement, catering, estimate/contracts hubs, invoice-payment-terms, etc.) within branded ≤60 rules.
+  - **GA4 key conversion:** after successful PDF/DOCX export, fire **`document_downloaded`** once (`tool_slug`, `export_format`) in addition to `tool_export_pdf` / `tool_export_docx`. **Owner: mark `document_downloaded` as a GA4 key event** (also useful: `tool_export_pdf`, `tool_export_docx`, `tool_convert_to_invoice`; keep `tool_opened` for funnel only).
+  - **Google policy stay-current (2026-12-09):** Search Status Dashboard lists **December 2026 spam update** (Information, dated Dec 8) + December 2026 core still Information; spam policies still Last updated **2026-11-23**; AdSense Program policies still **Aug 4, 2026**. Updated `docs/google-policy-brief.md` + `AGENTS.md`. Extended existing pages only (no thin/doorway farms). Did **not** change ads.txt or AdSense tag. IndexNow / GSC Request indexing: **post-deploy only**.
+  - **Out of repo (listed only):** Cloudflare WAF rules for scanner traffic on `/.env`, `/wp-admin`, `.aws` — ops, not code.
 - **2026-12-06 — SEO audit follow-ups (titles / studies / embed CSP):**
   - Shortened ~22 branded `<title>`s to ≤60 chars at the data/config source (homepage, hubs, tools, guides). Priority phrases kept first: **construction estimate generator**, **free pressure washing estimate**. Vitest `tests/page-titles-under-60.test.ts`.
   - `/studies/`: expanded useful intro (what studies are, citeable dated tables, what ships next) instead of noindex — a real study is already linked; hub stays in sitemap.
@@ -205,13 +213,15 @@ In-repo and confirmed off-repo completions.
 
 Prioritized open work. Owner-confirmed gaps preferred over guesses.
 
-0. **After merge/deploy of SEO audit follow-ups:** run IndexNow; GSC URL Inspection → **Request indexing** for `/`, `/tools/construction-estimate-template/`, `/tools/pressure-washing-estimate/`, `/studies/`, and other shortened title URLs; confirm live embed headers show one CSP with `frame-ancestors *` (no leftover `'self'`).
+0. **After merge/deploy of 2026-12-09 SEO/growth PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/quote-estimate-generator/`, `/tools/construction-estimate-template/`, `/hubs/estimates-invoices/`, `/hubs/contracts/`, and other title/content-changed tools (videography, tattoo consent, painting, photography, podcast, catering, freelance web, service agreement, etc.). In GA4 admin for `G-HR4DDMD97H`, mark **`document_downloaded`** as a key event (optionally also `tool_export_pdf` / `tool_export_docx`). Confirm Dec 2026 core **and spam** update status before large follow-ups.
+0w. **Out of repo (ops):** Cloudflare WAF / custom rules to drop or challenge scanner probes for `/.env`, `/wp-admin`, `.aws` (and similar) — not implemented in-repo.
+0x. **After merge/deploy of SEO audit follow-ups (if not done):** run IndexNow; GSC URL Inspection → **Request indexing** for `/`, `/tools/construction-estimate-template/`, `/tools/pressure-washing-estimate/`, `/studies/`, and other shortened title URLs; confirm live embed headers show one CSP with `frame-ancestors *` (no leftover `'self'`).
 0y. **After merge/deploy of wedding cannibalization + LCP PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/wedding-videography-contract-template/`, `/tools/videography-contract/`, `/guides/wedding-videography-contract/`, `/guides/videography-contract-clauses/`. Confirm Dec 2026 core update status before large follow-ups.
 0z. **After merge/deploy of 2026-12-04 GSC SEO PR (if not done):** IndexNow + GSC Request indexing for `/tools/simple-nda/` + `/guides/construction-estimate-that-wins-jobs/` and the Done (2026-12-04) URL list.
 0a. **Owner decision:** restore vs keep-gone for `/tools/receipt-generator/` (Publisher Policies risk).
 0b. **After merge/deploy of static ads.txt:** confirm AdSense “ads.txt not found” clears (allow crawler lag); keep Workers Builds `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882` for `adsbygoogle.js` (ads.txt no longer reads it).
 1. **After merge/deploy of the study pricing correction (+ #60 if not done):** run IndexNow (`npm run indexnow` / Workers Builds) — do not change the key; then GSC URL Inspection → Request indexing for `/studies/free-invoice-contract-tools-cost/` and `/studies/`. Re-check Xero after Nov 30 2026 promo end; Joist holiday promo may expire.
-1a. **After merge/deploy of growth SEO/analytics PR (if not done):** IndexNow + GSC for new/changed tool/guide URLs (handyman/pressure-washing/cleaning estimates, construction estimate, quote-estimate, videography, contractor invoice, ICA, videography clauses, WO vs PO). Mark suggested GA4 key events in GA4 admin.
+1a. **After merge/deploy of growth SEO/analytics PR (if not done):** IndexNow + GSC for new/changed tool/guide URLs (handyman/pressure-washing/cleaning estimates, construction estimate, quote-estimate, videography, contractor invoice, ICA, videography clauses, WO vs PO). Prefer marking **`document_downloaded`** (2026-12-09) as the primary key event; format-specific export events remain available.
 1b. **After merge/deploy of sitemap/SEO (#58) if not done:** IndexNow + GSC for `/tools/quote-estimate-generator/`; also `/tools/videography-contract/` and `/guides/wedding-videography-contract/` if not done after #57.
 1c. **After merge/deploy of earlier variant PR (if not done):** IndexNow + GSC Request indexing for new tools (`wedding-videography-contract-template`, `video-production-contract`, `landscaping-estimate`, `flooring-estimate`) and substantially thickened pages. Confirm cookies/privacy/terms stay noindex and out of sitemap; embeds/404 stay intentional noindex.
 2. **Owner must supply (when real profiles exist):** LinkedIn URL(s), X/Twitter profile URL + `PUBLIC_TWITTER_HANDLE`, optional longer `PUBLIC_AUTHOR_BIO`, optional brand `PUBLIC_ORG_SAME_AS`. Defaults already ship GitHub + Reddit; do not invent missing socials.

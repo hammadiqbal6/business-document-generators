@@ -18,6 +18,7 @@ import {
   howToJsonLd,
   toolPageGraphJsonLd,
 } from '../../lib/seo';
+import { resolveToolPreviewImage } from '../../lib/toolPreviewImage';
 
 export function getStaticPaths() {
   return allTools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -47,7 +48,7 @@ const jsonLd = [
   ...(howToLd ? [howToLd] : []),
 ];
 const related = getRelatedTools(tool);
-const previewImage = `/images/tools/${tool.slug}.svg`;
+const previewImage = resolveToolPreviewImage(tool.slug);
 const ogImagePath = `/og/tool-${tool.slug}.png`;
 
 /** Short answer-first lead (≤45 words) so the first form input stays above the mobile fold. */

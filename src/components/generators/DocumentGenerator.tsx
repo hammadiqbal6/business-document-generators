@@ -220,6 +220,8 @@ export default function DocumentGenerator({ tool, embed = false }: Props) {
       await exportPdf(`${tool.slug}.pdf`, blocks);
       setStatus('PDF downloaded.');
       trackEvent('tool_export_pdf', { tool_slug: tool.slug });
+      // One conversion signal per successful download (mark as GA4 key event).
+      trackEvent('document_downloaded', { tool_slug: tool.slug, export_format: 'pdf' });
     } catch (err) {
       console.error(err);
       setStatus('PDF export failed. Try again or use print.');
@@ -237,6 +239,7 @@ export default function DocumentGenerator({ tool, embed = false }: Props) {
       await exportDocx(`${tool.slug}.docx`, blocks);
       setStatus('DOCX downloaded.');
       trackEvent('tool_export_docx', { tool_slug: tool.slug });
+      trackEvent('document_downloaded', { tool_slug: tool.slug, export_format: 'docx' });
     } catch (err) {
       console.error(err);
       setStatus('DOCX export failed.');

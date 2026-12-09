@@ -80,6 +80,7 @@ export const toolToGuides: Record<string, string[]> = {
   'quote-estimate-generator': [
     'how-to-write-a-business-estimate',
     'how-to-price-a-job',
+    'invoice-payment-terms',
     'invoice-vs-estimate',
     'construction-estimate-that-wins-jobs',
     'work-order-vs-invoice-vs-estimate',

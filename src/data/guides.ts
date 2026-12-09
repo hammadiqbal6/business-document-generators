@@ -3434,11 +3434,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "invoice-payment-terms",
-    "title": "Invoice Payment Terms: Net 30, Net 15, EOM",
-    "metaDescription": "Net 30, Net 15, Net 14, EOM, and due on receipt explained for contractor invoices. How to write terms, set due dates, and keep payment records.",
+    "title": "Invoice Payment Terms: Net 30 Explained",
+    "metaDescription": "What Net 30, Net 15, EOM, and due on receipt mean on contractor invoices—plus how to write terms, set due dates, and keep payment records.",
     "answerFirst": "Invoice payment terms tell the client when money is due: Net 15, Net 30, EOM, or due on receipt. Put the same terms on the estimate and the invoice so AP isn't guessing. Pair late fees with counsel and state rules.",
     "publishedAt": "2026-11-19",
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-09",
     "relatedToolSlugs": [
       "contractor-invoice",
       "quote-estimate-generator",
@@ -3981,11 +3981,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "how-to-price-a-job",
-    "title": "How to Price a Job (Labor, Materials & Markup)",
+    "title": "How to Price a Job: Labor, Materials, Markup",
     "metaDescription": "Price a job with labor, materials, and markup you can defend. Illustrative examples plus free estimate templates. No invented market rates.",
     "answerFirst": "To price a job, estimate labor hours you can defend, add materials from supplier quotes, then apply markup that covers overhead and risk. Write the result as clear line items on an estimate or quote with a validity date. Label sample numbers as examples, not as industry-wide rates.",
     "publishedAt": "2026-11-22",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-09",
     "relatedToolSlugs": [
       "quote-estimate-generator",
       "construction-estimate-template",
@@ -4229,11 +4229,11 @@ export const guides: Guide[] =
   },
   {
     "slug": "service-agreement-vs-contract",
-    "title": "Service Agreement vs Contract: Key Differences",
+    "title": "Service Agreement vs Contract: What’s Different",
     "metaDescription": "Service agreement vs contract: how the labels differ, when each is used, and what still makes a deal binding. Free templates. Not legal advice.",
     "answerFirst": "A service agreement is a contract focused on ongoing or project services: scope, fees, and term. \"Contract\" is the broader legal label for a promise the law may enforce. The title on the PDF matters less than clear offer, acceptance, and consideration. This page isn't legal advice; have counsel review your documents.",
     "publishedAt": "2026-11-22",
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-09",
     "legalNote": "This article isn't legal advice. Whether a document binds you depends on wording and jurisdiction. Have a licensed attorney review agreements for your situation.",
     "relatedToolSlugs": [
       "service-agreement-template",

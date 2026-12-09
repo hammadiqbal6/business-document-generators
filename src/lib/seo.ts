@@ -1,5 +1,6 @@
 import { siteConfig } from '../config/site';
 import type { FaqItem, ToolDefinition } from '../data/tools/types';
+import { resolveToolPreviewImage } from './toolPreviewImage';
 
 export function absoluteUrl(path: string): string {
   const base = siteConfig.siteUrl.replace(/\/$/, '');
@@ -212,7 +213,7 @@ export function howToJsonLd(opts: {
 
 export function toolPageGraphJsonLd(tool: ToolDefinition, pageUrl: string) {
   const citations = tool.content.sources.map((s) => s.url);
-  const diagram = absoluteUrl(`/images/tools/${tool.slug}.svg`);
+  const diagram = absoluteUrl(resolveToolPreviewImage(tool.slug));
   // One WebApplication + one WebPage. Author/publisher are @id refs only —
   // Person/Organization nodes come from BaseLayout (avoid duplicate types).
   return {

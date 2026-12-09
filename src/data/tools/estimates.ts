@@ -15,12 +15,12 @@ export const constructionEstimate: ToolDefinition = {
     'contractor estimate form',
     'building estimate template PDF',
   ],
-  title: 'Construction Estimate Generator (Free Quote)',
+  title: 'Construction Quote & Estimate Generator',
   metaDescription:
-    'Free construction quote and estimate generator: scope, labor, materials, allowances, tax, deposit and validity. No signup—export PDF or Word.',
-  h1: 'Construction Estimate Generator (Free Quote)',
+    'Free construction quote generator for remodel bids: scope, labor, materials, allowances, tax, deposit, validity. Export PDF/Word—no signup.',
+  h1: 'Construction Quote & Estimate Generator',
   answerFirst:
-    'Use this free construction quote and estimate generator to price a remodel or bid with scope, labor and material lines, allowances, tax, deposit, and a validity date—no signup, no watermark. Preview live and export PDF or DOCX. For mixed non-construction services, use the general estimate generator instead.',
+    'This is Docuklin’s construction quote generator (and construction estimate generator) for remodel and multi-trade bids: scope, labor and material lines, allowances, tax, deposit, and a validity date—no signup, no watermark. Preview live and export PDF or DOCX. Mixed consulting or light service quotes belong on the free estimate generator, not here.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Construction Estimate',
@@ -154,7 +154,7 @@ export const constructionEstimate: ToolDefinition = {
       {
         question: 'Is this also a construction quote generator?',
         answer:
-          'Yes. Use this page when you need a construction quote or estimate with remodel-style allowances, labor/material lines, tax, and deposit. Label the PDF “Quote” or “Estimate” to match how you talk to the client. For a lighter service quote, use /tools/quote-estimate-generator/.',
+          'Yes—this is Docuklin’s primary construction quote generator URL (and construction estimate generator). Use it for remodel-style allowances, labor/material lines, tax, and deposit. Label the PDF “Quote” or “Estimate” to match how you talk to the client. For a lighter mixed-service quote without remodel fields, use /tools/quote-estimate-generator/.',
       },
     ],
     sources: estimateSources,
@@ -171,7 +171,7 @@ export const constructionEstimate: ToolDefinition = {
     'pressure-washing-estimate',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-09',
 };
 
 export const contractorInvoice: ToolDefinition = {
@@ -188,10 +188,10 @@ export const contractorInvoice: ToolDefinition = {
   ],
   title: 'Free Contractor Invoice Generator (PDF)',
   metaDescription:
-    'Create a contractor invoice with line items, tax, deposit and payment terms. Free PDF, no signup. Progress billing and lien waiver links.',
+    'Free contractor invoice generator: line items, tax, deposit, due date, and payment terms. Export PDF/Word with no signup—then mark paid when funds clear.',
   h1: 'Free Invoice Generator for Contractors',
   answerFirst:
-    'Create a free contractor invoice with no signup: invoice number, dates, client, line items, tax, amount due, and payment instructions. Preview it live and download PDF or DOCX in your browser—nothing is uploaded. Pair accepted estimates with this invoice, then send a receipt when payment clears.',
+    'Create a free contractor invoice with no signup: invoice number, dates, client, line items, tax, amount due, and payment instructions. Preview it live and download PDF or DOCX in your browser—nothing is uploaded. Pair accepted estimates with this invoice, then send a receipt when payment clears. Payment-term wording: /guides/invoice-payment-terms/.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Invoice',
@@ -326,7 +326,7 @@ export const contractorInvoice: ToolDefinition = {
     'work-order',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-09',
 };
 
 export const cleaningInvoice: ToolDefinition = {
@@ -472,10 +472,10 @@ export const cateringQuote: ToolDefinition = {
     'event catering quote',
     'per guest catering quote',
   ],
-  title: 'Catering Quote Template: Per-Guest Pricing (Free)',
+  title: 'Free Catering Quote Generator (Per Guest)',
   metaDescription:
-    'Catering quote with guest count, per-head menu packages, service fee, tax and deposit. Free PDF/Word generator with a sample quote.',
-  h1: 'Free Catering Quote Template Generator',
+    'Free catering quote generator: guest count, per-head packages, service fee, tax, and deposit. Sample quote included—export PDF/Word, no signup.',
+  h1: 'Free Catering Quote Generator',
   answerFirst:
     'A catering quote lists event date, guest count, menu, per-guest or package pricing, staff or delivery fees, service charge versus gratuity, tax, and deposit terms. Fill those fields here, preview live, and export PDF or DOCX in your browser. Deposit percents in the sample are a working pattern for that job, not an official rule.',
   applicationCategory: 'BusinessApplication',
@@ -600,7 +600,7 @@ export const cateringQuote: ToolDefinition = {
   },
   relatedSlugs: ['event-wedding-vendor-contract', 'quote-estimate-generator'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-09',
 };
 
 export const quoteEstimate: ToolDefinition = {
@@ -616,13 +616,14 @@ export const quoteEstimate: ToolDefinition = {
     'service estimate PDF',
     'free quote generator',
     'free instant quote',
+    'billing quote',
   ],
-  title: 'Free Estimate Generator: Quote Estimate PDF',
+  title: 'Free Estimate & Quote Generator (PDF)',
   metaDescription:
-    'Free estimate generator for quotes online: line items, tax, deposit, and expiry date. Quote estimate generator with PDF/Word export—no signup, no watermark.',
-  h1: 'Free Estimate Generator (Quote Estimate Maker)',
+    'Free estimate & quote generator: line items, tax, validity date, PDF/Word—no signup, no watermark. Service/billing quotes only; not remodel construction quotes.',
+  h1: 'Free Estimate & Quote Generator',
   answerFirst:
-    'Use this free estimate generator to make a general service quote or estimate in minutes with no signup and no watermark: parties, job description, line items, tax, total, and how long the price holds. For remodel construction quotes with allowances, use the construction quote generator instead. Preview live, then export PDF or Word.',
+    'Use this free estimate generator for general service quotes and billing quotes—consulting, cleaning, catering handoffs, IT, and mixed scopes—with no signup and no watermark: parties, job description, line items, tax, total, and how long the price holds. Remodel construction quotes with allowances belong on the construction quote generator. Preview live, then export PDF or Word.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Estimate',
@@ -713,13 +714,21 @@ export const quoteEstimate: ToolDefinition = {
         body: 'Painting interiors with prep, primer, and sq ft coats: /tools/painting-estimate/. Roof tear-off and shingles by the square: /tools/roofing-estimate/. Handyman punch lists: /tools/handyman-estimate/. Pressure washing by the sq ft or building face: /tools/pressure-washing-estimate/. Recurring house cleans before you invoice: /tools/cleaning-estimate/. Multi-trade remodel bids with allowances: /tools/construction-estimate-template/. Per-guest catering with service fee: /tools/catering-quote/. Stay on this page for mixed services, consulting, and light single-trade scopes that do not need those niche fields.',
       },
       {
+        heading: 'Catering, cleaning, and construction quote examples',
+        body: 'Catering: guest count × per-head package plus service fee belongs on /tools/catering-quote/ (see also /guides/catering-quotation-example/). On this general form you can sketch a simple flat event fee, but you will miss guest-count fields.\n\nCleaning: a one-time deep-clean quote can use rooms or hours here; recurring visit packages and add-ons fit better on /tools/cleaning-estimate/, then bill with /tools/cleaning-service-invoice/.\n\nConstruction: kitchen remodels, multi-trade scopes, allowances, and “construction quote generator” searches must use /tools/construction-estimate-template/—not this page. This URL stays the free service estimate / billing quote generator.',
+      },
+      {
+        heading: 'Billing quote wording and payment terms',
+        body: 'A billing quote is still a pre-work price: label the PDF Quote or Estimate, show the total, and say how the client accepts (reply, deposit, or signed acceptance). Put deposit percent or a flat deposit amount in Notes, plus when the balance is due after work starts.\n\nAfter acceptance, Convert to invoice and set invoice payment terms (due on receipt, Net 15, Net 30, or EOM) on /tools/contractor-invoice/. Plain-English term definitions: /guides/invoice-payment-terms/. Do not paste Net 30 onto the estimate unless you mean the invoice will use the same clock—clients confuse “price valid until” with “payment due.”',
+      },
+      {
         heading: 'Next step after acceptance: invoice, then receipt',
         body: 'When the client accepts, use Convert to invoice (or open /tools/contractor-invoice/) so line items match what they approved. After a deposit or final payment clears, mark the invoice paid and keep a payment receipt in the job file. Keep estimate number → invoice number → receipt notes in the same job folder.',
       },
     ],
     workedExample: {
       heading: 'Worked example: free instant quote (consulting)',
-      body: 'Sample estimate E-901 prices a half-day office network assessment at $450 plus four hours of configuration documentation at $95/hr for an $830 pre-tax total, valid 14 days. Change the label to Quote for a free instant quote PDF the client can approve by email. Hardware stays in Notes as “quoted separately after assessment.”\n\nKitchen remodels, multi-trade bids, and construction quote searches should use /tools/construction-estimate-template/ instead of stretching this consulting sample.\n\nAfter Taylor accepts, Convert to invoice carries the lines into /tools/contractor-invoice/; when the deposit clears, /guides/what-to-include-on-a-receipt/ confirms payment.',
+      body: 'Sample estimate E-901 prices a half-day office network assessment at $450 plus four hours of configuration documentation at $95/hr for an $830 pre-tax total, valid 14 days. Change the label to Quote for a free instant quote PDF the client can approve by email. Hardware stays in Notes as “quoted separately after assessment.”\n\nKitchen remodels, multi-trade bids, and construction quote searches should use /tools/construction-estimate-template/ instead of stretching this consulting sample.\n\nAfter Taylor accepts, Convert to invoice carries the lines into /tools/contractor-invoice/ with Net 15 (or whatever you agreed—see /guides/invoice-payment-terms/); when the deposit clears, /guides/what-to-include-on-a-receipt/ confirms payment.',
     },
     commonMistakes: [
       'No validity date',
@@ -774,6 +783,16 @@ export const quoteEstimate: ToolDefinition = {
         answer:
           'No. An estimate proposes price; it does not request payment. Issue a separate invoice after acceptance—use Convert to invoice on this page or /tools/contractor-invoice/, and keep the estimate number as a reference. See /guides/invoice-vs-estimate/.',
       },
+      {
+        question: 'Is this a construction quote generator?',
+        answer:
+          'No. This page is the free general estimate / service quote / billing quote generator. For a construction quote generator with remodel allowances, labor/material lines, and deposit math, use /tools/construction-estimate-template/.',
+      },
+      {
+        question: 'Where do payment terms like Net 30 go?',
+        answer:
+          'Put price validity on the estimate (valid-until date). Put Net 15 / Net 30 / due-on-receipt language on the invoice after acceptance. Definitions and examples: /guides/invoice-payment-terms/.',
+      },
     ],
     sources: estimateSources,
   },
@@ -790,7 +809,7 @@ export const quoteEstimate: ToolDefinition = {
     'catering-quote',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-09',
 };
 
 export const receiptGenerator: ToolDefinition = {
@@ -2077,10 +2096,10 @@ export const paintingEstimate: ToolDefinition = {
     'interior painting estimate',
     'painter estimate PDF',
   ],
-  title: 'Painting Estimate Template (Free Sq Ft Pricing)',
+  title: 'Free Painting Estimate Generator (PDF)',
   metaDescription:
-    'Painting estimate with prep, primer, coats, paint cost, labor and tax. Free PDF/Word template with a worked interior example.',
-  h1: 'Free Painting Estimate Template',
+    'Free painting estimate generator: prep, primer, coats, sq ft or rooms, materials, labor, and tax. Export PDF/Word—no signup.',
+  h1: 'Free Painting Estimate Generator',
   answerFirst:
     'A painting estimate lists prep, primer, finish coats, rooms or square footage, and materials so the client sees what is in the price. Build yours here with a live preview and PDF or DOCX export. Sample rates teach the math—swap in your labor and paint costs.',
   applicationCategory: 'BusinessApplication',
@@ -2206,7 +2225,7 @@ export const paintingEstimate: ToolDefinition = {
     'flooring-estimate',
   ],
   publishedAt: '2026-11-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-09',
 };
 
 /** Trade preset — landscaping / hardscape estimate (supports estimate cluster; long-tail). */

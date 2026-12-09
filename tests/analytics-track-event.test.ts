@@ -48,4 +48,17 @@ describe('trackEvent', () => {
       tool_slug: 'videography-contract',
     });
   });
+
+  it('accepts document_downloaded as the conversion key-event name', () => {
+    const gtag = vi.fn();
+    vi.stubGlobal('window', { gtag, dataLayer: [] });
+    trackEvent('document_downloaded', {
+      tool_slug: 'quote-estimate-generator',
+      export_format: 'pdf',
+    });
+    expect(gtag).toHaveBeenCalledWith('event', 'document_downloaded', {
+      tool_slug: 'quote-estimate-generator',
+      export_format: 'pdf',
+    });
+  });
 });

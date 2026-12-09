@@ -19,9 +19,9 @@ export const photographyContract: ToolDefinition = {
     'wedding photography contract',
     'portrait photography agreement',
   ],
-  title: 'Photography Contract Template (Free PDF)',
+  title: 'Free Photography Contract Template (PDF)',
   metaDescription:
-    'Photography contract with retainer, deliverables, usage rights and cancellation. Free PDF/Word generator for photographers.',
+    'Free photography contract template: retainer, deliverables, usage rights, and cancellation. Export PDF/Word—no signup. Not legal advice.',
   h1: 'Free Photography Contract Template',
   answerFirst:
     'A photography contract template sets the shoot date, location, fee, deliverables, turnaround, cancellation terms, and image usage rights between photographer and client. Customize the editable clauses below, preview the agreement, and export PDF or DOCX. Not legal advice—review with counsel before signing.',
@@ -173,7 +173,7 @@ export const photographyContract: ToolDefinition = {
   },
   relatedSlugs: ['videography-contract', 'event-wedding-vendor-contract', 'freelance-web-design-contract'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-09',
 };
 
 export const videographyContract: ToolDefinition = {
@@ -188,10 +188,10 @@ export const videographyContract: ToolDefinition = {
     'freelance videographer agreement',
     'corporate videography contract',
   ],
-  title: 'Corporate Videography Contract Template',
+  title: 'Free Corporate Videography Contract (PDF)',
   metaDescription:
-    'Corporate and commercial videography contract: shoot days, deliverables, deposit, licensing, revisions and cancellation. Free PDF/Word. Not legal advice.',
-  h1: 'Corporate & Commercial Videography Contract',
+    'Free corporate videography contract: shoot days, deliverables, deposit, licensing, revisions, cancellation. PDF/Word export. Not legal advice.',
+  h1: 'Free Corporate Videography Contract',
   answerFirst:
     'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Customize clauses here and export PDF or DOCX. Not legal advice—have counsel review before you rely on the PDF.',
   applicationCategory: 'BusinessApplication',
@@ -357,7 +357,7 @@ export const videographyContract: ToolDefinition = {
     'contractor-invoice',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-09',
 };
 
 /** Wedding-day preset of the videography contract fields — GSC: wedding videography / wedding videographer. */
@@ -711,9 +711,9 @@ export const freelanceWebContract: ToolDefinition = {
   category: 'contracts',
   primaryKeyword: 'freelance web design contract',
   secondaryKeywords: ['web design contract template', 'freelance contract template', 'website development agreement'],
-  title: 'Freelance Web Design Contract Template (Free)',
+  title: 'Free Web Design Contract Template (PDF)',
   metaDescription:
-    'Web design contract with scope, milestones, revisions, IP transfer and kill fee. Free PDF/Word generator.',
+    'Free web design contract: scope, milestones, revisions, IP transfer, and kill fee. Export PDF/Word—no signup. Not legal advice.',
   h1: 'Free Freelance Web Design Contract',
   answerFirst:
     'A freelance web design contract defines scope, milestones, payment schedule, revision limits, and when intellectual property transfers to the client. Use this editable template to draft terms, preview them, and export PDF or DOCX. Not legal advice.',
@@ -812,7 +812,7 @@ export const freelanceWebContract: ToolDefinition = {
   },
   relatedSlugs: ['independent-contractor-agreement', 'simple-nda', 'service-agreement-template'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-09',
 };
 
 export const eventVendorContract: ToolDefinition = {
@@ -1268,9 +1268,9 @@ export const serviceAgreementTemplate: ToolDefinition = {
     'service contract template',
     'business service agreement',
   ],
-  title: 'Service Agreement Template (Free, Word & PDF)',
+  title: 'Free Service Agreement Template (PDF)',
   metaDescription:
-    'Service agreement with parties, scope, fees, term, IP and termination. Free Word and PDF generator, not legal advice.',
+    'Free service agreement template: parties, scope, fees, term, IP, and termination. Export Word/PDF—no signup. Not legal advice.',
   h1: 'Free Service Agreement Template',
   answerFirst:
     'A service agreement template sets who is hiring whom, what services are included, how fees and invoices work, how long the term runs, and what happens if either party ends early. Fill the fields, edit clauses, and export PDF or DOCX in your browser. Not legal advice.',
@@ -1423,7 +1423,7 @@ export const serviceAgreementTemplate: ToolDefinition = {
     'quote-estimate-generator',
   ],
   publishedAt: '2026-11-13',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-09',
 };
 
 export const lienWaiverGenerator: ToolDefinition = {

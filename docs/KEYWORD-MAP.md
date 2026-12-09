@@ -3,7 +3,7 @@
 | URL | Primary keyword | Secondary cluster | Ahrefs evidence |
 |-----|---------------|-------------------|-----------------|
 | `/` | contractor freelancer document templates | free document templates, contractor PDF templates | sitewide; avoid head “invoice template” (KD 43) |
-| `/tools/construction-estimate-template/` | construction estimate generator | construction estimate template, construction quote generator, contractor estimate form, building estimate PDF | near page 1: construction estimate generator; GSC: construction quote generator |
+| `/tools/construction-estimate-template/` | construction estimate generator | **construction quote generator** (primary owner; GSC cannibalization with quote-estimate), construction estimate template, contractor estimate form, building estimate PDF | near page 1: construction estimate generator; GSC: construction quote generator — title leads with Construction Quote |
 | `/tools/contractor-invoice/` | contractor invoice | free invoice generator for contractors, construction invoice template, contractor invoice PDF | long-tail B2B |
 | `/tools/progress-invoice/` | progress invoice | progress billing invoice, progress invoice template, retainage invoice, construction progress invoice | long-tail B2B |
 | `/tools/photography-contract-template/` | photography contract template | wedding photography contract, photographer agreement | 1,100/mo, KD 6 |
@@ -21,7 +21,7 @@
 | `/tools/simple-nda/` | simple NDA | NDA template free, mutual NDA generator | long-tail |
 | `/tools/work-order/` | work order | work order template, service work order form | long-tail |
 | `/tools/receipt-generator/` | — **HIDDEN (gone/404)** | — | See `docs/hidden-pages.md` (Publisher Policies risk) |
-| `/tools/quote-estimate-generator/` | free estimate generator | estimate generator free, free instant quote, quote estimate generator, free quote generator, free estimate maker, free estimates online, billing quote; light construction quote → construction-estimate-template | long-tail; do not chase head “estimate generator free” alone |
+| `/tools/quote-estimate-generator/` | free estimate generator | estimate generator free, free instant quote, quote estimate generator, free quote generator, free estimate maker, free estimates online, **billing quote**; catering/cleaning examples on-page; construction quote → construction-estimate-template only | long-tail; do not chase head “estimate generator free”; do **not** rank for construction quote generator |
 | `/tools/independent-contractor-agreement/` | independent contractor agreement | independent contractor agreement contract, independent contractor agreement template, contractor agreement form | near page 1: independent contractor agreement contract |
 | `/tools/timesheet-template/` | timesheet template | timesheet generator, weekly timesheet PDF | long-tail |
 | `/tools/service-agreement-template/` | service agreement template | service contract template, business service agreement | long-tail |
