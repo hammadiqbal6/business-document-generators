@@ -6,6 +6,7 @@
 | `/tools/construction-estimate-template/` | construction estimate generator | **construction quote generator** (primary owner; GSC cannibalization with quote-estimate), construction estimate template, contractor estimate form, building estimate PDF | near page 1: construction estimate generator; GSC: construction quote generator — title leads with Construction Quote |
 | `/tools/contractor-invoice/` | contractor invoice | free invoice generator for contractors, construction invoice template, contractor invoice PDF | long-tail B2B |
 | `/tools/progress-invoice/` | progress invoice | progress billing invoice, progress invoice template, retainage invoice, construction progress invoice | long-tail B2B |
+| `/tools/deposit-invoice-template/` | deposit invoice template | deposit invoice, down payment invoice, proforma invoice template, how to invoice for a deposit | long-tail B2B |
 | `/tools/photography-contract-template/` | photography contract template | wedding photography contract, photographer agreement | 1,100/mo, KD 6 |
 | `/tools/videography-contract/` | videography contract | videographer contract template, video contract template | profession long-tail; wedding → wedding-videography-contract-template; commercial → video-production-contract |
 | `/tools/wedding-videography-contract-template/` | wedding videography contract template | contract for wedding videographer, wedding video agreement, wedding videographer contract | GSC: wedding videography / wedding videographer; guide keeps how-to primary |

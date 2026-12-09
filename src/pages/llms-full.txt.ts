@@ -69,6 +69,8 @@ export const GET: APIRoute = () => {
     `- How do you price a job (labor, materials, markup)? → ${origin}/guides/how-to-price-a-job/`,
     `- How do you invoice as a contractor (progress billing)? → ${origin}/guides/contractor-invoice-example/`,
     `- How do you create a progress invoice with retainage and balance to finish? → ${origin}/tools/progress-invoice/`,
+    `- How do you invoice for a deposit or create a proforma / down payment invoice? → ${origin}/tools/deposit-invoice-template/`,
+    `- Deposit invoice template (full total, deposit due now, balance later)? → ${origin}/tools/deposit-invoice-template/`,
     `- How do you write a work order? → ${origin}/guides/how-to-create-a-work-order/`,
     `- Work order vs invoice vs estimate? → ${origin}/guides/work-order-vs-invoice-vs-estimate/`,
     `- How do you write a photography contract? Who owns the photos? → ${origin}/guides/photography-contract-clauses/ (Copyright Office: protection when fixed; photographer generally the author unless work made for hire)`,

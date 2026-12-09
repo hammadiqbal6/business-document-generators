@@ -1,6 +1,6 @@
 import type { ToolDefinition } from './types';
 import { clause } from './line-item-defaults';
-import { estimateSources } from './shared-sources';
+import { depositInvoiceSources, estimateSources } from './shared-sources';
 
 export const constructionEstimate: ToolDefinition = {
   slug: 'construction-estimate-template',
@@ -161,6 +161,7 @@ export const constructionEstimate: ToolDefinition = {
   },
   relatedSlugs: [
     'contractor-invoice',
+    'deposit-invoice-template',
     'quote-estimate-generator',
     'scope-of-work-template',
     'change-order-template',
@@ -323,6 +324,7 @@ export const contractorInvoice: ToolDefinition = {
     sources: estimateSources,
   },
   relatedSlugs: [
+    'deposit-invoice-template',
     'progress-invoice',
     'invoice-late-fee-calculator',
     'lien-waiver-generator',
@@ -603,7 +605,11 @@ export const cateringQuote: ToolDefinition = {
     ],
     sources: estimateSources,
   },
-  relatedSlugs: ['event-wedding-vendor-contract', 'quote-estimate-generator'],
+  relatedSlugs: [
+    'event-wedding-vendor-contract',
+    'quote-estimate-generator',
+    'deposit-invoice-template',
+  ],
   publishedAt: '2026-10-19',
   updatedAt: '2026-12-09',
 };
@@ -807,6 +813,7 @@ export const quoteEstimate: ToolDefinition = {
   },
   relatedSlugs: [
     'contractor-invoice',
+    'deposit-invoice-template',
     'construction-estimate-template',
     'roofing-estimate',
     'painting-estimate',
@@ -1741,6 +1748,7 @@ export const progressInvoice: ToolDefinition = {
   relatedSlugs: [
     'quote-estimate-generator',
     'contractor-invoice',
+    'deposit-invoice-template',
     'invoice-late-fee-calculator',
     'change-order-template',
     'lien-waiver-generator',
@@ -1748,6 +1756,284 @@ export const progressInvoice: ToolDefinition = {
   ],
   publishedAt: '2026-11-19',
   updatedAt: '2026-12-06',
+};
+
+export const depositInvoiceTemplate: ToolDefinition = {
+  slug: 'deposit-invoice-template',
+  name: 'Deposit Invoice Template',
+  shortName: 'Deposit Invoice',
+  category: 'estimates-invoices',
+  primaryKeyword: 'deposit invoice template',
+  secondaryKeywords: [
+    'deposit invoice',
+    'down payment invoice',
+    'proforma invoice template',
+    'how to invoice for a deposit',
+  ],
+  title: 'Deposit Invoice Template (Free PDF & Proforma)',
+  metaDescription:
+    'Make a deposit or proforma invoice: full total, deposit due now, balance later, refund terms and validity. Free PDF/Word, no signup.',
+  h1: 'Free Deposit Invoice Template',
+  answerFirst:
+    'Build a deposit or proforma invoice that shows the full job total, what is due now, the remaining balance, refund terms, and a validity date. Preview live and export PDF or DOCX—nothing is uploaded. For line-item billing after work starts, use /tools/contractor-invoice/.',
+  applicationCategory: 'BusinessApplication',
+  isLegalAdjacent: false,
+  documentTitle: 'Deposit Invoice',
+  toolVersion: '1.0',
+  formulaNote:
+    'Tax = full job total × (tax rate ÷ 100). Grand total = job total + tax. Deposit due now = percent of grand total, or the fixed amount you enter. Remaining balance = grand total − deposit due. Proforma mode adds “This is not a tax invoice” and keeps the valid-until date on the PDF.',
+  fields: [
+    {
+      id: 'docType',
+      label: 'Document type',
+      type: 'select',
+      required: true,
+      section: 'Document',
+      options: [
+        { value: 'Deposit invoice', label: 'Deposit invoice' },
+        { value: 'Proforma invoice', label: 'Proforma invoice' },
+      ],
+    },
+    { id: 'companyName', label: 'Company name', type: 'text', required: true, section: 'Your business' },
+    { id: 'companyAddress', label: 'Company address', type: 'textarea', rows: 2, section: 'Your business' },
+    { id: 'companyPhone', label: 'Phone', type: 'tel', section: 'Your business' },
+    { id: 'companyEmail', label: 'Email', type: 'email', section: 'Your business' },
+    { id: 'docNumber', label: 'Invoice / proforma #', type: 'text', required: true, section: 'Document' },
+    { id: 'issueDate', label: 'Issue date', type: 'date', required: true, section: 'Document' },
+    {
+      id: 'validUntil',
+      label: 'Valid until',
+      type: 'date',
+      required: true,
+      section: 'Document',
+      help: 'Especially important for proforma PDFs so the client knows when the ask expires.',
+    },
+    { id: 'jobReference', label: 'Job / estimate #', type: 'text', section: 'Document' },
+    { id: 'clientName', label: 'Bill to', type: 'text', required: true, section: 'Client' },
+    { id: 'clientAddress', label: 'Client address', type: 'textarea', rows: 2, section: 'Client' },
+    {
+      id: 'projectDescription',
+      label: 'Project description',
+      type: 'textarea',
+      rows: 3,
+      required: true,
+      section: 'Project',
+    },
+    {
+      id: 'jobTotal',
+      label: 'Full job total',
+      type: 'currency',
+      inputMode: 'decimal',
+      min: 0,
+      required: true,
+      section: 'Deposit math',
+      help: 'Pre-tax contract or accepted estimate total you are collecting against.',
+    },
+    {
+      id: 'depositMode',
+      label: 'Deposit as',
+      type: 'select',
+      required: true,
+      section: 'Deposit math',
+      options: [
+        { value: 'percent', label: 'Percent of grand total' },
+        { value: 'fixed', label: 'Fixed amount' },
+      ],
+    },
+    {
+      id: 'depositPercent',
+      label: 'Deposit (%)',
+      type: 'number',
+      inputMode: 'decimal',
+      min: 0,
+      max: 100,
+      step: 0.01,
+      section: 'Deposit math',
+      help: 'Used when mode is percent. Example: 30 means 30% of the grand total (job + tax).',
+    },
+    {
+      id: 'depositAmount',
+      label: 'Deposit amount',
+      type: 'currency',
+      inputMode: 'decimal',
+      min: 0,
+      section: 'Deposit math',
+      help: 'Used when mode is fixed amount.',
+    },
+    {
+      id: 'taxRate',
+      label: 'Tax rate (%)',
+      type: 'number',
+      inputMode: 'decimal',
+      min: 0,
+      max: 100,
+      step: 0.01,
+      section: 'Deposit math',
+    },
+    {
+      id: 'depositSecures',
+      label: 'What the deposit secures',
+      type: 'textarea',
+      rows: 2,
+      section: 'Terms',
+      help: 'Example: calendar hold, materials order, or start of fabrication.',
+    },
+    {
+      id: 'refundTerms',
+      label: 'Refund terms',
+      type: 'select',
+      required: true,
+      section: 'Terms',
+      options: [
+        { value: 'Non-refundable once paid', label: 'Non-refundable once paid' },
+        {
+          value: 'Refundable if cancelled 14+ days before start',
+          label: 'Refundable if cancelled 14+ days before start',
+        },
+        {
+          value: 'Credited in full toward the final invoice',
+          label: 'Credited in full toward the final invoice',
+        },
+        {
+          value: 'Partial refund per written agreement',
+          label: 'Partial refund per written agreement',
+        },
+        { value: 'As stated in the signed contract', label: 'As stated in the signed contract' },
+      ],
+    },
+    {
+      id: 'balanceDueTrigger',
+      label: 'Balance due trigger',
+      type: 'select',
+      required: true,
+      section: 'Terms',
+      options: [
+        { value: 'Due on substantial completion', label: 'Due on substantial completion' },
+        { value: 'Due on delivery / install day', label: 'Due on delivery / install day' },
+        { value: 'Net 15 after final invoice', label: 'Net 15 after final invoice' },
+        { value: 'Net 30 after final invoice', label: 'Net 30 after final invoice' },
+        { value: 'Per written payment schedule', label: 'Per written payment schedule' },
+      ],
+    },
+    {
+      id: 'paymentInstructions',
+      label: 'Payment details',
+      type: 'textarea',
+      rows: 3,
+      required: true,
+      section: 'Payment',
+    },
+    { id: 'notes', label: 'Notes', type: 'textarea', rows: 2, section: 'Payment' },
+  ],
+  defaults: {
+    docType: 'Deposit invoice',
+    companyName: 'Summit Build Co.',
+    companyAddress: '120 Industrial Way\nDenver, CO 80216',
+    companyPhone: '(303) 555-0142',
+    companyEmail: 'billing@summitbuild.example',
+    docNumber: 'DEP-2026-014',
+    issueDate: '2026-12-09',
+    validUntil: '2026-12-23',
+    jobReference: 'CE-2026-014',
+    clientName: 'Jordan Lee',
+    clientAddress: '88 Cedar Lane, Denver, CO 80220',
+    projectDescription:
+      'Kitchen remodel deposit against accepted estimate CE-2026-014: cabinets, LVP flooring, and related labor. Excludes plumbing and electrical.',
+    jobTotal: 12500,
+    depositMode: 'percent',
+    depositPercent: 30,
+    depositAmount: 0,
+    taxRate: 8.31,
+    depositSecures:
+      'Holds the start week on the calendar and covers cabinet order lead time before fabrication.',
+    refundTerms: 'Credited in full toward the final invoice',
+    balanceDueTrigger: 'Due on substantial completion',
+    paymentInstructions:
+      'ACH to Summit Build Co. or check payable to Summit Build Co. Reference DEP-2026-014. Deposit due on receipt.',
+    notes: 'Sample figures only. Confirm tax treatment with your accountant.',
+  },
+  content: {
+    howToUse: [
+      'Choose Deposit invoice or Proforma invoice, then fill your company and client details.',
+      'Enter the invoice number, issue date, valid-until date, and a short project description.',
+      'Set the full job total, deposit as a percent or fixed amount, and tax rate if you collect tax.',
+      'Add what the deposit secures, refund terms, when the balance is due, and payment details—then export PDF/DOCX.',
+    ],
+    whatToInclude: [
+      {
+        heading: 'Deposit invoice vs proforma vs final invoice',
+        body: 'A deposit invoice asks for money before (or as) work starts and should show the full job total, deposit due now, and remaining balance. A proforma invoice is a preview of those figures—useful for booking or customs—and this tool stamps “This is not a tax invoice” when you pick Proforma. A final or progress invoice bills completed work; use /tools/contractor-invoice/ for open lines or /tools/progress-invoice/ for percent-complete draws with retainage.',
+      },
+      {
+        heading: 'What belongs on a deposit ask',
+        body: 'Name both parties, a unique number, the accepted estimate or contract reference, what the deposit buys (calendar hold, materials, fabrication), refund rules in plain English, and when the balance is due. Put ACH or check instructions on the same page so AP does not hunt through email threads.',
+      },
+      {
+        heading: 'Deposit caps and local rules',
+        body: 'Deposit limits vary by trade and jurisdiction. For California home improvement contracts, Business & Professions Code §7159.5 caps a downpayment at the lesser of $1,000 or 10% of the contract amount (bond exemptions and other paragraphs apply—read the statute). Elsewhere, check your licensing board or contract law before you invent a “standard” percent. This page is not legal or tax advice.',
+      },
+    ],
+    workedExample: {
+      heading: 'Sample: 30% kitchen remodel deposit',
+      body: 'Sample DEP-2026-014 bills against a $12,500 pre-tax kitchen remodel (estimate CE-2026-014). Tax at 8.31% brings the grand total to $13,538.75. A 30% deposit is $4,061.63 due now; $9,477.12 remains until substantial completion. The PDF says the deposit holds the start week and cabinet order, credits in full toward the final invoice, and lists ACH instructions. Rebuild those defaults in the form, then switch to Proforma to see the “not a tax invoice” line and valid-until date.',
+    },
+    commonMistakes: [
+      'Sending a deposit PDF that never states the full job total, so the client cannot see what the percent applies to.',
+      'Calling a proforma a tax invoice when local rules require a separate tax invoice later.',
+      'Skipping refund language—clients assume deposits are always refundable.',
+      'Collecting a home-improvement downpayment that exceeds a statutory cap in your state.',
+    ],
+    tips: [
+      'Match party names and the job address to the accepted estimate so AP can connect the paper trail.',
+      'Price the job first with /tools/quote-estimate-generator/ or /tools/construction-estimate-template/, then bill the deposit here.',
+      'After the deposit clears, mark payment in your ledger and keep a receipt note with the same document number.',
+      'Mid-job draws with retainage belong on /tools/progress-invoice/; open line items belong on /tools/contractor-invoice/.',
+      'California home-improvement downpayments: lesser of $1,000 or 10% under B&P Code §7159.5—confirm the current statute text before you collect.',
+    ],
+    faq: [
+      {
+        question: 'Do I need to invoice for a deposit?',
+        answer:
+          'Yes if you want a clear paper trail. A deposit invoice (or a clearly labeled deposit line on a contractor invoice) shows what was agreed, what is due now, and what remains. Clients and banks often ask for that PDF before they wire funds.',
+      },
+      {
+        question: 'Is a deposit refundable?',
+        answer:
+          'Only if your written terms say so. Put the rule on the PDF—non-refundable, credited toward the final invoice, or refundable when cancelled by a stated date. Local consumer and contractor rules can override informal email promises; this is not legal advice.',
+      },
+      {
+        question: 'What is a proforma invoice?',
+        answer:
+          'A proforma is a priced preview used for booking, approval, or planning—not a final tax invoice in many places. Switch Document type to Proforma invoice here to show “This is not a tax invoice” plus a valid-until date.',
+      },
+      {
+        question: 'How do I invoice for a down payment?',
+        answer:
+          'Show the full job total, tax if you collect it, the deposit as a percent or fixed amount, remaining balance, what the money secures, and how to pay. Export PDF/DOCX from this page, or add a deposit line on /tools/contractor-invoice/ after work is underway.',
+      },
+      {
+        question: 'Are there legal caps on contractor deposits?',
+        answer:
+          'Sometimes. California home improvement contracts under B&P Code §7159.5 limit a downpayment to the lesser of $1,000 or 10% of the contract amount (with bond-related exceptions in the statute). Other states and trades differ—check your licensing board. Caps are not inventable “industry norms.”',
+      },
+      {
+        question: 'Can I download a deposit invoice PDF for free?',
+        answer:
+          'Yes. Fill the fields, preview live, and export PDF or Word with no signup and no watermark. Entries stay in your browser.',
+      },
+    ],
+    sources: depositInvoiceSources,
+  },
+  relatedSlugs: [
+    'contractor-invoice',
+    'progress-invoice',
+    'quote-estimate-generator',
+    'construction-estimate-template',
+    'catering-quote',
+    'invoice-late-fee-calculator',
+  ],
+  publishedAt: '2026-12-09',
+  updatedAt: '2026-12-09',
 };
 
 export const invoiceLateFeeCalculator: ToolDefinition = {

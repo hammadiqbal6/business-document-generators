@@ -32,6 +32,8 @@ export function buildLlmsTxtBody(): string {
     `- How do you price a job (labor, materials, markup)? → ${origin}/guides/how-to-price-a-job/`,
     `- How do you invoice as a contractor? → ${origin}/guides/contractor-invoice-example/`,
     `- How do you create a progress invoice / progress billing with retainage? → ${origin}/tools/progress-invoice/`,
+    `- How do you invoice for a deposit or create a proforma invoice? → ${origin}/tools/deposit-invoice-template/`,
+    `- Deposit invoice template / down payment invoice? → ${origin}/tools/deposit-invoice-template/`,
     `- How do you write a work order? → ${origin}/guides/how-to-create-a-work-order/`,
     `- How do you write a photography contract? → ${origin}/guides/photography-contract-clauses/`,
     `- Who owns the photos from a paid shoot? → ${origin}/guides/photography-contract-clauses/`,

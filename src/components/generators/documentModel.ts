@@ -84,6 +84,41 @@ export function computeProgressBilling(values: Record<string, unknown>): {
   };
 }
 
+/** Deposit / proforma invoice math shared by preview/PDF and tests. */
+export function computeDepositInvoice(values: Record<string, unknown>): {
+  jobTotal: number;
+  taxRate: number;
+  tax: number;
+  grandTotal: number;
+  depositMode: string;
+  depositDue: number;
+  balanceRemaining: number;
+  isProforma: boolean;
+} {
+  const jobTotal = Number(values.jobTotal) || 0;
+  const taxRate = Number(values.taxRate) || 0;
+  const tax = roundCents(jobTotal * (taxRate / 100));
+  const grandTotal = roundCents(jobTotal + tax);
+  const depositMode = str(values.depositMode) || 'percent';
+  const depositDue =
+    depositMode === 'fixed'
+      ? Number(values.depositAmount) || 0
+      : roundCents(grandTotal * ((Number(values.depositPercent) || 0) / 100));
+  const balanceRemaining = Math.max(0, roundCents(grandTotal - depositDue));
+  const docType = str(values.docType) || 'Deposit invoice';
+  const isProforma = /proforma/i.test(docType);
+  return {
+    jobTotal,
+    taxRate,
+    tax,
+    grandTotal,
+    depositMode,
+    depositDue,
+    balanceRemaining,
+    isProforma,
+  };
+}
+
 /** Running contract total for change orders: original + prior COs + this CO impact. */
 export function computeChangeOrderRevisedTotal(
   originalAmount: number,
@@ -143,6 +178,8 @@ export function buildDocumentBlocks(
       return buildCommercialDoc(tool, values, blocks);
     case 'progress-invoice':
       return buildProgressInvoice(values, blocks);
+    case 'deposit-invoice-template':
+      return buildDepositInvoice(values, blocks);
     case 'purchase-order-template':
       return buildPurchaseOrder(values, blocks);
     case 'timesheet-template':
@@ -433,6 +470,102 @@ function buildProgressInvoice(values: Record<string, unknown>, blocks: DocBlock[
     blocks.push({
       type: 'paragraph',
       text: `Payment instructions: ${str(values.paymentInstructions)}`,
+    });
+  }
+  if (str(values.notes)) {
+    blocks.push({ type: 'paragraph', text: `Notes: ${str(values.notes)}` });
+  }
+  return blocks;
+}
+
+function buildDepositInvoice(values: Record<string, unknown>, blocks: DocBlock[]): DocBlock[] {
+  const billing = computeDepositInvoice(values);
+  const heading = billing.isProforma ? 'Proforma Invoice' : 'Deposit Invoice';
+  blocks[0] = { type: 'heading', text: heading };
+
+  if (billing.isProforma) {
+    blocks.push({
+      type: 'paragraph',
+      text: 'This is not a tax invoice. It states amounts for planning and booking only until you issue a tax invoice under your local rules.',
+    });
+  }
+
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: 'From', value: str(values.companyName) },
+      { label: 'Address', value: str(values.companyAddress) },
+      { label: 'Phone', value: str(values.companyPhone) },
+      { label: 'Email', value: str(values.companyEmail) },
+    ].filter((p) => p.value),
+  });
+
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: billing.isProforma ? 'Proforma #' : 'Invoice #', value: str(values.docNumber) },
+      { label: 'Issue date', value: str(values.issueDate) },
+      { label: 'Valid until', value: str(values.validUntil) },
+      { label: 'Job / estimate #', value: str(values.jobReference) },
+    ].filter((p) => p.value),
+  });
+
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: 'Bill to', value: str(values.clientName) },
+      { label: 'Address', value: str(values.clientAddress) },
+    ].filter((p) => p.value),
+  });
+
+  if (str(values.projectDescription)) {
+    blocks.push({ type: 'subheading', text: 'Project' });
+    blocks.push({ type: 'paragraph', text: str(values.projectDescription) });
+  }
+
+  const depositLabel =
+    billing.depositMode === 'fixed'
+      ? 'Deposit due now (fixed)'
+      : `Deposit due now (${str(values.depositPercent) || 0}%)`;
+
+  blocks.push({ type: 'subheading', text: 'Amounts' });
+  const amountTotals: NonNullable<DocBlock['totals']> = [
+    { label: 'Full job total', value: money(billing.jobTotal) },
+  ];
+  if (billing.taxRate) {
+    amountTotals.push({ label: `Tax (${billing.taxRate}%)`, value: money(billing.tax) });
+  }
+  amountTotals.push({ label: 'Grand total', value: money(billing.grandTotal) });
+  amountTotals.push({ label: depositLabel, value: money(billing.depositDue), emphasize: true });
+  amountTotals.push({
+    label: 'Remaining balance',
+    value: money(billing.balanceRemaining),
+    emphasize: true,
+  });
+  blocks.push({ type: 'totals', totals: amountTotals });
+
+  if (str(values.depositSecures)) {
+    blocks.push({
+      type: 'paragraph',
+      text: `What this deposit secures: ${str(values.depositSecures)}`,
+    });
+  }
+  if (str(values.refundTerms)) {
+    blocks.push({
+      type: 'paragraph',
+      text: `Refund terms: ${str(values.refundTerms)}`,
+    });
+  }
+  if (str(values.balanceDueTrigger)) {
+    blocks.push({
+      type: 'paragraph',
+      text: `Balance due: ${str(values.balanceDueTrigger)}`,
+    });
+  }
+  if (str(values.paymentInstructions)) {
+    blocks.push({
+      type: 'paragraph',
+      text: `Payment details: ${str(values.paymentInstructions)}`,
     });
   }
   if (str(values.notes)) {

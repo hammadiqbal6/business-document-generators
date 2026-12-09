@@ -23,6 +23,13 @@ export const toolToGuides: Record<string, string[]> = {
     'invoice-vs-estimate',
     'construction-estimate-that-wins-jobs',
   ],
+  'deposit-invoice-template': [
+    'invoice-payment-terms',
+    'contractor-invoice-example',
+    'invoice-vs-estimate',
+    'line-item-totals-explained',
+    'how-to-write-a-business-estimate',
+  ],
   'photography-contract-template': [
     'photography-contract-clauses',
     'freelance-payment-schedule-milestones',

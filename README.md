@@ -35,7 +35,9 @@ flowchart LR
 | Cleaning estimate | `/tools/cleaning-estimate/` |
 | Contractor invoice | `/tools/contractor-invoice/` |
 | Progress invoice | `/tools/progress-invoice/` |
+| Deposit / proforma invoice | `/tools/deposit-invoice-template/` |
 | Invoice late fee calculator | `/tools/invoice-late-fee-calculator/` |
+
 | Photography contract | `/tools/photography-contract-template/` |
 | Videography contract | `/tools/videography-contract/` |
 | Wedding videography contract | `/tools/wedding-videography-contract-template/` |
@@ -199,6 +201,7 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Done (as of 2026-11-25)
 
+- **Deposit / proforma invoice generator** (`/tools/deposit-invoice-template/`): full job total, deposit % or fixed amount, tax, refund terms, balance trigger, proforma “not a tax invoice” + valid-until; California B&P §7159.5 cited from leginfo; hub whichTable + KEYWORD-MAP + llms + Vitest (this PR).
 - **Author / sameAs (earlier PR):** defaults include GitHub + Reddit (`u/ihammadiqbal117`); About bio block strengthened from in-repo facts; env hooks for LinkedIn/X/`PUBLIC_AUTHOR_BIO` remain. Owner must still supply LinkedIn, X handle, longer bio when available.
 - **GSC-priority variants (this PR):** `/tools/wedding-videography-contract-template/`, `/tools/video-production-contract/`, `/tools/landscaping-estimate/`, `/tools/flooring-estimate/`; construction estimate quote-angle content (no title/H1 change); expanded near-page-1 guides; thicker hubs/home/methodology; forms/creative hub metas lengthened. Additive only—no redirects/merges.
 - **Embed backlink credit (this PR):** visible **Made with Docuklin** on embed pages + copy snippet → canonical tool URL, dofollow; README links https://docuklin.com and documents embed usage.

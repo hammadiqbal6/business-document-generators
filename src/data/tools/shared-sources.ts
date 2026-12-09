@@ -118,6 +118,13 @@ export const hudFairHousing: SourceRef = {
   usedFor: 'fair-housing rules landlords and agents must follow',
 };
 
+export const caBpc71595: SourceRef = {
+  label: 'California Business & Professions Code § 7159.5',
+  url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=7159.5.',
+  usedFor:
+    'California home improvement downpayment cap: lesser of $1,000 or 10% of the contract amount (whichever is less); caps elsewhere vary',
+};
+
 export const estimateSources: SourceRef[] = [
   sbaStayCompliant,
   sbaBreakEven,
@@ -125,6 +132,12 @@ export const estimateSources: SourceRef[] = [
   irsWhatRecords,
   irsHowLongRecords,
   sbaHome,
+];
+
+/** Deposit / proforma invoice tools: recordkeeping + CA home-improvement downpayment statute. */
+export const depositInvoiceSources: SourceRef[] = [
+  ...estimateSources,
+  caBpc71595,
 ];
 
 export const liiMechanicsLien: SourceRef = {
