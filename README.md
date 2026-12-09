@@ -21,7 +21,7 @@ flowchart LR
   Form --> DOCX
 ```
 
-## Tools (33)
+## Tools (34)
 
 | Tool | Path |
 |------|------|
@@ -55,6 +55,7 @@ flowchart LR
 | Independent contractor agreement | `/tools/independent-contractor-agreement/` |
 | Timesheet template | `/tools/timesheet-template/` |
 | Service agreement | `/tools/service-agreement-template/` |
+| Scope of work | `/tools/scope-of-work-template/` |
 | Purchase order | `/tools/purchase-order-template/` |
 | Change order | `/tools/change-order-template/` |
 | Lien waiver | `/tools/lien-waiver-generator/` |

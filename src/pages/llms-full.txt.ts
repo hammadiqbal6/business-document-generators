@@ -82,6 +82,8 @@ export const GET: APIRoute = () => {
     `- How do you create or calculate a timesheet? → ${origin}/tools/timesheet-template/`,
     `- What should a service agreement include? → ${origin}/guides/what-to-include-in-a-service-agreement/ (template: ${origin}/tools/service-agreement-template/)`,
     `- Service agreement vs contract? → ${origin}/guides/service-agreement-vs-contract/`,
+    `- What is a scope of work template for contractors / construction? → ${origin}/tools/scope-of-work-template/ (pair with estimate + change order; not legal advice)`,
+    `- Scope of work vs statement of work? Is a scope of work a contract? → ${origin}/tools/scope-of-work-template/`,
     `- Is a purchase order the same as a work order? → ${origin}/tools/purchase-order-template/ and ${origin}/guides/work-order-vs-invoice-vs-estimate/`,
     `- What is a construction change order? Change order vs work order? → ${origin}/guides/what-is-a-change-order/ and ${origin}/tools/change-order-template/`,
     `- What are invoice payment terms (Net 30, Net 15, EOM, due on receipt)? → ${origin}/guides/invoice-payment-terms/`,

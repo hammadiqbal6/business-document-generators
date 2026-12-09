@@ -104,6 +104,13 @@ export const toolToGuides: Record<string, string[]> = {
     'freelance-contract-what-to-include',
     'nda-basics-for-freelancers',
   ],
+  'scope-of-work-template': [
+    'construction-estimate-that-wins-jobs',
+    'what-is-a-change-order',
+    'what-to-include-in-a-service-agreement',
+    'service-agreement-vs-contract',
+    'work-order-vs-invoice-vs-estimate',
+  ],
   'purchase-order-template': [
     'work-order-vs-purchase-order-vs-invoice',
     'work-order-vs-invoice-vs-estimate',

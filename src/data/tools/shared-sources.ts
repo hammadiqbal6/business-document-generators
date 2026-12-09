@@ -140,6 +140,13 @@ export const cslbLienWaiverForms: SourceRef = {
     'example of a state that publishes prescribed progress/final and conditional/unconditional waiver forms; shows why state forms vary',
 };
 
+export const ftcCoolingOffRule: SourceRef = {
+  label: 'eCFR — 16 CFR Part 429 (Cooling-Off Rule for door-to-door sales)',
+  url: 'https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429',
+  usedFor:
+    'three-business-day cancellation rights that may apply to certain door-to-door / home solicitation sales—not every scope of work',
+};
+
 export const contractSources: SourceRef[] = [
   liiContract,
   irsIndependentContractor,
@@ -149,6 +156,15 @@ export const contractSources: SourceRef[] = [
   sbaLaunch,
   sbaStayCompliant,
   copyrightPhotographers,
+];
+
+/** Scope-of-work tools: contract basics + permits/compliance starting points + careful cooling-off note. */
+export const scopeOfWorkSources: SourceRef[] = [
+  liiContract,
+  sbaLaunch,
+  sbaStayCompliant,
+  ftcCoolingOffRule,
+  irsRecordkeeping,
 ];
 
 /** Lien waiver tools: mechanics-lien context + statutory-form example + recordkeeping. */

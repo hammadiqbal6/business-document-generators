@@ -25,6 +25,7 @@
 | `/tools/independent-contractor-agreement/` | independent contractor agreement | independent contractor agreement contract, independent contractor agreement template, contractor agreement form | near page 1: independent contractor agreement contract |
 | `/tools/timesheet-template/` | timesheet template | timesheet generator, weekly timesheet PDF | long-tail |
 | `/tools/service-agreement-template/` | service agreement template | service contract template, business service agreement | long-tail |
+| `/tools/scope-of-work-template/` | scope of work template | scope of work template for contractor, scope of work for construction, scope of work generator | long-tail; SOW checklist ≠ service-agreement retainers ≠ change-order deltas |
 | `/tools/purchase-order-template/` | purchase order template | purchase order form, PO template free | long-tail |
 | `/tools/change-order-template/` | change order template | construction change order template, change order form | long-tail |
 | `/tools/lien-waiver-generator/` | lien waiver generator | lien waiver template, conditional lien waiver, unconditional lien waiver, partial lien waiver, final lien waiver | long-tail |

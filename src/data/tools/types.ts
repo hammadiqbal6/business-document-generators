@@ -126,7 +126,7 @@ export const CATEGORY_META: Record<
     slug: 'contracts',
     name: 'Contracts & Agreements',
     description:
-      'Videography, wedding video, video production, photography, service agreement, freelance/web design, event/wedding vendor, independent contractor, simple NDA, and lien waiver templates — editable samples, not legal advice.',
+      'Videography, wedding video, video production, photography, scope of work, service agreement, freelance/web design, event/wedding vendor, independent contractor, simple NDA, and lien waiver templates — editable samples, not legal advice.',
   },
   forms: {
     slug: 'forms',

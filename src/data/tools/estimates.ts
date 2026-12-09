@@ -162,6 +162,7 @@ export const constructionEstimate: ToolDefinition = {
   relatedSlugs: [
     'contractor-invoice',
     'quote-estimate-generator',
+    'scope-of-work-template',
     'change-order-template',
     'roofing-estimate',
     'painting-estimate',
@@ -1097,6 +1098,7 @@ export const workOrder: ToolDefinition = {
     'contractor-invoice',
     'purchase-order-template',
     'change-order-template',
+    'scope-of-work-template',
   ],
   publishedAt: '2026-10-19',
   updatedAt: '2026-12-04',
@@ -1523,6 +1525,7 @@ export const changeOrderTemplate: ToolDefinition = {
     'progress-invoice',
     'work-order',
     'lien-waiver-generator',
+    'scope-of-work-template',
   ],
   publishedAt: '2026-11-13',
   updatedAt: '2026-11-22',

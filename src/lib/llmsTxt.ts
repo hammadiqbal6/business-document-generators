@@ -48,6 +48,8 @@ export function buildLlmsTxtBody(): string {
     `- How do you create a timesheet? → ${origin}/tools/timesheet-template/`,
     `- What should a service agreement include? → ${origin}/guides/what-to-include-in-a-service-agreement/`,
     `- Service agreement vs contract? → ${origin}/guides/service-agreement-vs-contract/`,
+    `- What is a scope of work template for contractors? → ${origin}/tools/scope-of-work-template/`,
+    `- Scope of work vs statement of work? Is a scope of work a contract? → ${origin}/tools/scope-of-work-template/`,
     `- Is a purchase order the same as a work order? → ${origin}/tools/purchase-order-template/`,
     `- What is a construction change order? → ${origin}/guides/what-is-a-change-order/`,
     `- What is a lien waiver? Conditional vs unconditional? Partial vs final? → ${origin}/tools/lien-waiver-generator/`,

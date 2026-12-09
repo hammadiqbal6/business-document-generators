@@ -1,6 +1,6 @@
 import type { ToolDefinition } from './types';
 import { clause } from './line-item-defaults';
-import { contractSources, lienWaiverSources } from './shared-sources';
+import { contractSources, lienWaiverSources, scopeOfWorkSources } from './shared-sources';
 
 const legalNotice =
   'This generator produces editable sample language for discussion. It is not legal advice, not a law-firm product, and not a substitute for an attorney licensed in your jurisdiction. Laws vary by location and situation.';
@@ -1256,6 +1256,7 @@ export const independentContractorAgreement: ToolDefinition = {
     sources: contractSources,
   },
   relatedSlugs: [
+    'scope-of-work-template',
     'freelance-web-design-contract',
     'simple-nda',
     'service-agreement-template',
@@ -1426,6 +1427,7 @@ export const serviceAgreementTemplate: ToolDefinition = {
     sources: contractSources,
   },
   relatedSlugs: [
+    'scope-of-work-template',
     'independent-contractor-agreement',
     'freelance-web-design-contract',
     'simple-nda',
@@ -1632,4 +1634,307 @@ export const lienWaiverGenerator: ToolDefinition = {
   ],
   publishedAt: '2026-11-19',
   updatedAt: '2026-12-06',
+};
+
+export const scopeOfWorkTemplate: ToolDefinition = {
+  slug: 'scope-of-work-template',
+  name: 'Scope of Work Template',
+  shortName: 'Scope of Work',
+  category: 'contracts',
+  primaryKeyword: 'scope of work template',
+  secondaryKeywords: [
+    'scope of work template for contractor',
+    'scope of work for construction',
+    'scope of work generator',
+  ],
+  title: 'Scope of Work Template for Contractors (Free)',
+  metaDescription:
+    'Build a scope of work for a job: included and excluded work, materials, access, allowances, schedule and payment stages. Free PDF/Word, no signup.',
+  h1: 'Free Scope of Work Template Generator',
+  answerFirst:
+    'A scope of work lists what a contractor will and will not do on a job—materials, access, allowances, schedule, and payment stages—so both sides share one checklist before signing. Fill the fields, preview, export PDF or Word. Not legal advice.',
+  applicationCategory: 'BusinessApplication',
+  isLegalAdjacent: true,
+  documentTitle: 'Scope of Work',
+  toolVersion: '1.0',
+  fields: [
+    { id: 'contractorName', label: 'Contractor / company', type: 'text', required: true, section: 'Parties' },
+    { id: 'contractorAddress', label: 'Contractor address', type: 'textarea', rows: 2, section: 'Parties' },
+    { id: 'customerName', label: 'Customer / owner', type: 'text', required: true, section: 'Parties' },
+    { id: 'projectAddress', label: 'Project address', type: 'textarea', rows: 2, required: true, section: 'Parties' },
+    { id: 'documentDate', label: 'Document date', type: 'date', required: true, section: 'Project' },
+    { id: 'jobNumber', label: 'Project / job #', type: 'text', section: 'Project' },
+    {
+      id: 'projectSummary',
+      label: 'Project summary',
+      type: 'textarea',
+      rows: 3,
+      required: true,
+      section: 'Project',
+      help: 'One short paragraph describing the job in plain language.',
+    },
+    { id: 'includedWork', label: 'Work included', type: 'clauses', section: 'Included work' },
+    { id: 'notIncluded', label: 'Work not included', type: 'clauses', section: 'Not included' },
+    {
+      id: 'materialsProvidedBy',
+      label: 'Who supplies materials',
+      type: 'select',
+      required: true,
+      section: 'Materials',
+      options: [
+        { value: 'Contractor supplies listed materials', label: 'Contractor supplies listed materials' },
+        { value: 'Customer supplies listed materials', label: 'Customer supplies listed materials' },
+        { value: 'Split — see materials notes', label: 'Split — see materials notes' },
+      ],
+    },
+    {
+      id: 'materialsNotes',
+      label: 'Materials list / notes',
+      type: 'textarea',
+      rows: 3,
+      section: 'Materials',
+      help: 'Brand, grade, color, or “owner-supplied fixture” lines belong here.',
+    },
+    { id: 'startDate', label: 'Planned start date', type: 'date', section: 'Site access & schedule' },
+    { id: 'duration', label: 'Estimated duration', type: 'text', placeholder: '8–10 working days', section: 'Site access & schedule' },
+    {
+      id: 'workingHours',
+      label: 'Working hours',
+      type: 'text',
+      placeholder: 'Mon–Fri 8:00 AM–5:00 PM',
+      section: 'Site access & schedule',
+    },
+    {
+      id: 'siteAccess',
+      label: 'Site access notes',
+      type: 'textarea',
+      rows: 2,
+      section: 'Site access & schedule',
+      help: 'Keys, codes, parking, pets, occupied home rules.',
+    },
+    {
+      id: 'allowances',
+      label: 'Allowances',
+      type: 'textarea',
+      rows: 3,
+      section: 'Allowances',
+      help: 'Dollar caps for selections still open (tile, fixtures). Label sample figures as examples.',
+    },
+    {
+      id: 'customerResponsibilities',
+      label: 'Customer responsibilities',
+      type: 'clauses',
+      section: 'Customer responsibilities',
+    },
+    {
+      id: 'permitsResponsibility',
+      label: 'Permits',
+      type: 'select',
+      required: true,
+      section: 'Permits & changes',
+      options: [
+        { value: 'Contractor pulls required permits', label: 'Contractor pulls required permits' },
+        { value: 'Customer obtains required permits', label: 'Customer obtains required permits' },
+        { value: 'No permit required for this scope', label: 'No permit required for this scope' },
+        { value: 'To be confirmed before start', label: 'To be confirmed before start' },
+      ],
+    },
+    {
+      id: 'changesRequireChangeOrder',
+      label: 'Changes require a signed written change order before extra work starts',
+      type: 'checkbox',
+      section: 'Permits & changes',
+      help: 'Keep mid-job upgrades on a change-order form (price + schedule) instead of a text thread.',
+    },
+    {
+      id: 'completionCriteria',
+      label: 'Completion criteria',
+      type: 'textarea',
+      rows: 3,
+      required: true,
+      section: 'Completion & payment',
+      help: 'What “done” looks like—punch list, clean-up, final walkthrough.',
+    },
+    {
+      id: 'lineItems',
+      label: 'Payment stages',
+      type: 'lineItems',
+      section: 'Completion & payment',
+      help: 'Use description for the stage name; quantity × rate for the stage amount (SAMPLE figures only).',
+    },
+    { id: 'contractorSigner', label: 'Contractor signer name', type: 'text', section: 'Signatures' },
+    { id: 'customerSigner', label: 'Customer signer name', type: 'text', section: 'Signatures' },
+  ],
+  defaults: {
+    contractorName: 'Summit Build Co.',
+    contractorAddress: '120 Industrial Way\nDenver, CO 80216',
+    customerName: 'Jordan Lee',
+    projectAddress: '88 Cedar Lane, Denver, CO 80220',
+    documentDate: '2026-12-09',
+    jobNumber: 'SOW-2026-088',
+    projectSummary:
+      'Hall bath remodel: demo existing tub/shower surround, install new alcove tub and tile surround, replace vanity and toilet, paint walls. Guest bath only; no master bath work.',
+    includedWork: [
+      clause(
+        'demo',
+        'Demo and haul-off',
+        'Remove existing tub, surround, vanity, and toilet. Haul debris to a licensed disposal site. Protect hallway floors with ram board during demo.',
+      ),
+      clause(
+        'plumbing-rough',
+        'Plumbing rough-in for tub and vanity',
+        'Re-use existing supply and drain locations unless a change order moves fixtures. Pressure-test before close-up.',
+      ),
+      clause(
+        'tile',
+        'Tub surround tile',
+        'Install owner-selected ceramic tile on three walls to 72 in above the tub deck, with cement board and waterproofing membrane. Include soap niche centered on the long wall.',
+      ),
+      clause(
+        'fixtures',
+        'Vanity, faucet, and toilet set',
+        'Install customer-supplied 36 in vanity, faucet, and elongated toilet. Include supply stops and braided lines. Caulk wet edges.',
+      ),
+      clause(
+        'paint',
+        'Paint walls and ceiling',
+        'Two coats latex on walls and ceiling after patching demo scars. Color per customer selection sample.',
+      ),
+    ],
+    notIncluded: [
+      clause(
+        'electrical',
+        'Electrical upgrades',
+        'No new circuits, GFCI swaps, or lighting changes. Fan replacement is out of scope unless added by change order.',
+      ),
+      clause(
+        'flooring',
+        'Flooring outside the bath',
+        'Hall and bedroom flooring repairs are excluded. Bath floor tile only as listed in materials notes.',
+      ),
+      clause(
+        'unknown',
+        'Concealed damage beyond allowance',
+        'Rot, mold remediation, or framing repairs beyond the substrate allowance require a written change order before repair starts.',
+      ),
+    ],
+    materialsProvidedBy: 'Split — see materials notes',
+    materialsNotes:
+      'SAMPLE materials list (illustrative, not a price quote): contractor supplies cement board, thinset, grout, waterproofing, and paint. Customer supplies tub, tile, vanity, faucet, and toilet. Unused owner materials remain customer property.',
+    startDate: '2026-12-15',
+    duration: '8–10 working days after start (SAMPLE)',
+    workingHours: 'Mon–Fri 8:00 AM–5:00 PM',
+    siteAccess:
+      'Customer provides garage keypad code and clears vanity cabinets before day one. Dog will be crated during work hours.',
+    allowances:
+      'SAMPLE allowances (illustrative only): $400 substrate / framing repair allowance after demo; $250 tile overage for waste and cuts. Selections above allowance are billed on a signed change order.',
+    customerResponsibilities: [
+      clause(
+        'selections',
+        'Finish selections',
+        'Provide final tile, paint, and fixture selections at least five business days before start so materials can arrive on site.',
+      ),
+      clause(
+        'clear-access',
+        'Clear access and utilities',
+        'Keep a path from the garage to the bath clear. Water and power stay on during work hours unless the crew asks for a shutoff.',
+      ),
+      clause(
+        'decisions',
+        'Same-day decisions',
+        'Name one decision-maker reachable by phone for site questions so crews are not idle waiting on texts.',
+      ),
+    ],
+    permitsResponsibility: 'Contractor pulls required permits',
+    changesRequireChangeOrder: true,
+    completionCriteria:
+      'Substantial completion when tub, vanity, and toilet function; tile grouted; walls painted; bath broom-clean; and a joint punch list is signed. Final payment follows punch-list close-out per the payment stages.',
+    lineItems: [
+      { description: 'Deposit on signing (SAMPLE)', quantity: 1, unit: 'ls', rate: 3500 },
+      { description: 'Progress draw after waterproofing inspection (SAMPLE)', quantity: 1, unit: 'ls', rate: 4200 },
+      { description: 'Final payment after punch list (SAMPLE)', quantity: 1, unit: 'ls', rate: 2800 },
+    ],
+    contractorSigner: 'A. Nguyen, Summit Build Co.',
+    customerSigner: 'Jordan Lee',
+  },
+  content: {
+    howToUse: [
+      'Name the contractor, customer, and project address, then summarize the job in one short paragraph.',
+      'Toggle included and excluded work clauses; edit materials, access, allowances, and permits.',
+      'Set payment stages as line items and keep the change-order checkbox on when extras need written approval.',
+      'Export PDF or DOCX for both parties to review—this is not legal advice.',
+    ],
+    whatToInclude: [
+      {
+        heading: 'What a contractor scope of work should spell out',
+        body: 'List parties and the job address, then what is in, what is out, who buys materials, how you reach the site, open allowances, customer duties, permits, how changes get approved, what “done” means, and how payment stages line up with the work. Vague phrases like “remodel bathroom as discussed” are how punch-list fights start.\n\nI keep exclusions next to inclusions on the same PDF so the owner cannot miss them. If a selection is still open, put a dollar allowance on it instead of hoping everyone remembers the showroom conversation.',
+      },
+      {
+        heading: 'Scope of work vs service agreement vs statement of work',
+        body: 'A scope of work (SOW) is the job checklist: tasks, boundaries, schedule cues, and often payment stages for that project. A service agreement usually covers the ongoing commercial relationship—term, fees, termination, IP—across visits or a retainer. “Statement of work” is the phrase many consulting and IT shops use for the same project checklist idea.\n\nOn a one-off remodel I want a signed SOW (or SOW exhibit) plus a contract or service agreement that carries the legal boilerplate. Use /tools/service-agreement-template/ when you are selling ongoing maintenance. Use this page when you need to pin down one construction or trade job before crews roll.',
+      },
+      {
+        heading: 'Pair the SOW with estimates and change orders',
+        body: 'Price the job on /tools/construction-estimate-template/ (or a trade estimate), then lock the accepted scope here so the estimate lines and the field checklist match. When the owner upgrades tile mid-job or demo exposes rotten framing past the allowance, stop and issue /tools/change-order-template/ before ordering extras. Crew direction for a single day still belongs on /tools/work-order/.',
+      },
+    ],
+    workedExample: {
+      heading: 'Worked example: hall bath remodel (SAMPLE figures)',
+      body: 'Summit Build drafts SOW-2026-088 for Jordan Lee’s hall bath: demo, tub surround tile, vanity/toilet set, and paint are in; electrical upgrades and hallway flooring are out. Materials are split—crew buys mud and paint; owner buys tub, tile, and fixtures. SAMPLE payment stages (illustrative only, not rate advice): $3,500 deposit, $4,200 after waterproofing inspection, $2,800 after punch list. A $400 substrate allowance and a signed-change-order rule sit in the PDF so concealed damage does not turn into a verbal freebie.',
+    },
+    commonMistakes: [
+      'Writing “complete bathroom remodel” with no exclusion list.',
+      'Leaving allowances blank when finishes are still being shopped.',
+      'Starting extras on a text OK instead of a signed change order.',
+      'Treating this educational template as attorney-reviewed counsel.',
+    ],
+    tips: [
+      legalNotice,
+      'Put SAMPLE or illustrative on example dollar amounts so nobody treats demo figures as a bid.',
+      'Link payment stages to visible milestones (inspection, punch list), not calendar vibes.',
+      'If door-to-door home solicitation rules might apply, read the FTC Cooling-Off Rule in Sources—many ordinary booked remodel jobs are outside that rule, but some sales meetings are not.',
+    ],
+    faq: [
+      {
+        question: 'Is a scope of work a contract?',
+        answer:
+          'A signed scope of work can be part of a binding deal when it shows offer, acceptance, and consideration under your local rules, especially if it is attached to or referenced by a contract. A SOW alone may be incomplete if payment, termination, or liability terms live elsewhere. Cornell LII’s contract overview is a starting point—not legal advice.',
+      },
+      {
+        question: 'What is the difference between a scope of work and a statement of work?',
+        answer:
+          'In the field they usually mean the same thing: a written description of project work, boundaries, and often milestones. “Statement of work” shows up more in consulting and IT; tradespeople often say “scope of work.” Pick clear inclusions and exclusions either way.',
+      },
+      {
+        question: 'What should a scope of work template for a contractor include?',
+        answer:
+          'Parties, project address, included and excluded work, materials responsibility, site access and schedule cues, allowances, customer duties, permits, change-order rules, completion criteria, and payment stages. Add signature lines so both sides acknowledge the checklist.',
+      },
+      {
+        question: 'How is a construction scope of work different from an estimate?',
+        answer:
+          'An estimate prices the job. A scope of work defines what that price covers. Many jobs need both: a construction estimate for dollars and a SOW (or SOW section inside the contract) for boundaries. When scope shifts, use a change order rather than rewriting history on the estimate.',
+      },
+      {
+        question: 'Do I still need a service agreement if I have a scope of work?',
+        answer:
+          'Often yes for the commercial terms—how invoices run, how either side ends the relationship, IP, and liability limits. The SOW can be an exhibit. Ongoing retainers may fit /tools/service-agreement-template/ better than a one-job SOW.',
+      },
+      {
+        question: 'Is this scope of work generator legal advice?',
+        answer:
+          'No. It produces editable sample language for discussion. It is not a law-firm product, not attorney-reviewed, and not a substitute for a licensed attorney or for required permit or consumer notices in your jurisdiction.',
+      },
+    ],
+    sources: scopeOfWorkSources,
+  },
+  relatedSlugs: [
+    'service-agreement-template',
+    'change-order-template',
+    'construction-estimate-template',
+    'independent-contractor-agreement',
+    'work-order',
+  ],
+  publishedAt: '2026-12-09',
+  updatedAt: '2026-12-09',
 };
