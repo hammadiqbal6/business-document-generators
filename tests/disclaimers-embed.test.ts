@@ -19,7 +19,7 @@ describe('YMYL disclaimers', () => {
       expect(toolDisclaimerBanner(tool)).toMatch(/not legal or tax advice/i);
       expect(toolTrustDisclaimer(tool)).toMatch(/not legal or tax advice/i);
     }
-    // Receipt generator is hidden (404) but source must keep the YMYL banner for restore.
+    // Receipt generator is hidden (301 → contractor-invoice) but source must keep the YMYL banner for restore.
     const receipt = getToolBySlugIncludingDisabled('receipt-generator')!;
     expect(isInvoiceOrReceiptTool(receipt)).toBe(true);
     expect(toolDisclaimerBanner(receipt)).toMatch(/not legal or tax advice/i);
@@ -54,6 +54,13 @@ describe('embed attribution', () => {
     expect(src).toMatch(/Made with <a href="\$\{pageUrl\}">/);
     expect(src).not.toMatch(/Made with <a[^>]*rel="nofollow"/);
     expect(src).toContain('Embed this tool');
+  });
+
+  it('does not put a crawlable HTML link to /embed/ on tool pages', () => {
+    const src = readFileSync(resolve('src/components/content/EmbedSnippet.astro'), 'utf8');
+    // Iframe URL may appear inside the textarea snippet string; no <a href=…/embed/>.
+    expect(src).not.toMatch(/<a\b[^>]*href=\{`?\$\{?[^}]*\}?\/tools\/\$\{tool\.slug\}\/embed\//);
+    expect(src).not.toMatch(/Open embeddable version/);
   });
 
   it('shows a visible Made with credit on the embed page (dofollow)', () => {

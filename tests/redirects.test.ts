@@ -16,6 +16,15 @@ describe('public/_redirects live-404 aliases', () => {
     );
   });
 
+  it('301s policy-hidden receipt-generator to contractor-invoice (keep gone)', () => {
+    expect(redirects).toMatch(
+      /\/tools\/receipt-generator\/\s+\/tools\/contractor-invoice\/\s+301\b/,
+    );
+    expect(redirects).toMatch(
+      /\/tools\/receipt-generator\/embed\/\s+\/tools\/contractor-invoice\/\s+301\b/,
+    );
+  });
+
   it('aliases privacy-policy to /privacy/', () => {
     expect(redirects).toMatch(/\/privacy-policy\/\s+\/privacy\/\s+301\b/);
   });

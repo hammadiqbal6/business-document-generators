@@ -4,7 +4,7 @@ Living tracker for Docuklin SEO and growth work. **Read this before planning gro
 
 Settled technical SEO policy (IndexNow wiring, jev-seo false alarms, title/schema rules) still lives under **SEO state** in `AGENTS.md`. This file holds current metrics and the work queue.
 
-Last updated: **2026-12-09**
+Last updated: **2026-12-14**
 
 ---
 
@@ -32,6 +32,11 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
+- **2026-12-14 — GSC Page indexing cleanup (this PR):**
+  - **Not found (404):** Owner keep-gone for `/tools/receipt-generator/` (Publisher Policies). Changed from soft 404 to **301 → `/tools/contractor-invoice/`** (closest legitimate invoice tool); same for `/embed/`. Still omitted from `allTools` / sitemap; no crawlable internal links. Documented in `docs/hidden-pages.md`, KEYWORD-MAP, seo-issues.
+  - **Page with redirect:** Confirmed GSC redirect rows are expected **http→https** and **www→apex** only. `/tools/videography-contract/` stays a live **200** (not consolidated). Hardened indexing audit: sitemap/canonical/`og:url` must be `https` + non-www + match `PUBLIC_SITE_URL` / siteDefaults. No in-repo http/www/canonical-to-redirect-source findings on built pages.
+  - **Excluded by noindex:** Verified embeds + `/cookies/` `/privacy/` `/terms/` stay out of sitemap (Astro filter + expected-path inventory). Removed crawlable “Open embeddable version” `<a href=…/embed/>` from tool pages (iframe URL remains in copy snippet only) so crawlable pages do not unnecessarily link embeds. Footer legal links kept.
+  - Google policy stay-current **2026-12-14:** spam policies still Last updated **2026-11-23**; AdSense Program policies **Aug 4, 2026**; Dec 2026 spam update shows completed duration on dashboard; Dec 2026 core still Information. Updated `docs/google-policy-brief.md` + `AGENTS.md`. ads.txt / AdSense / IndexNow untouched.
 - **2026-12-09 — Round 2 SEO brief (this PR):**
   - **Technical:** Article JSON-LD includes `image` (guide/study OG); guide “Generate this document” CTA text `#1a1a1a` on gold accent (≥4.5:1); meta descriptions trimmed/lengthened into **120–155**; generator shell uses `requestIdleCallback` hydrate (`DocumentGeneratorLazy`) to cut contractor-invoice blocking; P0 tool SVGs already done in Round 1 (skipped rework).
   - **GSC clusters:** Wedding C1 no-redirect — corporate videography callout + exact anchor “wedding videography contract”; contracts hub meta leads category not wedding; wedding tool answerFirst uses high-impression phrases once each. How-to-price retitled **How to Quote a Job**; cluster phrases on tattoo/podcast/flyer/photo/web; estimate vs quote + payment-terms / contractor-invoice / receipt / WO-PO / service-agreement / change-order question H2s.
@@ -213,7 +218,7 @@ In-repo and confirmed off-repo completions.
 | Intentional noindex | `/tools/<slug>/embed/` (one per tool) + `/404/` + `/cookies/` `/privacy/` `/terms/` — meta robots (+ `X-Robots-Tag` on embeds/404); **not** in sitemap |
 | Sitemap / indexable | Sitemap URLs on `https://docuklin.com…/` with trailing slash, self-canonical, `index,follow`, matching `og:url`; all tools (22 including late-fee calculator) included with `lastmod` |
 | Sitemap / indexable | All sitemap URLs on `https://docuklin.com…/` with trailing slash, self-canonical, `index,follow`, matching `og:url`; all tools included with `lastmod` (23 after roofing/painting presets) |
-| Redirects (final 200 only in sitemap/links) | `/tools/invoice[/]`, `/tools/invoice-generator[/]` → contractor invoice; `/tools/estimate-generator[/]`, `/tools/quote-generator[/]`, `/tools/estimate[/]` → quote-estimate-generator; `/tools/:slug/null[/]` → `/tools/:slug/`; `/privacy-policy[/]` → `/privacy/`; `/sitemap.xml` & `/sitemap_index.xml` → `/sitemap-index.xml`; `/authors[/]` → `/about/`; Worker trailing-slash 308 |
+| Redirects (final 200 only in sitemap/links) | `/tools/receipt-generator[/]` (+ `/embed/`) → contractor invoice (policy keep-gone); `/tools/invoice[/]`, `/tools/invoice-generator[/]` → contractor invoice; `/tools/estimate-generator[/]`, `/tools/quote-generator[/]`, `/tools/estimate[/]` → quote-estimate-generator; `/tools/:slug/null[/]` → `/tools/:slug/`; `/privacy-policy[/]` → `/privacy/`; `/sitemap.xml` & `/sitemap_index.xml` → `/sitemap-index.xml`; `/authors[/]` → `/about/`; Worker trailing-slash 308; Cloudflare www→apex + http→https |
 
 ---
 
@@ -228,7 +233,7 @@ Prioritized open work. Owner-confirmed gaps preferred over guesses.
 0x. **After merge/deploy of SEO audit follow-ups (if not done):** run IndexNow; GSC URL Inspection → **Request indexing** for `/`, `/tools/construction-estimate-template/`, `/tools/pressure-washing-estimate/`, `/studies/`, and other shortened title URLs; confirm live embed headers show one CSP with `frame-ancestors *` (no leftover `'self'`).
 0y. **After merge/deploy of wedding cannibalization + LCP PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/wedding-videography-contract-template/`, `/tools/videography-contract/`, `/guides/wedding-videography-contract/`, `/guides/videography-contract-clauses/`. Confirm Dec 2026 core update status before large follow-ups.
 0z. **After merge/deploy of 2026-12-04 GSC SEO PR (if not done):** IndexNow + GSC Request indexing for `/tools/simple-nda/` + `/guides/construction-estimate-that-wins-jobs/` and the Done (2026-12-04) URL list.
-0a. **Owner decision:** restore vs keep-gone for `/tools/receipt-generator/` (Publisher Policies risk).
+0a. **Owner decision (resolved 2026-12-14):** keep `/tools/receipt-generator/` gone; **301 → `/tools/contractor-invoice/`** (see Done). After deploy: GSC **Validate fix** on the Not found URL; **Validate fix** on expected http/www redirect rows if offered.
 0b. **After merge/deploy of static ads.txt:** confirm AdSense “ads.txt not found” clears (allow crawler lag); keep Workers Builds `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882` for `adsbygoogle.js` (ads.txt no longer reads it).
 1. **After merge/deploy of the study pricing correction (+ #60 if not done):** run IndexNow (`npm run indexnow` / Workers Builds) — do not change the key; then GSC URL Inspection → Request indexing for `/studies/free-invoice-contract-tools-cost/` and `/studies/`. Re-check Xero after Nov 30 2026 promo end; Joist holiday promo may expire.
 1a. **After merge/deploy of growth SEO/analytics PR (if not done):** IndexNow + GSC for new/changed tool/guide URLs (handyman/pressure-washing/cleaning estimates, construction estimate, quote-estimate, videography, contractor invoice, ICA, videography clauses, WO vs PO). Prefer marking **`document_downloaded`** (2026-12-09) as the primary key event; format-specific export events remain available.

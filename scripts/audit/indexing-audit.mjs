@@ -191,6 +191,19 @@ for (const file of htmlFiles) {
   else if (canonical !== expected) {
     fail(`${pagePath}: canonical ${canonical} !== self ${expected}`);
   }
+  for (const [label, url] of [
+    ['canonical', canonical],
+    ['og:url', ogUrl],
+  ]) {
+    if (!url) continue;
+    try {
+      const abs = new URL(url);
+      if (abs.protocol !== 'https:') fail(`${pagePath}: ${label} must be https (${url})`);
+      if (abs.hostname.startsWith('www.')) fail(`${pagePath}: ${label} must be non-www (${url})`);
+    } catch {
+      fail(`${pagePath}: ${label} is not an absolute URL (${url})`);
+    }
+  }
   if (ogUrl && ogUrl !== expected) {
     fail(`${pagePath}: og:url ${ogUrl} !== self ${expected}`);
   }
@@ -211,6 +224,8 @@ for (const { loc, lastmod } of sitemapEntries) {
     continue;
   }
   if (u.origin !== origin) fail(`sitemap loc wrong origin: ${loc}`);
+  if (u.protocol !== 'https:') fail(`sitemap loc must be https: ${loc}`);
+  if (u.hostname.startsWith('www.')) fail(`sitemap loc must be non-www: ${loc}`);
   if (!u.pathname.endsWith('/')) fail(`sitemap loc missing trailing slash: ${loc}`);
 
   const pathname = u.pathname;
