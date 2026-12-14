@@ -168,7 +168,8 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Done (as of 2026-12-14)
 
-- **GSC Page indexing cleanup (this PR):** `/tools/receipt-generator/` stays policy-hidden; **301 → `/tools/contractor-invoice/`** (owner keep-gone). Confirmed www/http “Page with redirect” rows are expected host/protocol redirects only; videography-contract remains a live 200. Embeds + cookies/privacy/terms stay out of sitemap; removed crawlable tool-page links to `/embed/`. Indexing audit rejects http/www canonicals/`og:url`/sitemap locs. Policy stay-current 2026-12-14 (no material AdSense/spam-policy date change). ads.txt / AdSense / IndexNow untouched.
+- **Directree listing claim (this PR):** sitewide `directree-verify` meta in shared Head; free Directree listing claim with **nofollow** / no reciprocal badge. See `docs/GROWTH-STATUS.md`.
+- **GSC Page indexing cleanup (merged #65):** `/tools/receipt-generator/` stays policy-hidden; **301 → `/tools/contractor-invoice/`** (owner keep-gone). Confirmed www/http “Page with redirect” rows are expected host/protocol redirects only; videography-contract remains a live 200. Embeds + cookies/privacy/terms stay out of sitemap; removed crawlable tool-page links to `/embed/`. Indexing audit rejects http/www canonicals/`og:url`/sitemap locs. Policy stay-current 2026-12-14 (no material AdSense/spam-policy date change). ads.txt / AdSense / IndexNow untouched.
 - See `docs/GROWTH-STATUS.md` for full Done / Remaining.
 
 ### Done (as of 2026-12-09)
