@@ -185,6 +185,9 @@ if (!/\/sitemap_index\.xml\s+\/sitemap-index\.xml\s+301\b/.test(redirects)) {
 if (!/\/tools\/invoice\/?\s+\/tools\/contractor-invoice\/\s+301\b/.test(redirects)) {
   fail('dist/_redirects missing `/tools/invoice/` → `/tools/contractor-invoice/` 301');
 }
+if (!/\/tools\/receipt-generator\/\s+\/tools\/contractor-invoice\/\s+301\b/.test(redirects)) {
+  fail('dist/_redirects missing `/tools/receipt-generator/` → `/tools/contractor-invoice/` 301');
+}
 if (!/\/privacy-policy\/?\s+\/privacy\/\s+301\b/.test(redirects)) {
   fail('dist/_redirects missing `/privacy-policy/` → `/privacy/` 301');
 }

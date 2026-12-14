@@ -21,7 +21,7 @@
 | `/tools/rental-lease-application/` | rental application form | lease application template, tenant application PDF | long-tail |
 | `/tools/simple-nda/` | simple NDA | NDA template free, mutual NDA generator | long-tail |
 | `/tools/work-order/` | work order | work order template, service work order form | long-tail |
-| `/tools/receipt-generator/` | — **HIDDEN (gone/404)** | — | See `docs/hidden-pages.md` (Publisher Policies risk) |
+| `/tools/receipt-generator/` | — **HIDDEN (gone + 301 → contractor-invoice)** | — | See `docs/hidden-pages.md` (Publisher Policies; owner keep-gone 2026-12-14) |
 | `/tools/quote-estimate-generator/` | free estimate generator | estimate generator free, free instant quote, quote estimate generator, free quote generator, free estimate maker, free estimates online, **billing quote**; catering/cleaning examples on-page; construction quote → construction-estimate-template only | long-tail; do not chase head “estimate generator free”; do **not** rank for construction quote generator |
 | `/tools/independent-contractor-agreement/` | independent contractor agreement | independent contractor agreement contract, independent contractor agreement template, contractor agreement form | near page 1: independent contractor agreement contract |
 | `/tools/timesheet-template/` | timesheet template | timesheet generator, weekly timesheet PDF | long-tail |

@@ -52,7 +52,7 @@ flowchart LR
 | Rental / lease application | `/tools/rental-lease-application/` |
 | Simple NDA | `/tools/simple-nda/` |
 | Work order | `/tools/work-order/` |
-| Receipt generator | **Hidden (404)** — see `docs/hidden-pages.md` |
+| Receipt generator | **Hidden (301 → `/tools/contractor-invoice/`)** — see `docs/hidden-pages.md` |
 | Quote / estimate | `/tools/quote-estimate-generator/` |
 | Independent contractor agreement | `/tools/independent-contractor-agreement/` |
 | Timesheet template | `/tools/timesheet-template/` |
@@ -166,21 +166,23 @@ PR / `main` CI: path-filtered parallel `build` + `test` jobs (npm cache, Astro/V
 
 Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR must refresh both files** (see `AGENTS.md`). Do not invent metrics.
 
+### Done (as of 2026-12-14)
+
+- **GSC Page indexing cleanup (this PR):** `/tools/receipt-generator/` stays policy-hidden; **301 → `/tools/contractor-invoice/`** (owner keep-gone). Confirmed www/http “Page with redirect” rows are expected host/protocol redirects only; videography-contract remains a live 200. Embeds + cookies/privacy/terms stay out of sitemap; removed crawlable tool-page links to `/embed/`. Indexing audit rejects http/www canonicals/`og:url`/sitemap locs. Policy stay-current 2026-12-14 (no material AdSense/spam-policy date change). ads.txt / AdSense / IndexNow untouched.
+- See `docs/GROWTH-STATUS.md` for full Done / Remaining.
+
 ### Done (as of 2026-12-09)
 
-- **Round 2 SEO brief (this PR):** Article JSON-LD `image`; guide CTA contrast ≥4.5:1; meta descriptions brought into 120–155; `requestIdleCallback` hydrate for generators (contractor-invoice TBT); GSC cluster on-page fixes (wedding C1 no-redirect, how-to-quote retitle, cluster phrases); visible user-question H2s; internal linking map + estimates hub intro; new tools `/tools/scope-of-work-template/` + `/tools/deposit-invoice-template/`; new guide `/guides/conditional-vs-unconditional-lien-waivers/`. P0 SVGs from Round 1. ads.txt / AdSense / IndexNow / CSP `_headers` untouched (CSP GA4 hosts noted as owner decision only).
-- **Conditional vs unconditional lien waivers guide:** supporting `/tools/lien-waiver-generator/`; KEYWORD-MAP + `toolGuideMap` + llms; Sources cite Cornell LII, California CSLB, Civil Code §§ 8120–8138, Arizona A.R.S. § 33-1008.
-- **Round 1 (same PR):** 11 missing tool preview SVGs + fallback; construction quote vs free estimate differentiation; CTR titles/metas; GA4 `document_downloaded`; policy brief stay-current for Dec 2026 spam update.
-- See `docs/GROWTH-STATUS.md` for full Done / Remaining and GA4 key-event list.
+- **Round 2 SEO brief:** Article JSON-LD `image`; guide CTA contrast; meta 120–155; idle hydrate; GSC clusters; SOW + deposit tools; lien-waiver guide. ads.txt / AdSense / IndexNow untouched.
+- See `docs/GROWTH-STATUS.md` for Round 1–2 detail.
 
-### Remaining (as of 2026-12-09)
+### Remaining (as of 2026-12-14)
 
-- **Later PR (core-update pacing):** Bid Proposal template + Payment Reminder Letter (brief tools 3–4). Dutch tattoo page, model release, DJ/cleaning/lawn contracts still owner-decision / deferred.
-- **Owner decision (not in this PR):** widen CSP `_headers` for additional GA4 hosts if console violations require it.
-- Owner after merge/deploy: IndexNow + GSC **Request indexing** for new/changed URLs (scope-of-work, deposit-invoice, lien-waiver guide, wedding tool, quote/construction, hubs). Mark GA4 **`document_downloaded`** as a key event.
-- Out of repo (ops): Cloudflare WAF rules for scanner probes (`/.env`, `/wp-admin`, `.aws`) — not implemented in this PR.
-- Owner: decide restore vs keep-gone for receipt generator; supply LinkedIn/X/`PUBLIC_AUTHOR_BIO` when real.
-- Owner: watch December 2026 core **and spam** update dashboard before large follow-up content ships.
+- After deploy of this GSC cleanup: **Validate fix** on `/tools/receipt-generator/` (expect 301 → contractor-invoice); optional Validate fix on http/www redirect rows. No IndexNow from the PR agent.
+- **Later PR (core-update pacing):** Bid Proposal template + Payment Reminder Letter. Dutch tattoo / model release / DJ/cleaning/lawn contracts still owner-decision / deferred.
+- **Owner decision:** widen CSP `_headers` for additional GA4 hosts if console violations require it.
+- Owner: supply LinkedIn/X/`PUBLIC_AUTHOR_BIO` when real; mark GA4 **`document_downloaded`** as a key event if not done.
+- Owner: watch December 2026 **core** update dashboard before large follow-up content ships.
 - Off-page backlinks / directories unchanged.
 
 ### Done (as of 2026-12-06)

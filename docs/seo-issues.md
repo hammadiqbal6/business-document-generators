@@ -45,7 +45,7 @@ Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per UR
 | Tool LCP/schema diagrams 404 | 11 tools referencing `/images/tools/<slug>.svg` without files | **2026-12-09:** added missing SVGs; `resolveToolPreviewImage` fallback; Vitest + `scripts/audit/tool-preview-images.mjs` |
 | Construction estimate guide “discovered not indexed” (owner GSC) | `/guides/construction-estimate-that-wins-jobs/` | Already in sitemap; bumped `updatedAt`; inbound from construction tool + hubs; post-deploy IndexNow + GSC Request indexing (owner) |
 | Simple NDA “unknown” (owner) | `/tools/simple-nda/` | Already in sitemap + contracts hub which-table; content expanded; post-deploy Request indexing |
-| Receipt generator removed from public catalog | `/tools/receipt-generator/` | **Hidden gone (404)** — see hidden-pages.md |
+| Receipt generator removed from public catalog | `/tools/receipt-generator/` | **Hidden gone + 301 → `/tools/contractor-invoice/`** (owner keep-gone 2026-12-14) — see hidden-pages.md |
 | Utility pages | cookies/privacy/terms | Intentional noindex; not in sitemap |
 
 ### 5. Structured data
@@ -62,7 +62,7 @@ Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per UR
 
 | Finding | Pages | Fix / status |
 |---------|-------|--------------|
-| Receipt generator (forgeable payment proofs) | `/tools/receipt-generator/` | **gone/404**; source retained; documented in hidden-pages.md |
+| Receipt generator (forgeable payment proofs) | `/tools/receipt-generator/` | **gone + 301 → contractor-invoice**; source retained; documented in hidden-pages.md |
 | Doctor’s notes / pay stubs / IDs / diplomas | — | None found in repo |
 
 ### 7. AI search readiness

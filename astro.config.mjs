@@ -16,9 +16,16 @@ export default defineConfig({
     react(),
     sitemap({
       // Embeds + legal utility pages are noindex (cookies/privacy/terms).
-      filter: (page) =>
-        !page.includes('/embed/') &&
-        !/\/(cookies|privacy|terms)\/?$/.test(new URL(page).pathname),
+      // Policy-hidden tools are not built, but exclude their paths defensively.
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        if (page.includes('/embed/')) return false;
+        if (/\/(cookies|privacy|terms)\/?$/.test(pathname)) return false;
+        if (pathname === '/tools/receipt-generator/' || pathname === '/tools/receipt-generator') {
+          return false;
+        }
+        return true;
+      },
       serialize(item) {
         // Prefer real content dates; omit lastmod when we have no reliable source.
         try {

@@ -31,10 +31,12 @@ const snippet = `<iframe src="${embedUrl}" title="${tool.name}" width="100%" hei
     data-embed-code
   >{snippet}</textarea>
   <div class="embed-share__actions">
+    {/*
+      No crawlable <a href="…/embed/"> — embed routes are intentional noindex.
+      Discovering them from every tool page inflated GSC “Excluded by noindex”.
+      The iframe URL lives only in the copyable snippet (textarea).
+    */}
     <button type="button" class="btn btn--primary" data-embed-copy>Copy embed code</button>
-    <a class="btn" href={`/tools/${tool.slug}/embed/`} target="_blank" rel="noopener">
-      Open embeddable version
-    </a>
   </div>
   <p class="embed-share__status" data-embed-status aria-live="polite"></p>
 </section>
