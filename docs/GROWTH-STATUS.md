@@ -4,7 +4,7 @@ Living tracker for Docuklin SEO and growth work. **Read this before planning gro
 
 Settled technical SEO policy (IndexNow wiring, jev-seo false alarms, title/schema rules) still lives under **SEO state** in `AGENTS.md`. This file holds current metrics and the work queue.
 
-Last updated: **2026-12-14**
+Last updated: **2026-12-14** (Directree verify meta)
 
 ---
 
@@ -32,7 +32,8 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
-- **2026-12-14 — GSC Page indexing cleanup (this PR):**
+- **2026-12-14 — Directree listing claim:** sitewide `<meta name="directree-verify" content="directree-verify=4e4ff09a9a1ee5f9a1e3a585ab332e84">` in `Head.astro` to claim the free [directree.io](https://directree.io/) listing (**nofollow**; no reciprocal badge on Docuklin).
+- **2026-12-14 — GSC Page indexing cleanup (merged #65):**
   - **Not found (404):** Owner keep-gone for `/tools/receipt-generator/` (Publisher Policies). Changed from soft 404 to **301 → `/tools/contractor-invoice/`** (closest legitimate invoice tool); same for `/embed/`. Still omitted from `allTools` / sitemap; no crawlable internal links. Documented in `docs/hidden-pages.md`, KEYWORD-MAP, seo-issues.
   - **Page with redirect:** Confirmed GSC redirect rows are expected **http→https** and **www→apex** only. `/tools/videography-contract/` stays a live **200** (not consolidated). Hardened indexing audit: sitemap/canonical/`og:url` must be `https` + non-www + match `PUBLIC_SITE_URL` / siteDefaults. No in-repo http/www/canonical-to-redirect-source findings on built pages.
   - **Excluded by noindex:** Verified embeds + `/cookies/` `/privacy/` `/terms/` stay out of sitemap (Astro filter + expected-path inventory). Removed crawlable “Open embeddable version” `<a href=…/embed/>` from tool pages (iframe URL remains in copy snippet only) so crawlable pages do not unnecessarily link embeds. Footer legal links kept.
