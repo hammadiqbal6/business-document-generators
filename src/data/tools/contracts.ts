@@ -198,7 +198,7 @@ export const videographyContract: ToolDefinition = {
     'Free corporate videography contract: shoot days, deliverables, deposit, licensing, revisions, cancellation. PDF/Word export. Not legal advice.',
   h1: 'Free Corporate Videography Contract',
   answerFirst:
-    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Ceremony-day coverage belongs on the wedding-day template linked below. For brand milestone films, use the video production contract. Not legal advice.',
+    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Ceremony-day couple coverage belongs on the dedicated template linked below—not on this page. For brand milestone films, use the video production contract. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Videography Services Agreement',
@@ -255,8 +255,8 @@ export const videographyContract: ToolDefinition = {
     ],
     whatToInclude: [
       {
-        heading: 'Filming a wedding?',
-        body: 'Use the wedding videography contract at /tools/wedding-videography-contract-template/ for ceremony-to-reception coverage, highlight length, speech cutdowns, and rain plans. Keep this page for corporate and commercial brand films. Milestone-heavy productions with channel licenses: /tools/video-production-contract/ (video production contract).',
+        heading: 'Need a wedding contract? Use our Wedding Videography Contract Template →',
+        body: 'Ceremony-to-reception coverage, highlight length, speech cutdowns, and rain plans belong on /tools/wedding-videography-contract-template/—not on this corporate page. Keep this URL for brand films, commercials, and mixed commercial video. Milestone-heavy productions with channel licenses: /tools/video-production-contract/. Couples’ how-to: /guides/wedding-videography-contract/.',
       },
       {
         heading: 'What to include in a corporate videography contract',
@@ -543,7 +543,7 @@ export const weddingVideographyContract: ToolDefinition = {
     'event-wedding-vendor-contract',
   ],
   publishedAt: '2026-11-25',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-18',
 };
 
 /** Commercial / brand video preset — GSC: video production contract. */
@@ -957,7 +957,7 @@ export const simpleNda: ToolDefinition = {
   category: 'contracts',
   primaryKeyword: 'simple NDA',
   secondaryKeywords: ['NDA template free', 'non disclosure agreement template', 'mutual NDA generator'],
-  title: 'Simple NDA Template: Free Mutual or One-Way',
+  title: 'Simple NDA: Free 1-Page Mutual or One-Way',
   metaDescription:
     'Free simple NDA template: mutual or one-way, definitions, exclusions, term and return rules. PDF/Word. Not legal advice—laws vary by jurisdiction.',
   h1: 'Simple NDA (Non-Disclosure Agreement) Generator',
@@ -1088,7 +1088,7 @@ export const simpleNda: ToolDefinition = {
     'video-production-contract',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-18',
 };
 
 export const independentContractorAgreement: ToolDefinition = {

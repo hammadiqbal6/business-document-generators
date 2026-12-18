@@ -7,6 +7,14 @@
  * Defaults match the live Docuklin production site.
  */
 
+/**
+ * Hard gate for AdSense script + fixed ad slots.
+ * Keep false until Google AdSense approval — even if Workers Builds still has
+ * PUBLIC_ADS_ENABLED=true from earlier setup. Flip to true only after approval,
+ * then also set PUBLIC_ADS_ENABLED=true and a publisher ID at build time.
+ */
+export const ADSENSE_APPROVED = false;
+
 /** Canonical origin (no trailing slash). */
 export const DEFAULT_SITE_URL = 'https://docuklin.com';
 

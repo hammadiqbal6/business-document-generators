@@ -49,12 +49,13 @@ describe('branded page titles ≤60 chars', () => {
     const construction = allTools.find((t) => t.slug === 'construction-estimate-template')!;
     const pressure = allTools.find((t) => t.slug === 'pressure-washing-estimate')!;
     const quote = allTools.find((t) => t.slug === 'quote-estimate-generator')!;
-    // Own construction quote + estimate; do not lead with the general free-estimate phrase.
-    expect(construction.title.toLowerCase().startsWith('construction quote')).toBe(true);
-    expect(construction.title.toLowerCase()).toContain('estimate');
+    // Own construction estimate + quote; do not lead with the general free-estimate phrase.
+    expect(construction.title.toLowerCase().startsWith('construction estimate')).toBe(true);
+    expect(construction.title.toLowerCase()).toContain('quote');
     expect(quote.title.toLowerCase().startsWith('free estimate')).toBe(true);
     expect(quote.title.toLowerCase()).not.toContain('construction');
-    expect(pressure.title.toLowerCase().startsWith('free pressure washing estimate')).toBe(true);
+    expect(pressure.title.toLowerCase()).toContain('pressure washing estimate');
+    expect(pressure.title.toLowerCase()).toContain('quote');
     expect(construction.primaryKeyword).toBe('construction estimate generator');
     expect(pressure.primaryKeyword).toBe('free pressure washing estimate');
     expect(buildPageTitle(construction.title).length).toBeLessThanOrEqual(60);

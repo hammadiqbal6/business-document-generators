@@ -36,11 +36,12 @@ import {
   DEFAULT_SISTER_NAME_PAYMENT_FEES,
   DEFAULT_SISTER_NAME_PET,
   DEFAULT_THEME_COLOR,
+  ADSENSE_APPROVED,
   applyBrandTemplate,
   parseList,
 } from './siteDefaults.mjs';
 
-export { DEFAULT_SITE_URL, applyBrandTemplate, parseList };
+export { DEFAULT_SITE_URL, ADSENSE_APPROVED, applyBrandTemplate, parseList };
 export type { DirectoryBadgeConfig } from './directoryBadges';
 export {
   FAZIER_DIRECTORY_BADGE,
@@ -94,8 +95,14 @@ export const siteConfig = {
   twitterHandle: env.PUBLIC_TWITTER_HANDLE || '',
   /** Google AdSense publisher ID, e.g. ca-pub-XXXXXXXXXXXXXXXX. Leave empty to disable ads. */
   adsensePublisherId: env.PUBLIC_ADSENSE_PUBLISHER_ID || '',
-  /** Set true only after AdSense approval and publisher ID is set. */
-  adsEnabled: (env.PUBLIC_ADS_ENABLED || 'false') === 'true',
+  /**
+   * AdSense script + fixed slots. Requires ADSENSE_APPROVED (siteDefaults) AND
+   * PUBLIC_ADS_ENABLED=true AND a publisher ID. Defaults off until approval.
+   */
+  adsEnabled:
+    ADSENSE_APPROVED &&
+    (env.PUBLIC_ADS_ENABLED || 'false') === 'true' &&
+    Boolean((env.PUBLIC_ADSENSE_PUBLISHER_ID || '').trim()),
   /** Enable Auto ads (documented in docs/ADSENSE.md). Requires adsEnabled. */
   adsenseAutoAds: (env.PUBLIC_ADSENSE_AUTO_ADS || 'false') === 'true',
   /**

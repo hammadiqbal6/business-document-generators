@@ -45,6 +45,12 @@ describe('site origin', () => {
       tool: expect.any(String),
     });
   });
+
+  it('keeps AdSense disabled until ADSENSE_APPROVED is flipped on', async () => {
+    const { ADSENSE_APPROVED } = await import('../src/config/siteDefaults.mjs');
+    expect(ADSENSE_APPROVED).toBe(false);
+    expect(siteConfig.adsEnabled).toBe(false);
+  });
 });
 
 
