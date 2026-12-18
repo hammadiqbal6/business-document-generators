@@ -13,7 +13,7 @@ Standing instructions for agents. Read **[`docs/GROWTH-STATUS.md`](docs/GROWTH-S
 1. Open the “How to stay current” URLs in **`docs/google-policy-brief.md` §8** (Search Status Dashboard, Search docs changelog, spam policies, AdSense + Publisher Policies).
 2. If anything is **newer than the brief’s research date**, update `docs/google-policy-brief.md` and this file in the **same PR**, citing URL + date. Live sources win over the brief.
 3. Run the pre-merge checklist in brief **§7** (also summarized in `.cursor/skills/google-policy-check/SKILL.md`). Include a **Google policy check** section in the PR description.
-4. **December 2026 core update** was preannounced (dashboard still Information as of 2026-12-14). **December 2026 spam update** (dated Dec 8 2026) shows a completed duration on the Search Status Dashboard as of 2026-12-14—still avoid shipping bulk low-value pages while core remains open; prefer extending existing URLs.
+4. **December 2026 core update** shows a completed duration on the Search Status Dashboard as of **2026-12-18** (~23 days, 19 hours). **January 2027 core update** is listed as **Information** (dated Dec 16 2026). **December 2026 spam update** (dated Dec 8 2026) remains completed (~1 day, 4 hours). Prefer extending existing URLs over bulk new pages while a core window is open or newly listed; spam policies “Last updated” still **2026-11-23** as of 2026-12-18.
 
 ### Hard rules (Search spam + AdSense / Publisher)
 

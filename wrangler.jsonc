@@ -11,8 +11,9 @@
  * still does not bake Astro HTML.
  *
  * Worker runtime vars (not PUBLIC_*): CANONICAL_ORIGIN + LEGACY_REDIRECT_HOSTS
- * for host 301s. Override in the Cloudflare dashboard if the apex or legacy
- * hosts change; see docs/CONFIGURATION.md and docs/CUSTOM-DOMAIN.md.
+ * for host 301s (includes www) and single-hop path aliases. Override in the
+ * Cloudflare dashboard if the apex or legacy hosts change; see
+ * docs/CONFIGURATION.md and docs/CUSTOM-DOMAIN.md.
  */
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -25,7 +26,7 @@
   "main": "src/worker.ts",
   "vars": {
     "CANONICAL_ORIGIN": "https://docuklin.com",
-    "LEGACY_REDIRECT_HOSTS": "business-document-generators.hammadiqbal117.workers.dev"
+    "LEGACY_REDIRECT_HOSTS": "www.docuklin.com,business-document-generators.hammadiqbal117.workers.dev"
   },
   "assets": {
     "directory": "./dist",
@@ -39,7 +40,7 @@
   "previews": {
     "vars": {
       "CANONICAL_ORIGIN": "https://docuklin.com",
-      "LEGACY_REDIRECT_HOSTS": "business-document-generators.hammadiqbal117.workers.dev"
+      "LEGACY_REDIRECT_HOSTS": "www.docuklin.com,business-document-generators.hammadiqbal117.workers.dev"
     }
   },
   // Workers Observability (dashboard toggle was refused by the API; enable via deploy).

@@ -230,8 +230,11 @@ const workerSrc = [
 if (!/\{1,\s*16\}/.test(workerSrc) && !/\{1,16\}/.test(workerSrc)) {
   fail('Worker FILE_EXT should allow long extensions ({1,16}) for .webmanifest');
 }
-if (!/\b308\b/.test(workerSrc)) {
-  fail('src/worker.ts must redirect with 308');
+if (!/\b308\b/.test(workerSrc) && !/canonicalRedirectForRequest/.test(workerSrc)) {
+  fail('src/worker.ts must redirect with 308 (or canonicalRedirectForRequest)');
+}
+if (!/canonicalRedirectForRequest/.test(workerSrc)) {
+  fail('src/worker.ts must use canonicalRedirectForRequest for single-hop redirects');
 }
 
 // Per HTML page checks

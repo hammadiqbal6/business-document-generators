@@ -67,7 +67,7 @@ Templates: `{name}` and `{short}` in `PUBLIC_OG_IMAGE_ALT` / `PUBLIC_OG_IMAGE_FO
 | Variable | Default | Controls |
 |----------|---------|----------|
 | `CANONICAL_ORIGIN` | `https://docuklin.com` | 301 target for legacy hosts (no trailing slash) |
-| `LEGACY_REDIRECT_HOSTS` | `business-document-generators.hammadiqbal117.workers.dev` | Comma-separated **exact** Host values that 301 → `CANONICAL_ORIGIN` (path + query; trailing slash in the same hop). Preview hosts must not be listed. |
+| `LEGACY_REDIRECT_HOSTS` | `www.docuklin.com,business-document-generators.hammadiqbal117.workers.dev` | Comma-separated **exact** Host values that 301 → `CANONICAL_ORIGIN` (path aliases + query + trailing slash in the same hop). Preview hosts must not be listed. |
 
 Defaults are also in `wrangler.jsonc` `vars` (and `previews.vars`). Dashboard overrides apply on the next Worker deploy without an Astro rebuild.
 

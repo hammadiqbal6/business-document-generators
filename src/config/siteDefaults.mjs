@@ -102,10 +102,12 @@ export const DEFAULT_LOGO_PATH = '/logo-512.png';
 
 /**
  * Exact hostnames that 301 → CANONICAL_ORIGIN (Worker runtime).
- * Comma-separated. Preview hosts (`<version>-…workers.dev`) must NOT be listed.
+ * Comma-separated. Includes www so the Worker can single-hop www→apex with path
+ * aliases (disable any zone Dynamic Redirect www rule after deploy so this runs).
+ * Preview hosts (`<version>-…workers.dev`) must NOT be listed.
  */
 export const DEFAULT_LEGACY_REDIRECT_HOSTS =
-  'business-document-generators.hammadiqbal117.workers.dev';
+  'www.docuklin.com,business-document-generators.hammadiqbal117.workers.dev';
 
 /** @deprecated use DEFAULT_LEGACY_REDIRECT_HOSTS; kept for older imports. */
 export const LEGACY_WORKERS_DEV_HOST = DEFAULT_LEGACY_REDIRECT_HOSTS.split(',')[0].trim();

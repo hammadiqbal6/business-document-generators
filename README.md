@@ -166,20 +166,29 @@ PR / `main` CI: path-filtered parallel `build` + `test` jobs (npm cache, Astro/V
 
 Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR must refresh both files** (see `AGENTS.md`). Do not invent metrics.
 
+### Done (as of 2026-12-18)
+
+- **GSC “Page with redirect” follow-up:** Sitemap locs already final 200s; GSC noise was intentional http/www/receipt 301s plus www→apex→alias **chains**. Worker now single-hops absolute redirects (path aliases + `/index.html` + slash; `www` in `LEGACY_REDIRECT_HOSTS`). Cloudflare Dynamic Redirect adds www alias single-hops. Do not Validate-fix expecting redirect sources to become 200. Policy stay-current 2026-12-18 (Dec core completed duration; Jan 2027 core Information; spam policies still 2026-11-23). ads.txt / AdSense / IndexNow untouched.
+- See `docs/GROWTH-STATUS.md` for full Done / Remaining.
+
 ### Done (as of 2026-12-14)
 
 - **Directree listing claim:** sitewide `directree-verify` meta in shared Head (token refreshed 2026-12-14 to `a15b19d0…`; single tag); free Directree listing claim with **nofollow** / no reciprocal badge. See `docs/GROWTH-STATUS.md`.
 - **GSC Page indexing cleanup (merged #65):** `/tools/receipt-generator/` stays policy-hidden; **301 → `/tools/contractor-invoice/`** (owner keep-gone). Confirmed www/http “Page with redirect” rows are expected host/protocol redirects only; videography-contract remains a live 200. Embeds + cookies/privacy/terms stay out of sitemap; removed crawlable tool-page links to `/embed/`. Indexing audit rejects http/www canonicals/`og:url`/sitemap locs. Policy stay-current 2026-12-14 (no material AdSense/spam-policy date change). ads.txt / AdSense / IndexNow untouched.
-- See `docs/GROWTH-STATUS.md` for full Done / Remaining.
 
 ### Done (as of 2026-12-09)
 
 - **Round 2 SEO brief:** Article JSON-LD `image`; guide CTA contrast; meta 120–155; idle hydrate; GSC clusters; SOW + deposit tools; lien-waiver guide. ads.txt / AdSense / IndexNow untouched.
 - See `docs/GROWTH-STATUS.md` for Round 1–2 detail.
 
+### Remaining (as of 2026-12-18)
+
+- After deploy: confirm Worker absolute `Location` on apex path aliases; optional disable general zone www→apex rule once Worker www hops are verified. Do not Validate-fix http/www “Page with redirect” as if they should return 200.
+- See `docs/GROWTH-STATUS.md` Remaining for IndexNow / GSC Request indexing / GA4 key event / owner ops.
+
 ### Remaining (as of 2026-12-14)
 
-- After deploy of this GSC cleanup: **Validate fix** on `/tools/receipt-generator/` (expect 301 → contractor-invoice); optional Validate fix on http/www redirect rows. No IndexNow from the PR agent.
+- After deploy of #65: receipt-generator stays 301 → contractor-invoice (do not Validate-fix redirect sources into 200s). No IndexNow from the PR agent.
 - **Later PR (core-update pacing):** Bid Proposal template + Payment Reminder Letter. Dutch tattoo / model release / DJ/cleaning/lawn contracts still owner-decision / deferred.
 - **Owner decision:** widen CSP `_headers` for additional GA4 hosts if console violations require it.
 - Owner: supply LinkedIn/X/`PUBLIC_AUTHOR_BIO` when real; mark GA4 **`document_downloaded`** as a key event if not done.

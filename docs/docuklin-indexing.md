@@ -2,6 +2,8 @@
 
 Generated 2026-12-04 (PKT) from the Search Console URL Inspection API (property `sc-domain:docuklin.com`), the live sitemap and 90-day Search Analytics page rows. Read-only; nothing was changed in Search Console.
 
+**2026-12-18 addendum (GSC “Page with redirect”):** Live sitemap still has **0** redirecting `<loc>`s (76 URLs, all 200). URL Inspection: `/tools/receipt-generator/` = Page with redirect → `/tools/contractor-invoice/` (intentional keep-gone 301; ~16 Search Analytics impressions). `http://docuklin.com/` and `https://www.docuklin.com/` remain Page with redirect (expected). Fix shipped in-repo: Worker single-hop absolute redirects + Cloudflare www alias rules — see `docs/GROWTH-STATUS.md`.
+
 ## Sitemap
 
 - Submitted: `https://docuklin.com/sitemap-index.xml` (index → `sitemap-0.xml`), last submitted 2026-11-29 11:26 PKT, last downloaded 2026-12-03 17:09 PKT, 0 errors, 0 warnings, **74 URLs**.

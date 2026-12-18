@@ -3,26 +3,28 @@ import {
   DEFAULT_CANONICAL_ORIGIN,
   DEFAULT_LEGACY_REDIRECT_HOSTS,
   LEGACY_WORKERS_DEV_HOST,
+  canonicalRedirectForRequest,
   isLegacyRedirectHost,
   legacyHostRedirectLocation,
   needsTrailingSlashRedirect,
   parseLegacyRedirectHosts,
+  stripIndexHtmlPath,
   withTrailingSlashPath,
 } from '../src/lib/workerRedirect';
 
 describe('legacy host → canonical 301', () => {
-  it('redirects the exact legacy host to docuklin.com with path and query', () => {
+  it('redirects the exact legacy host to docuklin.com with path aliases in one hop', () => {
     const location = legacyHostRedirectLocation(
       `https://${LEGACY_WORKERS_DEV_HOST}/tools/invoice/?a=1`,
     );
-    expect(location).toBe('https://docuklin.com/tools/invoice/?a=1');
+    expect(location).toBe('https://docuklin.com/tools/contractor-invoice/?a=1');
   });
 
-  it('applies trailing slash in the same hop (no 308-then-301 chain)', () => {
+  it('applies trailing slash and path alias in the same hop (no chain)', () => {
     const location = legacyHostRedirectLocation(
       `https://${LEGACY_WORKERS_DEV_HOST}/tools/invoice?a=1`,
     );
-    expect(location).toBe('https://docuklin.com/tools/invoice/?a=1');
+    expect(location).toBe('https://docuklin.com/tools/contractor-invoice/?a=1');
   });
 
   it('preserves root path and query on the legacy host', () => {
@@ -31,7 +33,7 @@ describe('legacy host → canonical 301', () => {
     );
   });
 
-  it('does not redirect the canonical host', () => {
+  it('does not redirect the canonical host via legacyHostRedirectLocation alone', () => {
     expect(
       legacyHostRedirectLocation('https://docuklin.com/tools/invoice/?a=1'),
     ).toBeNull();
@@ -75,6 +77,59 @@ describe('legacy host → canonical 301', () => {
     expect(DEFAULT_LEGACY_REDIRECT_HOSTS).toContain(
       'business-document-generators.hammadiqbal117.workers.dev',
     );
+    expect(DEFAULT_LEGACY_REDIRECT_HOSTS).toContain('www.docuklin.com');
+  });
+
+  it('single-hops www + receipt-generator to contractor-invoice', () => {
+    expect(
+      legacyHostRedirectLocation('https://www.docuklin.com/tools/receipt-generator'),
+    ).toBe('https://docuklin.com/tools/contractor-invoice/');
+  });
+});
+
+describe('canonicalRedirectForRequest (apex path aliases + slash)', () => {
+  it('301s policy-hidden receipt-generator to absolute contractor-invoice', () => {
+    expect(canonicalRedirectForRequest('https://docuklin.com/tools/receipt-generator/')).toEqual({
+      location: 'https://docuklin.com/tools/contractor-invoice/',
+      status: 301,
+    });
+  });
+
+  it('combines missing slash + alias in one 301', () => {
+    expect(canonicalRedirectForRequest('https://docuklin.com/tools/invoice')).toEqual({
+      location: 'https://docuklin.com/tools/contractor-invoice/',
+      status: 301,
+    });
+  });
+
+  it('308s slash-only on the canonical host', () => {
+    expect(canonicalRedirectForRequest('https://docuklin.com/about')).toEqual({
+      location: 'https://docuklin.com/about/',
+      status: 308,
+    });
+  });
+
+  it('301s /index.html to /', () => {
+    expect(canonicalRedirectForRequest('https://docuklin.com/index.html')).toEqual({
+      location: 'https://docuklin.com/',
+      status: 301,
+    });
+  });
+
+  it('returns null for already-canonical URLs', () => {
+    expect(canonicalRedirectForRequest('https://docuklin.com/tools/')).toBeNull();
+    expect(
+      canonicalRedirectForRequest('https://docuklin.com/tools/contractor-invoice/'),
+    ).toBeNull();
+  });
+
+  it('quiets /tools/:slug/null/ onto the tool URL', () => {
+    expect(
+      canonicalRedirectForRequest('https://docuklin.com/tools/work-order/null'),
+    ).toEqual({
+      location: 'https://docuklin.com/tools/work-order/',
+      status: 301,
+    });
   });
 });
 
@@ -100,5 +155,11 @@ describe('trailing-slash helpers (canonical host behavior)', () => {
       false,
     );
     expect(needsTrailingSlashRedirect('/.well-known/security.txt')).toBe(false);
+  });
+
+  it('strips index.html to the directory URL', () => {
+    expect(stripIndexHtmlPath('/index.html')).toBe('/');
+    expect(stripIndexHtmlPath('/about/index.html')).toBe('/about/');
+    expect(stripIndexHtmlPath('/about/')).toBe('/about/');
   });
 });

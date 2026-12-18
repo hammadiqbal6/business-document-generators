@@ -18,18 +18,17 @@ Full variable list: [CONFIGURATION.md](./CONFIGURATION.md).
 
 ## Legacy workers.dev → custom domain (301)
 
-The run-first Worker (`src/worker.ts`) permanently redirects the **exact** old production hostname:
-
-`business-document-generators.hammadiqbal117.workers.dev`
-
-to the same path + query on `CANONICAL_ORIGIN` (default `https://docuklin.com`), status **301**, in a **single hop** (trailing-slash normalization is applied in that same 301 — no 308-then-301 chain).
+The run-first Worker (`src/worker.ts`) permanently redirects legacy hosts and known path aliases to `CANONICAL_ORIGIN` (default `https://docuklin.com`) in a **single hop** with an **absolute** `Location` (trailing slash + `_redirects` path aliases applied in that same response — no www→apex→alias chain).
 
 | Host | Behavior |
 |------|----------|
-| `business-document-generators.hammadiqbal117.workers.dev` | 301 → `https://docuklin.com` + path + query |
-| `docuklin.com` | Normal site; trailing-slash only → **308** when needed |
+| `www.docuklin.com` | 301 → `https://docuklin.com` + final path + query (aliases resolved) |
+| `business-document-generators.hammadiqbal117.workers.dev` | 301 → `https://docuklin.com` + final path + query |
+| `docuklin.com` | Path aliases / `/index.html` → **301**; trailing-slash only → **308** |
 | `<version>-business-document-generators.….workers.dev` (previews) | **No** host redirect (local/preview still works) |
 | `localhost` / `127.0.0.1` | **No** host redirect |
+
+After deploy, disable any zone **Dynamic Redirect** rule that also maps `www.docuklin.com` → apex (that rule runs before the Worker and recreates two-hop chains). Prefer the Worker list in `LEGACY_REDIRECT_HOSTS`.
 
 Override the target apex without a rebuild of Astro HTML by setting Worker vars in `wrangler.jsonc` or the Cloudflare dashboard:
 
@@ -65,7 +64,9 @@ Build-time `PUBLIC_*` vars are **not** available to the Worker runtime. Defaults
    Deployed in `src/worker.ts` (see above). After deploy, verify:
    ```bash
    curl -sI 'https://business-document-generators.hammadiqbal117.workers.dev/tools/invoice/?a=1' | head
-   # expect: 301 Location: https://docuklin.com/tools/invoice/?a=1
+   # expect: 301 Location: https://docuklin.com/tools/contractor-invoice/?a=1
+   curl -sI 'https://www.docuklin.com/tools/receipt-generator' | head
+   # expect (after zone www Dynamic Redirect is disabled): 301 Location: https://docuklin.com/tools/contractor-invoice/
    ```
 
 4. **Google Search Console**  
