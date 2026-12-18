@@ -4,7 +4,7 @@ Living tracker for Docuklin SEO and growth work. **Read this before planning gro
 
 Settled technical SEO policy (IndexNow wiring, jev-seo false alarms, title/schema rules) still lives under **SEO state** in `AGENTS.md`. This file holds current metrics and the work queue.
 
-Last updated: **2026-12-14** (Directree verify meta)
+Last updated: **2026-12-18** (GSC Page with redirect / single-hop redirects)
 
 ---
 
@@ -32,6 +32,11 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
+- **2026-12-18 — GSC “Page with redirect” follow-up (this PR):**
+  - **Cause:** Live sitemap (76 URLs) has **0** redirecting locs; internal links already use final 200 URLs. GSC rows are (1) expected **http→https** / **www→apex**, (2) intentional **301** for policy-hidden `/tools/receipt-generator/` (still ~16 impressions; referring URLs stale), and (3) **two-hop chains** when zone Dynamic Redirect mapped `www` → same path on apex, then `_redirects` / slash rules fired again (relative `Location` on apex aliases).
+  - **Fix:** Worker `canonicalRedirectForRequest` resolves host + path aliases + `/index.html` + trailing slash in **one absolute** hop (`src/lib/pathRedirects.ts` + `workerRedirect.ts`). `LEGACY_REDIRECT_HOSTS` includes `www.docuklin.com`. Cloudflare zone Dynamic Redirect: added www **alias single-hop** rules (receipt/invoice/estimate/authors/privacy-policy/sitemap); kept general www→apex. Vitest covers map sync with `public/_redirects`.
+  - **Not a bug:** Do **not** “Validate fix” expecting http/www/alias sources to become 200 — Google correctly labels permanent redirects as “Page with redirect.” After deploy, Request indexing on **final** URLs only (`/tools/contractor-invoice/`, etc.).
+  - Google policy stay-current **2026-12-18:** Dec 2026 core shows completed duration; **January 2027 core** Information (Dec 16); spam policies still Last updated **2026-11-23**; AdSense Program policies **Aug 4, 2026**. Updated `docs/google-policy-brief.md` + `AGENTS.md`. ads.txt / AdSense / IndexNow untouched.
 - **2026-12-14 — Directree listing claim:** sitewide `<meta name="directree-verify" content="directree-verify=a15b19d06415866124f19e92f18639ee">` in `Head.astro` to claim the free [directree.io](https://directree.io/) listing (**nofollow**; no reciprocal badge on Docuklin). Token refreshed 2026-12-14 (replaced prior `4e4ff09a…` value; single tag).
 - **2026-12-14 — GSC Page indexing cleanup (merged #65):**
   - **Not found (404):** Owner keep-gone for `/tools/receipt-generator/` (Publisher Policies). Changed from soft 404 to **301 → `/tools/contractor-invoice/`** (closest legitimate invoice tool); same for `/embed/`. Still omitted from `allTools` / sitemap; no crawlable internal links. Documented in `docs/hidden-pages.md`, KEYWORD-MAP, seo-issues.
@@ -219,7 +224,7 @@ In-repo and confirmed off-repo completions.
 | Intentional noindex | `/tools/<slug>/embed/` (one per tool) + `/404/` + `/cookies/` `/privacy/` `/terms/` — meta robots (+ `X-Robots-Tag` on embeds/404); **not** in sitemap |
 | Sitemap / indexable | Sitemap URLs on `https://docuklin.com…/` with trailing slash, self-canonical, `index,follow`, matching `og:url`; all tools (22 including late-fee calculator) included with `lastmod` |
 | Sitemap / indexable | All sitemap URLs on `https://docuklin.com…/` with trailing slash, self-canonical, `index,follow`, matching `og:url`; all tools included with `lastmod` (23 after roofing/painting presets) |
-| Redirects (final 200 only in sitemap/links) | `/tools/receipt-generator[/]` (+ `/embed/`) → contractor invoice (policy keep-gone); `/tools/invoice[/]`, `/tools/invoice-generator[/]` → contractor invoice; `/tools/estimate-generator[/]`, `/tools/quote-generator[/]`, `/tools/estimate[/]` → quote-estimate-generator; `/tools/:slug/null[/]` → `/tools/:slug/`; `/privacy-policy[/]` → `/privacy/`; `/sitemap.xml` & `/sitemap_index.xml` → `/sitemap-index.xml`; `/authors[/]` → `/about/`; Worker trailing-slash 308; Cloudflare www→apex + http→https |
+| Redirects (final 200 only in sitemap/links) | Worker single-hop absolute 301/308 (`canonicalRedirectForRequest`): path aliases match `_redirects` + `/index.html` + slash; `www.docuklin.com` in `LEGACY_REDIRECT_HOSTS`; zone Dynamic Redirect also single-hops www aliases. http→https at edge. Sitemap/links = final 200 only. |
 
 ---
 
@@ -234,7 +239,8 @@ Prioritized open work. Owner-confirmed gaps preferred over guesses.
 0x. **After merge/deploy of SEO audit follow-ups (if not done):** run IndexNow; GSC URL Inspection → **Request indexing** for `/`, `/tools/construction-estimate-template/`, `/tools/pressure-washing-estimate/`, `/studies/`, and other shortened title URLs; confirm live embed headers show one CSP with `frame-ancestors *` (no leftover `'self'`).
 0y. **After merge/deploy of wedding cannibalization + LCP PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/wedding-videography-contract-template/`, `/tools/videography-contract/`, `/guides/wedding-videography-contract/`, `/guides/videography-contract-clauses/`. Confirm Dec 2026 core update status before large follow-ups.
 0z. **After merge/deploy of 2026-12-04 GSC SEO PR (if not done):** IndexNow + GSC Request indexing for `/tools/simple-nda/` + `/guides/construction-estimate-that-wins-jobs/` and the Done (2026-12-04) URL list.
-0a. **Owner decision (resolved 2026-12-14):** keep `/tools/receipt-generator/` gone; **301 → `/tools/contractor-invoice/`** (see Done). After deploy: GSC **Validate fix** on the Not found URL; **Validate fix** on expected http/www redirect rows if offered.
+0a. **Owner decision (resolved 2026-12-14):** keep `/tools/receipt-generator/` gone; **301 → `/tools/contractor-invoice/`** (see Done). After this redirect PR deploys: Request indexing on **final** URLs only; do not expect GSC “Page with redirect” to clear for http/www/alias sources. Optional: after Worker www handling is live, disable the general zone www→apex Dynamic Redirect so the Worker owns all www hops (alias rules can stay or be removed).
+0redir. **After merge/deploy of 2026-12-18 redirect PR:** confirm apex `/tools/receipt-generator/` returns absolute `Location: https://docuklin.com/tools/contractor-invoice/` (Worker); www receipt stays 1 hop; `/index.html` → `/` is 301 (not 307). IndexNow not required for redirect-only (no new sitemap URLs).
 0b. **After merge/deploy of static ads.txt:** confirm AdSense “ads.txt not found” clears (allow crawler lag); keep Workers Builds `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882` for `adsbygoogle.js` (ads.txt no longer reads it).
 1. **After merge/deploy of the study pricing correction (+ #60 if not done):** run IndexNow (`npm run indexnow` / Workers Builds) — do not change the key; then GSC URL Inspection → Request indexing for `/studies/free-invoice-contract-tools-cost/` and `/studies/`. Re-check Xero after Nov 30 2026 promo end; Joist holiday promo may expire.
 1a. **After merge/deploy of growth SEO/analytics PR (if not done):** IndexNow + GSC for new/changed tool/guide URLs (handyman/pressure-washing/cleaning estimates, construction estimate, quote-estimate, videography, contractor invoice, ICA, videography clauses, WO vs PO). Prefer marking **`document_downloaded`** (2026-12-09) as the primary key event; format-specific export events remain available.

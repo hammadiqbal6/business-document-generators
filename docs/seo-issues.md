@@ -2,7 +2,7 @@
 
 Living audit log. Update when an issue type is found or fixed. Recurring checklist also lives in **`AGENTS.md`**. Policy source: [`docs/google-policy-brief.md`](./google-policy-brief.md) (2026-12-04). Hidden URLs: [`docs/hidden-pages.md`](./hidden-pages.md).
 
-Last audit pass: **2026-12-09** (missing tool preview SVGs, construction quote cannibalization, CTR titles, GA4 `document_downloaded`).
+Last audit pass: **2026-12-18** (GSC Page with redirect chains / Worker single-hop absolute redirects).
 
 ---
 
@@ -46,6 +46,7 @@ Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per UR
 | Construction estimate guide “discovered not indexed” (owner GSC) | `/guides/construction-estimate-that-wins-jobs/` | Already in sitemap; bumped `updatedAt`; inbound from construction tool + hubs; post-deploy IndexNow + GSC Request indexing (owner) |
 | Simple NDA “unknown” (owner) | `/tools/simple-nda/` | Already in sitemap + contracts hub which-table; content expanded; post-deploy Request indexing |
 | Receipt generator removed from public catalog | `/tools/receipt-generator/` | **Hidden gone + 301 → `/tools/contractor-invoice/`** (owner keep-gone 2026-12-14) — see hidden-pages.md |
+| GSC “Page with redirect” (Dec 17 2026 email) | http/www hosts; `/tools/receipt-generator/`; www+alias chains | **2026-12-18:** not sitemap noise. Expected permanent redirects + chain fix via Worker `canonicalRedirectForRequest` + CF www alias rules. Do not Validate-fix redirect sources into 200s. |
 | Utility pages | cookies/privacy/terms | Intentional noindex; not in sitemap |
 
 ### 5. Structured data

@@ -1,15 +1,16 @@
 /**
  * Cloudflare Worker entry (runs before static assets):
- * 1. Hosts in LEGACY_REDIRECT_HOSTS → single-hop 301 to CANONICAL_ORIGIN
- *    (path + query preserved; trailing slash applied in the same response)
- * 2. Otherwise permanent trailing-slash redirects (308)
- * 3. HTML responses get a tiny geo bootstrap (`window.__docuklinGeo`) from
+ * 1. Single-hop redirect to CANONICAL_ORIGIN when Host is in LEGACY_REDIRECT_HOSTS
+ *    (www + workers.dev), path is a known `_redirects` alias, `/index.html`, or
+ *    needs a trailing slash — absolute Location, path aliases resolved in-hop
+ * 2. HTML responses get a tiny geo bootstrap (`window.__docuklinGeo`) from
  *    `request.cf.country` so the cookie banner can defer to Google’s CMP in
  *    EEA/UK/CH without a second popup.
  *
- * Built-in assets html_handling uses temporary 307; this worker upgrades slash
- * consolidation to 308. Preview/versioned workers.dev hosts and localhost are
- * not host-redirected unless explicitly listed.
+ * Built-in assets html_handling uses temporary 307 for some HTML paths; this
+ * worker upgrades slash / index.html consolidation to permanent redirects.
+ * Preview/versioned workers.dev hosts and localhost are not host-redirected
+ * unless explicitly listed.
  *
  * Runtime config (wrangler `vars` / dashboard Variables — not PUBLIC_*):
  *   CANONICAL_ORIGIN, LEGACY_REDIRECT_HOSTS
@@ -18,8 +19,7 @@
 import {
   DEFAULT_CANONICAL_ORIGIN,
   DEFAULT_LEGACY_REDIRECT_HOSTS,
-  legacyHostRedirectLocation,
-  needsTrailingSlashRedirect,
+  canonicalRedirectForRequest,
   parseLegacyRedirectHosts,
 } from './lib/workerRedirect';
 import { isConsentRegion } from './lib/consentRegions';
@@ -37,28 +37,21 @@ type CfProperties = { country?: string };
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const url = new URL(request.url);
     const canonical = env.CANONICAL_ORIGIN || DEFAULT_CANONICAL_ORIGIN;
     const legacyHosts = parseLegacyRedirectHosts(
       env.LEGACY_REDIRECT_HOSTS,
       DEFAULT_LEGACY_REDIRECT_HOSTS,
     );
 
-    const legacyLocation = legacyHostRedirectLocation(
-      request.url,
-      canonical,
-      legacyHosts,
-    );
-    if (legacyLocation) {
-      return Response.redirect(legacyLocation, 301);
-    }
-
-    if (
-      (request.method === 'GET' || request.method === 'HEAD') &&
-      needsTrailingSlashRedirect(url.pathname)
-    ) {
-      url.pathname = `${url.pathname}/`;
-      return Response.redirect(url.toString(), 308);
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const redirect = canonicalRedirectForRequest(
+        request.url,
+        canonical,
+        legacyHosts,
+      );
+      if (redirect) {
+        return Response.redirect(redirect.location, redirect.status);
+      }
     }
 
     const assetResponse = await env.ASSETS.fetch(request);
