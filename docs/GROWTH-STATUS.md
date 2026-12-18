@@ -4,7 +4,7 @@ Living tracker for Docuklin SEO and growth work. **Read this before planning gro
 
 Settled technical SEO policy (IndexNow wiring, jev-seo false alarms, title/schema rules) still lives under **SEO state** in `AGENTS.md`. This file holds current metrics and the work queue.
 
-Last updated: **2026-12-18** (inbound links to striking-distance tools + cost study)
+Last updated: **2026-12-18** (SEO/UX long-tail expansion + inbound links)
 
 ---
 
@@ -32,10 +32,13 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
-- **2026-12-18 — Internal links for striking-distance tools + cost study (this PR):**
-  - Boosted crawlable inbound **source pages** (tool/guide/page with path or `relatedSlugs` / `relatedToolSlugs`) without new thin URLs. Prefer tips/FAQ/related lists on sibling tools and guides; left construction/deposit construction blocks alone.
-  - **Before → after** (logical source pages): deposit invoice **8 → 25**; simple NDA **15 → 19**; pressure washing **7 → 15**; tattoo consent **2 → 17**; cost study **6 → 16**. Wedding videography hub anchor `wedding videography contract` verified.
-  - Vitest `tests/internal-link-targets.test.ts` asserts ≥15 for the four tools and ≥8 for the study. Google policy stay-current unchanged from earlier 2026-12-18 check (spam Last updated **2026-11-23**; Jan 2027 core Information). ads.txt / AdSense / IndexNow untouched.
+- **2026-12-18 — SEO/UX long-tail expansion (this PR):**
+  - **Truncated intros:** removed `shortLead(40)` word-trim on `/tools/[slug]/` so every tool renders the full `answerFirst` (no mid-sentence cutoffs). Vitest `tests/tool-lead-no-truncation.test.ts`.
+  - **Editor friction:** `DocumentGeneratorLazy` auto-mounts the full React editor on idle for tool pages (skeleton reserved height for CLS; no click/typing gate). Vitest `tests/generator-auto-mount.test.ts`.
+  - **AdSense off until approval:** `ADSENSE_APPROVED=false` in `siteDefaults.mjs` hard-gates script + slots even if Workers Builds still has `PUBLIC_ADS_ENABLED=true`. Documented in `docs/ADSENSE.md`.
+  - **Striking-distance titles/meta:** deposit invoice (50% & proforma + final-invoice example), simple NDA (1-page mutual/one-way), pressure washing estimate & quote template, construction estimate & quote + copy-ready disclaimer examples; corporate videography callout → wedding template.
+  - **New tools/guide:** `final-invoice-after-deposit`, `minor-tattoo-consent-form`, `piercing-consent-form-template`, `gutter-cleaning-estimate`, `window-cleaning-estimate`, guide `handyman-estimate-disclaimer` (`longtail-expansion.ts` + hubs/KEYWORD-MAP/llms/Vitest).
+  - **Internal links:** Boosted crawlable inbound source pages for deposit invoice, simple NDA, pressure washing, tattoo consent, and `/studies/free-invoice-contract-tools-cost/` (Vitest `tests/internal-link-targets.test.ts` ≥15 / ≥8). Wedding hub exact anchor verified. Google policy stay-current 2026-12-18 (spam Last updated **2026-11-23**; Jan 2027 core Information). `ads.txt` / IndexNow untouched.
 - **2026-12-18 — GSC “Page with redirect” follow-up (this PR):**
   - **Cause:** Live sitemap (76 URLs) has **0** redirecting locs; internal links already use final 200 URLs. GSC rows are (1) expected **http→https** / **www→apex**, (2) intentional **301** for policy-hidden `/tools/receipt-generator/` (still ~16 impressions; referring URLs stale), and (3) **two-hop chains** when zone Dynamic Redirect mapped `www` → same path on apex, then `_redirects` / slash rules fired again (relative `Location` on apex aliases).
   - **Fix:** Worker `canonicalRedirectForRequest` resolves host + path aliases + `/index.html` + trailing slash in **one absolute** hop (`src/lib/pathRedirects.ts` + `workerRedirect.ts`). `LEGACY_REDIRECT_HOSTS` includes `www.docuklin.com`. Cloudflare zone Dynamic Redirect: added www **alias single-hop** rules (receipt/invoice/estimate/authors/privacy-policy/sitemap); kept general www→apex. Vitest covers map sync with `public/_redirects`.
@@ -236,7 +239,7 @@ In-repo and confirmed off-repo completions.
 
 Prioritized open work. Owner-confirmed gaps preferred over guesses.
 
-0il. **After merge/deploy of internal-link boost PR:** IndexNow + GSC Request indexing for `/tools/deposit-invoice-template/`, `/tools/simple-nda/`, `/tools/pressure-washing-estimate/`, `/tools/tattoo-consent-form-template/`, `/studies/free-invoice-contract-tools-cost/` (and heavily linked hubs/home if desired). No new sitemap URLs required if only related/prose edits.
+0il. **After merge/deploy of SEO/UX long-tail expansion PR:** IndexNow + GSC Request indexing for `/tools/final-invoice-after-deposit/`, `/tools/minor-tattoo-consent-form/`, `/tools/piercing-consent-form-template/`, `/tools/gutter-cleaning-estimate/`, `/tools/window-cleaning-estimate/`, `/guides/handyman-estimate-disclaimer/`, plus refreshed deposit/NDA/pressure/construction/videography/tattoo/study URLs. Confirm live pages show full leads, auto-mounted editor, and **no** AdSense script/250px slots until `ADSENSE_APPROVED` is flipped.
 0. **After merge/deploy of 2026-12-09 SEO/growth PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/scope-of-work-template/`, `/tools/deposit-invoice-template/`, `/guides/conditional-vs-unconditional-lien-waivers/`, `/tools/wedding-videography-contract-template/`, `/tools/quote-estimate-generator/`, `/tools/construction-estimate-template/`, `/hubs/estimates-invoices/`, `/hubs/contracts/`, and other title/content-changed URLs. In GA4 admin for `G-HR4DDMD97H`, mark **`document_downloaded`** as a key event (optionally also `tool_export_pdf` / `tool_export_docx`). Confirm Dec 2026 core **and spam** update status before large follow-ups.
 0r2. **Later PR (core-update pacing — Round 2 deferred tools):** Bid Proposal template (`bid-proposal-template`) and Payment Reminder Letter (`payment-reminder-letter`) per SEO brief §3. Do **not** ship during active Dec 2026 spam/core window as bulk adds; follow add-a-new-generator-tool skill when scheduled.
 0r2b. **Owner decisions still pending (not in this PR):** CSP `_headers` widen for additional GA4 hosts if Funding Choices/GA console requires it; Dutch tattoo page; model release; DJ contract; cleaning/lawn service agreements.
@@ -257,6 +260,6 @@ Prioritized open work. Owner-confirmed gaps preferred over guesses.
 5. **Backlinks / directory / embed outreach** — ongoing off-page; site still has essentially none beyond minor listings.
 6. **Reddit:** pause promo/launch posts until karma recovers.
 7. **Uneed re-review** / **TinyLaunch resubmit** after YardTally **2026-12-07** (owner).
-8. **AdSense** — status **Getting ready**; static `ads.txt` fixed in-repo — wait for crawler recheck after deploy; keep publishing.
+8. **AdSense** — status **Getting ready**; script/slots hard-gated off via `ADSENSE_APPROVED=false` (even if Workers Builds still has `PUBLIC_ADS_ENABLED=true`). After approval: flip `ADSENSE_APPROVED`, keep publisher ID + `PUBLIC_ADS_ENABLED=true` + numeric slot IDs. Static `ads.txt` already committed.
 9. **Weekly GSC check** — record deltas in Baseline (do not invent numbers). No geotargeting from country mix. After geo-consent deploy, re-check GA4 users (owner); IndexNow only if deploy includes sitemap URL changes.
 10. **Sister-site defaults** — YardTally already `https://getyardtally.com` on main; FeeCalc/FiberCalc/PetCalc still workers.dev until their custom domains exist (owner).

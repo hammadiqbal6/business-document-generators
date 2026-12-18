@@ -13,11 +13,12 @@
 
 1. Keep `public/ads.txt` as the single seller line (already committed for `pub-9917549241084882`). Do **not** add `src/pages/ads.txt.ts` — that collides with the static file and previously fell back to a comment-only body when `PUBLIC_ADSENSE_PUBLISHER_ID` was unset.
 2. Set `PUBLIC_ADSENSE_PUBLISHER_ID=ca-pub-9917549241084882` (Workers Builds / `.env`) so `adsbygoogle.js` loads with the matching client id (ads.txt itself does **not** depend on this var).
-3. Set `PUBLIC_ADS_ENABLED=true`
-4. Create a **Display** ad unit in AdSense and set its numeric id:
+3. Flip `ADSENSE_APPROVED` to `true` in `src/config/siteDefaults.mjs` **only after Google AdSense approval** (hard gate — keeps script/slots off even if an old Workers Builds `PUBLIC_ADS_ENABLED=true` remains).
+4. Set `PUBLIC_ADS_ENABLED=true`
+5. Create a **Display** ad unit in AdSense and set its numeric id:
    - `PUBLIC_ADSENSE_SLOT_DISPLAY=XXXXXXXXXX` — shared id for fixed in-page slots (`AdSlot` on home + tools)
    - Optional overrides: `PUBLIC_ADSENSE_SLOT_HOME`, `PUBLIC_ADSENSE_SLOT_TOOL` (same digits-only format)
-5. Rebuild/redeploy. Verify `https://docuklin.com/ads.txt` (and `https://www.docuklin.com/ads.txt`, which 301s to apex — AdSense accepts same-domain redirects). Confirm `ins.adsbygoogle` has `data-ad-client`, numeric `data-ad-slot`, `data-ad-format="auto"`, and `data-full-width-responsive="true"`. Reserved `min-height` on the wrapper limits CLS.
+6. Rebuild/redeploy. Verify `https://docuklin.com/ads.txt` (and `https://www.docuklin.com/ads.txt`, which 301s to apex — AdSense accepts same-domain redirects). Confirm `ins.adsbygoogle` has `data-ad-client`, numeric `data-ad-slot`, `data-ad-format="auto"`, and `data-full-width-responsive="true"`. Reserved `min-height` on the wrapper limits CLS.
 
 If ads are enabled but no numeric slot id is set, fixed `AdSlot` placements render **nothing** (so Auto ads are not blocked by empty/broken units). Do not pass Astro’s reserved `slot` attribute into `AdSlot` — use the `placement` prop (`home-top` | `tool-mid`).
 

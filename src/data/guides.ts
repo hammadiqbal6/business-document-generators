@@ -3982,7 +3982,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "What belongs in payment and termination sections?",
-        "body": "Payment sections should state currency, total fee or rate, deposit, milestones, invoice timing, and late-payment consequences you actually enforce. Termination sections should say who can end the agreement, how much notice, what fees are due for work completed, and what happens to files and accounts.\n\nSkip revenge clauses you'll never use. Clear math beats dramatic language. If you bill Net 15, say so and use matching invoices later. Bill the kickoff deposit on /tools/deposit-invoice-template/ so milestone invoices stay sequential. If the client must pay a kill fee, define the trigger events.\n\nComparing free Docuklin PDFs to paid contract apps? See /studies/free-invoice-contract-tools-cost/ before you promise a client a watermark-free export from a SaaS trial.\n\nOral \"we'll figure it out\" endings are how portfolios and login access get stuck. Write the exit while everyone is still friendly."
+        "body": "Payment sections should state currency, total fee or rate, deposit, milestones, invoice timing, and late-payment consequences you actually enforce. Termination sections should say who can end the agreement, how much notice, what fees are due for work completed, and what happens to files and accounts.\n\nSkip revenge clauses you'll never use. Clear math beats dramatic language. If you bill Net 15, say so and use matching invoices later. Bill the kickoff deposit on /tools/deposit-invoice-template/ so milestone invoices stay sequential.\n\nKill fees need triggers. Write them.\n\nComparing free Docuklin PDFs to paid contract apps? See /studies/free-invoice-contract-tools-cost/ before you promise a client a watermark-free export from a SaaS trial that quietly watermarks the first three downloads.\n\nOral \"we'll figure it out\" endings are how portfolios and login access get stuck. Write the exit while everyone is still friendly."
       }
     ],
     "faq": [
@@ -4508,8 +4508,8 @@ export const guides: Guide[] =
   {
     "slug": "handyman-estimate-disclaimer",
     "title": "Handyman Estimate Disclaimer Examples",
-    "metaDescription": "Copy-ready handyman estimate disclaimer examples: price validity, unforeseen conditions, materials, change orders, exclusions. Not a fixed bid unless stated. Not legal advice.",
-    "answerFirst": "A handyman estimate disclaimer states how long the price holds, what happens with unforeseen conditions, how materials may escalate, when change orders apply, and what is excluded—so the PDF is not read as a fixed bid unless you say it is. Copy the examples below into Notes, then price the punch list in the handyman estimate template.",
+    "metaDescription": "Copy-ready handyman estimate disclaimers: validity, unforeseen conditions, materials, change orders, exclusions. Not fixed bid unless stated. Not legal advice.",
+    "answerFirst": "A handyman estimate disclaimer states how long the price holds, what happens with unforeseen conditions, how materials may escalate, when change orders apply, and what is excluded so the PDF isn't read as a fixed bid unless you say it is. Copy the examples below into Notes, then price the punch list in the handyman estimate template.",
     "publishedAt": "2026-12-18",
     "updatedAt": "2026-12-18",
     "legalNote": "This article is not legal advice and does not create an attorney-client relationship. Whether an estimate binds you, and which disclaimers help, depends on your contract wording and jurisdiction. Have a licensed attorney review language you rely on for consumer or high-value jobs.",
@@ -4527,7 +4527,7 @@ export const guides: Guide[] =
       "invoice-vs-estimate"
     ],
     "howTo": [
-      "Decide whether the PDF is a non-binding estimate, a firm quote, or a fixed bid—and say that in one sentence.",
+      "Decide whether the PDF is a non-binding estimate, a firm quote, or a fixed bid, and say that in one sentence.",
       "Add validity, unforeseen-conditions, materials, exclusions, and change-order lines in Notes.",
       "Match those Notes to the punch-list lines on the handyman estimate before you export PDF.",
       "When scope grows on site, issue a written change order before you buy extras."
@@ -4536,7 +4536,7 @@ export const guides: Guide[] =
       {
         "label": "Cornell LII Wex — Contract",
         "url": "https://www.law.cornell.edu/wex/contract",
-        "usedFor": "Plain-language reminder that offer, acceptance, and consideration—not marketing labels—drive whether a writing may bind"
+        "usedFor": "Plain-language reminder that offer, acceptance, and consideration (not marketing labels) drive whether a writing may bind"
       },
       {
         "label": "SBA — Stay legally compliant",
@@ -4552,7 +4552,7 @@ export const guides: Guide[] =
     "sections": [
       {
         "heading": "What should a handyman estimate disclaimer say?",
-        "body": "Say five things in plain English: how long the price is good, that hidden conditions can change the total, how materials are handled if prices move, what is excluded, and that added work needs a written change order. Add one line that the document is an estimate—not a fixed bid—unless you intend a firm package.\n\nI've watched clients treat a same-day punch-list PDF like a sealed bid because Notes only said \"thanks.\" Put the disclaimer next to the totals so nobody has to hunt. Price the tasks in /tools/handyman-estimate/. Larger remodel allowances belong on /tools/construction-estimate-template/."
+        "body": "Say five things in plain English: how long the price is good, that hidden conditions can change the total, how materials are handled if prices move, what is excluded, and that added work needs a written change order. Add one line that the document is an estimate, not a fixed bid, unless you intend a firm package.\n\nI've watched clients treat a same-day punch-list PDF like a sealed bid because Notes only said \"thanks.\" Put the disclaimer next to the totals so nobody has to hunt. You don't want AP guessing. Price the tasks in /tools/handyman-estimate/. Larger remodel allowances belong on /tools/construction-estimate-template/."
       },
       {
         "heading": "Copy-ready disclaimer examples (illustrative)",
@@ -4560,7 +4560,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "Estimate vs fixed bid vs change order",
-        "body": "An estimate proposes a price for a stated punch list. A fixed bid (or firm quote) locks that package when both sides accept it under clear terms. A change order documents new work after acceptance.\n\nCornell LII's contract basics are a useful gut check: labels on a PDF matter less than whether there was a clear offer, acceptance, and consideration. If you want the number to hold no matter what, say \"fixed price for the listed scope\" and define how unforeseen conditions are handled. Otherwise keep the estimate language and route extras through /tools/change-order-template/. See /guides/what-is-a-change-order/.",
+        "body": "An estimate proposes a price for a stated punch list. A fixed bid (or firm quote) locks that package when both sides accept it under clear terms. A change order documents new work after acceptance.\n\nCornell LII's contract basics are a useful gut check: labels on a PDF matter less than whether there was a clear offer, acceptance, and consideration. If you want the number to hold no matter what, say \"fixed price for the listed scope\" and define how unforeseen conditions are handled. Otherwise keep the estimate language and route extras through /tools/change-order-template/. You'll sleep better when that split is written. See /guides/what-is-a-change-order/.",
         "table": {
           "caption": "How the paper trail usually splits",
           "headers": [
@@ -4589,17 +4589,17 @@ export const guides: Guide[] =
       },
       {
         "heading": "Worked example: Madison punch list Notes block",
-        "body": "Illustrative only. FixRight Handyman sends Casey Morgan estimate HM-2026-118 for door hinges, floating shelves, a faucet swap, and tub caulk. Notes say: prices good through 2026-12-13; client supplies shelves, brackets, and faucet; extra parts at cost with receipts; drywall, paint, and permits excluded; unforeseen supply-line corrosion may need a written change order; this PDF is an estimate, not a fixed bid.\n\nRebuild the lines in /tools/handyman-estimate/, then keep the accepted PDF with the job file. The IRS expects small businesses to keep records that support income and expenses—estimate PDFs and change orders belong in that same folder."
+        "body": "Illustrative only. FixRight Handyman sends Casey Morgan estimate HM-2026-118 for door hinges, floating shelves, a faucet swap, and tub caulk. Notes say: prices good through 2026-12-13; client supplies shelves, brackets, and faucet; extra parts at cost with receipts; drywall, paint, and permits excluded; unforeseen supply-line corrosion may need a written change order; this PDF is an estimate, not a fixed bid.\n\nRebuild the lines in /tools/handyman-estimate/, then keep the accepted PDF with the job file. The IRS expects small businesses to keep records that support income and expenses. Estimate PDFs and change orders belong in that same folder."
       },
       {
         "heading": "Where do validity and exclusions usually fail?",
-        "body": "They fail when the disclaimer lives only in a text thread. Clients forward the PDF without the thread. Put validity and exclusions on the exported estimate.\n\nThey also fail when every line is a vague \"labor\" lump. Disclaimers cannot rescue a scope nobody can check off on job day. Write tasks first, disclaimer second. For markup math behind the rates, see /guides/how-to-price-a-job/. For general estimate structure, see /guides/how-to-write-a-business-estimate/."
+        "body": "They fail when the disclaimer lives only in a text thread. Clients forward the PDF without the thread. Put validity and exclusions on the exported estimate.\n\nThey also fail when every line is a vague \"labor\" lump. Disclaimers can't rescue a scope nobody can check off on job day. Write tasks first, disclaimer second. Don't hide the exclusions. For markup math behind the rates, see /guides/how-to-price-a-job/. For general estimate structure, see /guides/how-to-write-a-business-estimate/."
       }
     ],
     "faq": [
       {
         "question": "What is a handyman estimate disclaimer?",
-        "answer": "Short written terms on the estimate that cover price validity, exclusions, materials, unforeseen conditions, and change orders—so the PDF is not mistaken for an open-ended or fixed bid unless you say so."
+        "answer": "Short written terms on the estimate that cover price validity, exclusions, materials, unforeseen conditions, and change orders. You want the PDF not mistaken for an open-ended or fixed bid unless you say so."
       },
       {
         "question": "Is a handyman estimate a binding contract?",
@@ -4607,7 +4607,7 @@ export const guides: Guide[] =
       },
       {
         "question": "Should every handyman estimate say it is not a fixed bid?",
-        "answer": "If you intend flexibility for discovery work, yes—say it. If you are locking a familiar faucet-swap package, say \"fixed price for the listed scope\" instead and define how extras are handled."
+        "answer": "If you intend flexibility for discovery work, yes, say it. If you're locking a familiar faucet-swap package, say \"fixed price for the listed scope\" instead and define how extras are handled."
       },
       {
         "question": "What exclusions belong on a handyman estimate?",

@@ -214,7 +214,7 @@ export const minorTattooConsent: ToolDefinition = {
   ],
   title: 'Minor Tattoo Consent Form (Parent PDF)',
   metaDescription:
-    'Minor tattoo consent form for parent/guardian: studio, artist, minor DOB, guardian ID, risks, aftercare. Free PDF. Not legal or medical advice—many places restrict minors.',
+    'Minor tattoo consent form for parent/guardian: studio, DOB, guardian ID, risks, aftercare. Free PDF. Not legal/medical advice—many places restrict minors.',
   h1: 'Minor Tattoo Consent Form (Parent / Guardian)',
   answerFirst:
     'A minor tattoo consent form records studio and artist names, the minor’s identity and DOB, guardian authority and ID checks, design and placement, risks, and aftercare before a session. Customize this parental PDF and export PDF or DOCX. Not legal or medical advice—many jurisdictions restrict or ban tattooing minors.',
