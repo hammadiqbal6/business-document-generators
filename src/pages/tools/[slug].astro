@@ -51,13 +51,8 @@ const related = getRelatedTools(tool);
 const previewImage = resolveToolPreviewImage(tool.slug);
 const ogImagePath = `/og/tool-${tool.slug}.png`;
 
-/** Short answer-first lead (≤45 words) so the first form input stays above the mobile fold. */
-function shortLead(text: string, maxWords = 40): string {
-  const words = text.trim().split(/\s+/);
-  if (words.length <= maxWords) return text.trim();
-  return `${words.slice(0, maxWords).join(' ').replace(/[.,;:]+$/, '')}.`;
-}
-const lead = shortLead(tool.answerFirst, 40);
+{/* Render the full answerFirst lead — never word-trim mid-sentence (was shortLead @ 40 words). */}
+const lead = tool.answerFirst.trim();
 ---
 <BaseLayout
   title={tool.title}

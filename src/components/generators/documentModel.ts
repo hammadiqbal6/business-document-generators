@@ -119,6 +119,31 @@ export function computeDepositInvoice(values: Record<string, unknown>): {
   };
 }
 
+/** Final invoice after deposit: full total minus deposit already paid (credit). */
+export function computeFinalInvoiceAfterDeposit(values: Record<string, unknown>): {
+  jobTotal: number;
+  taxRate: number;
+  tax: number;
+  grandTotal: number;
+  depositPaid: number;
+  balanceDue: number;
+} {
+  const jobTotal = Number(values.jobTotal) || 0;
+  const taxRate = Number(values.taxRate) || 0;
+  const tax = roundCents(jobTotal * (taxRate / 100));
+  const grandTotal = roundCents(jobTotal + tax);
+  const depositPaid = Number(values.depositPaid) || 0;
+  const balanceDue = Math.max(0, roundCents(grandTotal - depositPaid));
+  return {
+    jobTotal,
+    taxRate,
+    tax,
+    grandTotal,
+    depositPaid,
+    balanceDue,
+  };
+}
+
 /** Running contract total for change orders: original + prior COs + this CO impact. */
 export function computeChangeOrderRevisedTotal(
   originalAmount: number,
@@ -169,6 +194,8 @@ export function buildDocumentBlocks(
     case 'handyman-estimate':
     case 'pressure-washing-estimate':
     case 'cleaning-estimate':
+    case 'gutter-cleaning-estimate':
+    case 'window-cleaning-estimate':
     case 'contractor-invoice':
     case 'cleaning-service-invoice':
     case 'catering-quote':
@@ -180,6 +207,8 @@ export function buildDocumentBlocks(
       return buildProgressInvoice(values, blocks);
     case 'deposit-invoice-template':
       return buildDepositInvoice(values, blocks);
+    case 'final-invoice-after-deposit':
+      return buildFinalInvoiceAfterDeposit(values, blocks);
     case 'purchase-order-template':
       return buildPurchaseOrder(values, blocks);
     case 'timesheet-template':
@@ -210,6 +239,10 @@ export function buildDocumentBlocks(
       return buildLienWaiver(values, blocks);
     case 'tattoo-consent-form-template':
       return buildTattoo(values, blocks);
+    case 'minor-tattoo-consent-form':
+      return buildMinorTattoo(values, blocks);
+    case 'piercing-consent-form-template':
+      return buildPiercing(values, blocks);
     case 'rental-lease-application':
       return buildRental(values, blocks);
     case 'podcast-script-template':
@@ -470,6 +503,78 @@ function buildProgressInvoice(values: Record<string, unknown>, blocks: DocBlock[
     blocks.push({
       type: 'paragraph',
       text: `Payment instructions: ${str(values.paymentInstructions)}`,
+    });
+  }
+  if (str(values.notes)) {
+    blocks.push({ type: 'paragraph', text: `Notes: ${str(values.notes)}` });
+  }
+  return blocks;
+}
+
+function buildFinalInvoiceAfterDeposit(
+  values: Record<string, unknown>,
+  blocks: DocBlock[],
+): DocBlock[] {
+  const billing = computeFinalInvoiceAfterDeposit(values);
+  blocks[0] = { type: 'heading', text: 'Final Invoice' };
+
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: 'From', value: str(values.companyName) },
+      { label: 'Address', value: str(values.companyAddress) },
+      { label: 'Phone', value: str(values.companyPhone) },
+      { label: 'Email', value: str(values.companyEmail) },
+    ].filter((p) => p.value),
+  });
+
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: 'Invoice #', value: str(values.invoiceNumber) },
+      { label: 'Issue date', value: str(values.issueDate) },
+      { label: 'Due date', value: str(values.dueDate) },
+      { label: 'Job / estimate #', value: str(values.jobReference) },
+      { label: 'Deposit invoice #', value: str(values.depositInvoiceRef) },
+    ].filter((p) => p.value),
+  });
+
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: 'Bill to', value: str(values.clientName) },
+      { label: 'Address', value: str(values.clientAddress) },
+    ].filter((p) => p.value),
+  });
+
+  if (str(values.projectDescription)) {
+    blocks.push({ type: 'subheading', text: 'Project' });
+    blocks.push({ type: 'paragraph', text: str(values.projectDescription) });
+  }
+
+  blocks.push({ type: 'subheading', text: 'Amounts' });
+  const amountTotals: NonNullable<DocBlock['totals']> = [
+    { label: 'Full job total', value: money(billing.jobTotal) },
+  ];
+  if (billing.taxRate) {
+    amountTotals.push({ label: `Tax (${billing.taxRate}%)`, value: money(billing.tax) });
+  }
+  amountTotals.push({ label: 'Grand total', value: money(billing.grandTotal) });
+  amountTotals.push({
+    label: 'Deposit already paid (credit)',
+    value: money(billing.depositPaid),
+  });
+  amountTotals.push({
+    label: 'Balance due now',
+    value: money(billing.balanceDue),
+    emphasize: true,
+  });
+  blocks.push({ type: 'totals', totals: amountTotals });
+
+  if (str(values.paymentInstructions)) {
+    blocks.push({
+      type: 'paragraph',
+      text: `Payment details: ${str(values.paymentInstructions)}`,
     });
   }
   if (str(values.notes)) {
@@ -1153,6 +1258,63 @@ function buildTattoo(values: Record<string, unknown>, blocks: DocBlock[]): DocBl
   blocks.push({
     type: 'paragraph',
     text: 'Client signature __________________ Date ______   Artist signature __________________ Date ______',
+  });
+  return blocks;
+}
+
+function buildMinorTattoo(values: Record<string, unknown>, blocks: DocBlock[]): DocBlock[] {
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: 'Studio', value: str(values.studioName) },
+      { label: 'Artist', value: str(values.artistName) },
+      { label: 'License #', value: str(values.studioLicense) },
+      { label: 'Minor', value: str(values.minorName) },
+      { label: 'Minor DOB', value: str(values.minorDob) },
+      { label: 'Minor phone', value: str(values.minorPhone) },
+      { label: 'Guardian', value: str(values.guardianName) },
+      { label: 'Relationship', value: str(values.guardianRelationship) },
+      { label: 'Guardian phone', value: str(values.guardianPhone) },
+      { label: 'Guardian email', value: str(values.guardianEmail) },
+      { label: 'Guardian address', value: str(values.guardianAddress) },
+      { label: 'Placement', value: str(values.placement) },
+      { label: 'Session date', value: str(values.sessionDate) },
+      { label: 'Guardian ID verified', value: values.guardianIdVerified ? 'Yes' : 'No' },
+      { label: 'Minor ID verified', value: values.minorIdVerified ? 'Yes' : 'No' },
+      { label: 'Aftercare provided', value: values.aftercareProvided ? 'Yes' : 'No' },
+    ].filter((p) => p.value),
+  });
+  blocks.push({ type: 'paragraph', text: `Design: ${str(values.designDescription)}` });
+  blocks.push({ type: 'clauses', clauses: enabledClauses(values) });
+  blocks.push({
+    type: 'paragraph',
+    text:
+      'Guardian signature __________________ Date ______   Artist signature __________________ Date ______   Minor signature (if required) __________________ Date ______',
+  });
+  return blocks;
+}
+
+function buildPiercing(values: Record<string, unknown>, blocks: DocBlock[]): DocBlock[] {
+  blocks.push({
+    type: 'kv',
+    pairs: [
+      { label: 'Studio', value: str(values.studioName) },
+      { label: 'Piercer', value: str(values.piercerName) },
+      { label: 'Client', value: str(values.clientName) },
+      { label: 'DOB', value: str(values.clientDob) },
+      { label: 'Phone', value: str(values.clientPhone) },
+      { label: 'Email', value: str(values.clientEmail) },
+      { label: 'Jewelry', value: str(values.jewelryType) },
+      { label: 'Placement', value: str(values.placement) },
+      { label: 'Session date', value: str(values.sessionDate) },
+      { label: 'ID verified', value: values.idVerified ? 'Yes' : 'No' },
+      { label: 'Aftercare provided', value: values.aftercareProvided ? 'Yes' : 'No' },
+    ].filter((p) => p.value),
+  });
+  blocks.push({ type: 'clauses', clauses: enabledClauses(values) });
+  blocks.push({
+    type: 'paragraph',
+    text: 'Client signature __________________ Date ______   Piercer signature __________________ Date ______',
   });
   return blocks;
 }

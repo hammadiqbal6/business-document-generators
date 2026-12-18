@@ -40,7 +40,8 @@ function extractToolCopy(slug) {
   const estimates = fs.readFileSync(path.join(root, 'src/data/tools/estimates.ts'), 'utf8');
   const contracts = fs.readFileSync(path.join(root, 'src/data/tools/contracts.ts'), 'utf8');
   const forms = fs.readFileSync(path.join(root, 'src/data/tools/forms-creative.ts'), 'utf8');
-  const blob = `${estimates}\n${contracts}\n${forms}`;
+  const longtail = fs.readFileSync(path.join(root, 'src/data/tools/longtail-expansion.ts'), 'utf8');
+  const blob = `${estimates}\n${contracts}\n${forms}\n${longtail}`;
   const re = new RegExp(`slug:\\s*'${slug}'[\\s\\S]*?updatedAt:\\s*'[^']+'`, 'm');
   const m = blob.match(re);
   if (!m) throw new Error(`Tool slug not found: ${slug}`);

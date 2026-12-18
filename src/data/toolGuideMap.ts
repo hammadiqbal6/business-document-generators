@@ -31,6 +31,13 @@ export const toolToGuides: Record<string, string[]> = {
     'line-item-totals-explained',
     'how-to-write-a-business-estimate',
   ],
+  'final-invoice-after-deposit': [
+    'invoice-payment-terms',
+    'contractor-invoice-example',
+    'invoice-vs-estimate',
+    'line-item-totals-explained',
+    'how-to-write-a-business-estimate',
+  ],
   'photography-contract-template': [
     'photography-contract-clauses',
     'freelance-payment-schedule-milestones',
@@ -43,6 +50,14 @@ export const toolToGuides: Record<string, string[]> = {
   'podcast-script-template': ['podcast-script-structure'],
   'real-estate-flyer-template': ['real-estate-flyer-what-to-include'],
   'tattoo-consent-form-template': [
+    'tattoo-consent-documentation',
+    'what-to-include-on-a-receipt',
+  ],
+  'minor-tattoo-consent-form': [
+    'tattoo-consent-documentation',
+    'what-to-include-on-a-receipt',
+  ],
+  'piercing-consent-form-template': [
     'tattoo-consent-documentation',
     'what-to-include-on-a-receipt',
   ],
@@ -170,12 +185,25 @@ export const toolToGuides: Record<string, string[]> = {
     'invoice-vs-estimate',
   ],
   'handyman-estimate': [
+    'handyman-estimate-disclaimer',
     'how-to-write-a-business-estimate',
     'how-to-price-a-job',
     'line-item-totals-explained',
     'invoice-vs-estimate',
   ],
   'pressure-washing-estimate': [
+    'how-to-write-a-business-estimate',
+    'how-to-price-a-job',
+    'line-item-totals-explained',
+    'invoice-vs-estimate',
+  ],
+  'gutter-cleaning-estimate': [
+    'how-to-write-a-business-estimate',
+    'how-to-price-a-job',
+    'line-item-totals-explained',
+    'invoice-vs-estimate',
+  ],
+  'window-cleaning-estimate': [
     'how-to-write-a-business-estimate',
     'how-to-price-a-job',
     'line-item-totals-explained',
@@ -206,9 +234,17 @@ export const guideToGuides: Record<string, string[]> = {
   'construction-estimate-that-wins-jobs': [
     'how-to-write-a-business-estimate',
     'how-to-price-a-job',
+    'handyman-estimate-disclaimer',
     'line-item-totals-explained',
     'invoice-vs-estimate',
     'contractor-invoice-example',
+  ],
+  'handyman-estimate-disclaimer': [
+    'how-to-write-a-business-estimate',
+    'how-to-price-a-job',
+    'construction-estimate-that-wins-jobs',
+    'what-is-a-change-order',
+    'invoice-vs-estimate',
   ],
   'photography-contract-clauses': [
     'videography-contract-clauses',
@@ -363,6 +399,7 @@ export const guideToGuides: Record<string, string[]> = {
 export const hubToGuides: Record<string, string[]> = {
   'estimates-invoices': [
     'how-to-price-a-job',
+    'handyman-estimate-disclaimer',
     'invoice-payment-terms',
     'what-is-a-change-order',
     'work-order-vs-purchase-order-vs-invoice',

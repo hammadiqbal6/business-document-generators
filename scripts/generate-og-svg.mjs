@@ -184,6 +184,7 @@ const toolFiles = [
   'src/data/tools/estimates.ts',
   'src/data/tools/contracts.ts',
   'src/data/tools/forms-creative.ts',
+  'src/data/tools/longtail-expansion.ts',
 ];
 const toolPairs = [];
 for (const rel of toolFiles) {

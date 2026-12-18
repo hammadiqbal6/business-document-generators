@@ -131,6 +131,8 @@ export const photographyContract: ToolDefinition = {
     tips: [
       'Attach a shot-list addendum rather than stuffing it into the fee clause.',
       'Collect a separate model release when images will be used in advertising.',
+      'Bill the retainer on /tools/deposit-invoice-template/ so the booking PDF matches the invoice number.',
+      'Studios that also ink clients keep session risk acknowledgements on /tools/tattoo-consent-form-template/, separate from photo usage rights here.',
     ],
     faq: [
       {
@@ -176,9 +178,11 @@ export const photographyContract: ToolDefinition = {
     'event-wedding-vendor-contract',
     'freelance-web-design-contract',
     'wedding-videography-contract-template',
+    'deposit-invoice-template',
+    'tattoo-consent-form-template',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-18',
 };
 
 export const videographyContract: ToolDefinition = {
@@ -198,7 +202,7 @@ export const videographyContract: ToolDefinition = {
     'Free corporate videography contract: shoot days, deliverables, deposit, licensing, revisions, cancellation. PDF/Word export. Not legal advice.',
   h1: 'Free Corporate Videography Contract',
   answerFirst:
-    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Ceremony-day coverage belongs on the wedding-day template linked below. For brand milestone films, use the video production contract. Not legal advice.',
+    'A corporate or commercial videography contract defines shoot days, crew, deliverable formats, revision rounds, payment, and channel licensing for brand films. Ceremony-day couple coverage belongs on the dedicated template linked below—not on this page. For brand milestone films, use the video production contract. Not legal advice.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: true,
   documentTitle: 'Videography Services Agreement',
@@ -255,8 +259,8 @@ export const videographyContract: ToolDefinition = {
     ],
     whatToInclude: [
       {
-        heading: 'Filming a wedding?',
-        body: 'Use the wedding videography contract at /tools/wedding-videography-contract-template/ for ceremony-to-reception coverage, highlight length, speech cutdowns, and rain plans. Keep this page for corporate and commercial brand films. Milestone-heavy productions with channel licenses: /tools/video-production-contract/ (video production contract).',
+        heading: 'Need a wedding contract? Use our Wedding Videography Contract Template →',
+        body: 'Ceremony-to-reception coverage, highlight length, speech cutdowns, and rain plans belong on /tools/wedding-videography-contract-template/—not on this corporate page. Keep this URL for brand films, commercials, and mixed commercial video. Milestone-heavy productions with channel licenses: /tools/video-production-contract/. Couples’ how-to: /guides/wedding-videography-contract/.',
       },
       {
         heading: 'What to include in a corporate videography contract',
@@ -293,6 +297,7 @@ export const videographyContract: ToolDefinition = {
       legalNotice,
       'Attach a shot list or rundown as an exhibit instead of stuffing every beat into the fee clause.',
       'Collect talent and location releases when faces or private property will appear in marketing cuts.',
+      'Body-art process films still need a signed studio consent on /tools/tattoo-consent-form-template/ before cameras roll on a session.',
     ],
     faq: [
       {
@@ -364,9 +369,10 @@ export const videographyContract: ToolDefinition = {
     'wedding-videography-contract-template',
     'simple-nda',
     'contractor-invoice',
+    'tattoo-consent-form-template',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-18',
 };
 
 /** Wedding-day preset of the videography contract fields — GSC: wedding videography / wedding videographer. */
@@ -543,7 +549,7 @@ export const weddingVideographyContract: ToolDefinition = {
     'event-wedding-vendor-contract',
   ],
   publishedAt: '2026-11-25',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-18',
 };
 
 /** Commercial / brand video preset — GSC: video production contract. */
@@ -784,7 +790,11 @@ export const freelanceWebContract: ToolDefinition = {
       body: 'Rivercode Studio agrees with Pine & Co. Retail on an eight-to-ten-page marketing redesign for $6,800 over about six weeks. Scope: responsive pages (home, about, three services, blog index, contact), one hour CMS training; excludes copy, photos, SEO retainer. Milestones: 30% ($2,040) on signing for wireframes, 40% on design approval, 30% on launch. Deposit $2,040 on signing.\n\nIP transfers on full payment for client-specific deliverables; Rivercode keeps third-party tools and pre-existing frameworks. Portfolio display allowed unless Pine requests confidentiality in writing before launch. Numbers are samples—have counsel tune IP and termination language for your state.',
     },
     commonMistakes: ['IP transfer before final payment', 'No feedback-turnaround SLA'],
-    tips: [legalNotice],
+    tips: [
+      legalNotice,
+      'Collect the kickoff deposit on /tools/deposit-invoice-template/ so milestone invoices stay sequential.',
+      'Comparing free contract PDFs to paid suites? See /studies/free-invoice-contract-tools-cost/.',
+    ],
     faq: [
       {
         question: 'Should freelancers use work-for-hire language?',
@@ -819,9 +829,15 @@ export const freelanceWebContract: ToolDefinition = {
     ],
     sources: contractSources,
   },
-  relatedSlugs: ['independent-contractor-agreement', 'simple-nda', 'service-agreement-template'],
+  relatedSlugs: [
+    'independent-contractor-agreement',
+    'simple-nda',
+    'service-agreement-template',
+    'deposit-invoice-template',
+    'tattoo-consent-form-template',
+  ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-18',
 };
 
 export const eventVendorContract: ToolDefinition = {
@@ -905,6 +921,7 @@ export const eventVendorContract: ToolDefinition = {
     tips: [
       legalNotice,
       'Store the signed PDF beside the quote and deposit receipt in one event folder.',
+      'Collect the date-hold deposit on /tools/deposit-invoice-template/ so the invoice number matches the contract.',
     ],
     faq: [
       {
@@ -945,9 +962,10 @@ export const eventVendorContract: ToolDefinition = {
     'videography-contract',
     'wedding-videography-contract-template',
     'catering-quote',
+    'deposit-invoice-template',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-18',
 };
 
 export const simpleNda: ToolDefinition = {
@@ -957,7 +975,7 @@ export const simpleNda: ToolDefinition = {
   category: 'contracts',
   primaryKeyword: 'simple NDA',
   secondaryKeywords: ['NDA template free', 'non disclosure agreement template', 'mutual NDA generator'],
-  title: 'Simple NDA Template: Free Mutual or One-Way',
+  title: 'Simple NDA: Free 1-Page Mutual or One-Way',
   metaDescription:
     'Free simple NDA template: mutual or one-way, definitions, exclusions, term and return rules. PDF/Word. Not legal advice—laws vary by jurisdiction.',
   h1: 'Simple NDA (Non-Disclosure Agreement) Generator',
@@ -1036,6 +1054,8 @@ export const simpleNda: ToolDefinition = {
       legalNotice,
       'Pair a signed NDA with the service or freelance contract that actually describes the paid work.',
       'Read /guides/nda-basics-for-freelancers/ before you send the booking link.',
+      'Client health disclosures for body-art sessions belong on /tools/tattoo-consent-form-template/, not inside an NDA.',
+      'Comparing free NDA PDFs to paid contract apps? See /studies/free-invoice-contract-tools-cost/.',
     ],
     faq: [
       {
@@ -1086,9 +1106,10 @@ export const simpleNda: ToolDefinition = {
     'independent-contractor-agreement',
     'service-agreement-template',
     'video-production-contract',
+    'tattoo-consent-form-template',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-18',
 };
 
 export const independentContractorAgreement: ToolDefinition = {
@@ -1215,6 +1236,7 @@ export const independentContractorAgreement: ToolDefinition = {
       legalNotice,
       'Pair this agreement with a W-9 (U.S.) collection process when Client will issue Form 1099-NEC.',
       'If the work is creative or web-related, cross-check milestones against your quote PDF.',
+      'Tattoo artists booking as 1099s still use /tools/tattoo-consent-form-template/ for client risk acknowledgements—this ICA does not replace studio consent.',
     ],
     faq: [
       {
@@ -1262,9 +1284,10 @@ export const independentContractorAgreement: ToolDefinition = {
     'service-agreement-template',
     'contractor-invoice',
     'quote-estimate-generator',
+    'tattoo-consent-form-template',
   ],
   publishedAt: '2026-11-13',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-18',
 };
 
 export const serviceAgreementTemplate: ToolDefinition = {
@@ -1391,6 +1414,8 @@ export const serviceAgreementTemplate: ToolDefinition = {
       legalNotice,
       'Attach an exhibit for equipment lists or SLAs instead of stuffing them into one paragraph.',
       'If you need contractor vs employee language, start from the independent contractor agreement.',
+      'Comparing free service PDFs to paid contract suites? See /studies/free-invoice-contract-tools-cost/.',
+      'Chair-rental studios that also ink clients keep consent paperwork on /tools/tattoo-consent-form-template/, not inside the services retainer.',
     ],
     faq: [
       {
@@ -1432,9 +1457,10 @@ export const serviceAgreementTemplate: ToolDefinition = {
     'freelance-web-design-contract',
     'simple-nda',
     'quote-estimate-generator',
+    'tattoo-consent-form-template',
   ],
   publishedAt: '2026-11-13',
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-18',
 };
 
 export const lienWaiverGenerator: ToolDefinition = {
@@ -1894,6 +1920,7 @@ export const scopeOfWorkTemplate: ToolDefinition = {
       'Put SAMPLE or illustrative on example dollar amounts so nobody treats demo figures as a bid.',
       'Link payment stages to visible milestones (inspection, punch list), not calendar vibes.',
       'If door-to-door home solicitation rules might apply, read the FTC Cooling-Off Rule in Sources—many ordinary booked remodel jobs are outside that rule, but some sales meetings are not.',
+      'Share confidential drawings under /tools/simple-nda/ before you circulate a priced SOW.',
     ],
     faq: [
       {
@@ -1935,7 +1962,8 @@ export const scopeOfWorkTemplate: ToolDefinition = {
     'construction-estimate-template',
     'independent-contractor-agreement',
     'work-order',
+    'simple-nda',
   ],
   publishedAt: '2026-12-09',
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-18',
 };

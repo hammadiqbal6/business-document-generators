@@ -69,12 +69,15 @@ const hubCopy: Record<
         { need: 'Flooring install bid', toolLabel: 'Flooring estimate template', toolSlug: 'flooring-estimate', why: 'Tear-out, underlayment, sq ft + waste' },
         { need: 'Handyman punch list', toolLabel: 'Handyman estimate template', toolSlug: 'handyman-estimate', why: 'Tasks, trip fee, materials' },
         { need: 'Exterior pressure wash', toolLabel: 'Pressure washing estimate', toolSlug: 'pressure-washing-estimate', why: 'House, driveway, deck sq ft' },
+        { need: 'Gutter clean / downspouts', toolLabel: 'Gutter cleaning estimate', toolSlug: 'gutter-cleaning-estimate', why: 'Linear feet, debris haul' },
+        { need: 'Window wash quote', toolLabel: 'Window cleaning estimate', toolSlug: 'window-cleaning-estimate', why: 'Panes, stories, interior/exterior' },
         { need: 'House cleaning quote', toolLabel: 'Cleaning estimate template', toolSlug: 'cleaning-estimate', why: 'Rooms, add-ons, before the visit' },
         { need: 'Scope change after approval', toolLabel: 'Change order template', toolSlug: 'change-order-template', why: 'Delta price, revised timeline' },
         { need: 'Buy materials / supplies', toolLabel: 'Purchase order template', toolSlug: 'purchase-order-template', why: 'Vendor PO with quantities' },
         { need: 'Track labor hours', toolLabel: 'Timesheet template', toolSlug: 'timesheet-template', why: 'Daily/weekly hours PDF' },
         { need: 'Bill for work or deposit', toolLabel: 'Free invoice generator for contractors', toolSlug: 'contractor-invoice', why: 'Totals, tax, balance due' },
         { need: 'Ask for money before work starts', toolLabel: 'Deposit / proforma invoice template', toolSlug: 'deposit-invoice-template', why: 'Full total, deposit due now, balance later' },
+        { need: 'Final bill after deposit paid', toolLabel: 'Final invoice after deposit', toolSlug: 'final-invoice-after-deposit', why: 'Full total, deposit credit, balance due' },
         { need: 'Progress draw / retainage', toolLabel: 'Progress invoice generator', toolSlug: 'progress-invoice', why: 'Contract value, % complete, retainage' },
         { need: 'Overdue invoice late fee', toolLabel: 'Invoice late fee calculator', toolSlug: 'invoice-late-fee-calculator', why: 'Days late, fee, reminder wording' },
         { need: 'House cleaning invoice', toolLabel: 'Cleaning service invoice', toolSlug: 'cleaning-service-invoice', why: 'Room/package line items' },
@@ -101,7 +104,12 @@ const hubCopy: Record<
       {
         question: 'Where do I start for a free estimate generator?',
         answer:
-          'Use /tools/quote-estimate-generator/ for mixed service scopes (the free estimate / quote estimate generator). For remodel bids or a construction quote with allowances, use /tools/construction-estimate-template/ instead. Specialty crews can open roofing, painting, landscaping, flooring, handyman, pressure washing, or cleaning estimate presets.',
+          'Use /tools/quote-estimate-generator/ for mixed service scopes (the free estimate / quote estimate generator). For remodel bids or a construction quote with allowances, use /tools/construction-estimate-template/ instead. Specialty crews can open roofing, painting, landscaping, flooring, handyman, /tools/pressure-washing-estimate/, or cleaning estimate presets. Ask for money before work starts with /tools/deposit-invoice-template/.',
+      },
+      {
+        question: 'How do free Docuklin PDFs compare to paid invoice software?',
+        answer:
+          'Docuklin exports stay free, local, and watermark-free. For a dated snapshot of free-tier caps and branding on other invoice or contract apps, read /studies/free-invoice-contract-tools-cost/ before you promise a client a clean PDF from a SaaS trial.',
       },
       {
         question: 'Do these tools store my client data?',
@@ -190,22 +198,23 @@ const hubCopy: Record<
     ],
   },
   forms: {
-    title: 'Free Client Forms: Tattoo Consent & Rental',
+    title: 'Free Client Forms: Tattoo, Piercing & Rental',
     description:
-      'Free fillable client forms for studios and landlords: tattoo consent and rental application with PDF/Word export in your browser—no signup.',
+      'Free fillable client forms for studios and landlords: tattoo, minor tattoo, piercing consent, and rental application with PDF/Word export—no signup.',
     intro:
       'Capture client acknowledgements and rental screening details with fillable forms you preview live and export as PDF or DOCX—then follow your local health or fair-housing rules. These forms sit beside Docuklin’s contractor and freelancer paperwork (estimates, invoices, contracts) but keep operational records separate from pricing PDFs. Timesheets and purchase orders live under Estimates & Invoices, not this forms hub.',
     whenToUse:
-      'The tattoo consent form is for studio risk acknowledgements and aftercare notes before a session. The rental application gathers employment, income, and household details for screening—pair it with official fair-housing guidance and your local landlord-tenant rules. If you also need to price a job or bill a client, jump to the estimates & invoices hub rather than stretching a consent form into an invoice.',
+      'Adult tattoo consent and piercing consent cover studio risk acknowledgements and aftercare before a session. The minor tattoo consent form is only for jurisdictions that allow guardian-authorized work. The rental application gathers employment, income, and household details for screening—pair it with official fair-housing guidance and your local landlord-tenant rules. If you also need to price a job or bill a client, jump to the estimates & invoices hub rather than stretching a consent form into an invoice.',
     whatFor: [
-      'Consent forms document that a client received risk and aftercare information before a body-art procedure—rules vary by jurisdiction and are not medical advice.',
+      'Consent forms document that a client (or guardian) received risk and aftercare information before a body-art procedure—rules vary by jurisdiction and are not medical advice.',
       'Rental applications collect screening details so a landlord can evaluate an applicant; they do not create a tenancy by themselves and must follow fair-housing rules.',
       'Both are operational records you should store in your own system after export—this site does not keep form submissions.',
       'Freelancers and small contractors often keep these alongside contracts and invoices; use the matching hubs when you need pricing or agreement language instead.',
     ],
     whatToInclude: [
       'Studio or property identity, client/applicant name, date, and contact details.',
-      'For tattoo consent: procedure description, risk acknowledgements, aftercare notes, and signature lines your local rules require.',
+      'For tattoo or piercing consent: procedure description (and jewelry for piercings), risk acknowledgements, aftercare notes, and signature lines your local rules require.',
+      'For minor tattoo consent: guardian authority, ID checks, and clear jurisdiction caveats—many places restrict or ban tattooing minors.',
       'For rental applications: household members, employment/income fields, authorization to screen, and any locally required disclosures.',
       'A retention note in your own process—export PDF/DOCX and file it where you keep other client records.',
     ],
@@ -221,6 +230,8 @@ const hubCopy: Record<
       headers: ['Need', 'Use this tool', 'Remember'],
       rows: [
         { need: 'Studio risk acknowledgement', toolLabel: 'Tattoo consent form', toolSlug: 'tattoo-consent-form-template', why: 'Rules vary by state; not medical advice' },
+        { need: 'Parent / guardian tattoo consent', toolLabel: 'Minor tattoo consent form', toolSlug: 'minor-tattoo-consent-form', why: 'Only where local law allows minors' },
+        { need: 'Body piercing acknowledgement', toolLabel: 'Piercing consent form', toolSlug: 'piercing-consent-form-template', why: 'Jewelry, placement, aftercare' },
         { need: 'Screen a prospective tenant', toolLabel: 'Rental application', toolSlug: 'rental-lease-application', why: 'Fair housing + screening authorization' },
       ],
     },
@@ -228,7 +239,12 @@ const hubCopy: Record<
       {
         question: 'Is a tattoo consent form legally required?',
         answer:
-          'Many jurisdictions require informed consent and record retention for body art. Check your state or local health department—not this template alone.',
+          'Many jurisdictions require informed consent and record retention for body art. Check your state or local health department—not this template alone. Draft the fillable PDF at /tools/tattoo-consent-form-template/ and pair it with /guides/tattoo-consent-documentation/.',
+      },
+      {
+        question: 'Can I tattoo a minor with parental consent?',
+        answer:
+          'Only where local law allows it. Many places ban tattooing under 18 or require notarized guardian forms. Use /tools/minor-tattoo-consent-form/ only after you confirm the rules—not as a workaround.',
       },
       {
         question: 'Does a rental application create a lease?',

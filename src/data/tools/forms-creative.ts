@@ -145,7 +145,12 @@ export const tattooConsent: ToolDefinition = {
     ],
     sources: formSources,
   },
-  relatedSlugs: ['simple-nda', 'photography-contract-template'],
+  relatedSlugs: [
+    'minor-tattoo-consent-form',
+    'piercing-consent-form-template',
+    'simple-nda',
+    'photography-contract-template',
+  ],
   publishedAt: '2026-10-19',
   updatedAt: '2026-12-09',
 };
@@ -243,6 +248,7 @@ export const rentalApplication: ToolDefinition = {
     tips: [
       'Not legal advice. Pair approved applications with a proper lease reviewed for your jurisdiction.',
       'Disclose application fees where required by local law.',
+      'Studios that also take walk-in clients keep body-art consent on /tools/tattoo-consent-form-template/, separate from this rental packet.',
     ],
     faq: [
       {
@@ -278,9 +284,9 @@ export const rentalApplication: ToolDefinition = {
     ],
     sources: formSources,
   },
-  relatedSlugs: ['simple-nda', 'quote-estimate-generator'],
+  relatedSlugs: ['simple-nda', 'quote-estimate-generator', 'tattoo-consent-form-template'],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-18',
 };
 
 export const podcastScript: ToolDefinition = {
@@ -369,6 +375,7 @@ export const podcastScript: ToolDefinition = {
       'Record cold open twice; pick the better energy in edit.',
       'Use this free podcast script template before you hit record so timed segments and sponsor reads stay visible.',
       'Read the podcast script structure guide for a 28-minute interview outline, then export PDF from this page.',
+      'Studio interviews that film tattoo sessions still need /tools/tattoo-consent-form-template/ for client risk acknowledgements—this script is not a waiver.',
     ],
     faq: [
       {
@@ -409,9 +416,14 @@ export const podcastScript: ToolDefinition = {
     ],
     sources: [ftcEndorsements],
   },
-  relatedSlugs: ['real-estate-flyer-template', 'videography-contract', 'quote-estimate-generator'],
+  relatedSlugs: [
+    'real-estate-flyer-template',
+    'videography-contract',
+    'quote-estimate-generator',
+    'tattoo-consent-form-template',
+  ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-18',
 };
 
 export const realEstateFlyer: ToolDefinition = {
