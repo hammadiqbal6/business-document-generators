@@ -32,7 +32,7 @@ describe('deposit invoice template generator', () => {
     expect(buildPageTitle(tool.title).length).toBeLessThanOrEqual(60);
     expect(tool.metaDescription.length).toBeGreaterThanOrEqual(70);
     expect(tool.metaDescription.length).toBeLessThanOrEqual(160);
-    expect(tool.h1).toBe('Free Deposit Invoice Template');
+    expect(tool.h1).toBe('Free Deposit Invoice Template (50% & Proforma)');
 
     const howTo = howToJsonLd({
       name: `How to use the ${tool.shortName} generator`,
@@ -48,11 +48,11 @@ describe('deposit invoice template generator', () => {
   it('computes deposit due and remaining balance from percent mode defaults', () => {
     const tool = getToolBySlug(SLUG)!;
     const billing = computeDepositInvoice(tool.defaults);
-    // $12,500 × 8.31% tax = $1,038.75; grand = $13,538.75; 30% deposit = $4,061.63
+    // $12,500 × 8.31% tax = $1,038.75; grand = $13,538.75; 50% deposit = $6,769.38
     expect(billing.tax).toBe(1038.75);
     expect(billing.grandTotal).toBe(13538.75);
-    expect(billing.depositDue).toBe(4061.63);
-    expect(billing.balanceRemaining).toBe(9477.12);
+    expect(billing.depositDue).toBe(6769.38);
+    expect(billing.balanceRemaining).toBe(6769.37);
     expect(billing.isProforma).toBe(false);
   });
 
@@ -79,7 +79,7 @@ describe('deposit invoice template generator', () => {
     expect(depositText).toMatch(/Deposit Invoice/i);
     expect(depositText).toMatch(/Deposit due now/i);
     expect(depositText).toMatch(/Remaining balance/i);
-    expect(depositText).toContain('4,061.63');
+    expect(depositText).toContain('6,769.38');
 
     const proformaBlocks = buildDocumentBlocks(tool, {
       ...tool.defaults,

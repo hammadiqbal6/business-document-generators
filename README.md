@@ -168,6 +168,7 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Done (as of 2026-12-18)
 
+- **Internal links (striking-distance + study):** contextual inbound links + `relatedSlugs` / `relatedToolSlugs` so deposit invoice, simple NDA, pressure washing estimate, tattoo consent, and `/studies/free-invoice-contract-tools-cost/` each have many distinct source pages (≥15 tools / ≥8 study). Vitest `tests/internal-link-targets.test.ts`. Wedding hub exact anchor verified. See `docs/GROWTH-STATUS.md`.
 - **GSC “Page with redirect” follow-up:** Sitemap locs already final 200s; GSC noise was intentional http/www/receipt 301s plus www→apex→alias **chains**. Worker now single-hops absolute redirects (path aliases + `/index.html` + slash; `www` in `LEGACY_REDIRECT_HOSTS`). Cloudflare Dynamic Redirect adds www alias single-hops. Do not Validate-fix expecting redirect sources to become 200. Policy stay-current 2026-12-18 (Dec core completed duration; Jan 2027 core Information; spam policies still 2026-11-23). ads.txt / AdSense / IndexNow untouched.
 - See `docs/GROWTH-STATUS.md` for full Done / Remaining.
 
@@ -183,6 +184,7 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Remaining (as of 2026-12-18)
 
+- After deploy of internal-link boost: IndexNow + GSC Request indexing for deposit invoice, simple NDA, pressure washing, tattoo consent, and the cost study.
 - After deploy: confirm Worker absolute `Location` on apex path aliases; optional disable general zone www→apex rule once Worker www hops are verified. Do not Validate-fix http/www “Page with redirect” as if they should return 200.
 - See `docs/GROWTH-STATUS.md` Remaining for IndexNow / GSC Request indexing / GA4 key event / owner ops.
 

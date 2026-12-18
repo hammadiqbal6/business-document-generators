@@ -283,7 +283,9 @@ export const contractorInvoice: ToolDefinition = {
       'Send PDF plus a plain-text payment reminder.',
       'Price the job first with the free quote generator at /tools/quote-estimate-generator/ or the construction estimate generator at /tools/construction-estimate-template/.',
       'For contract draws with retainage and balance-to-finish, use /tools/progress-invoice/.',
+      'Bill a deposit-only request on /tools/deposit-invoice-template/ before the first progress draw.',
       'When a deposit clears, mark the invoice paid and keep a payment receipt in the job file.',
+      'Comparing paid invoicing apps? Read /studies/free-invoice-contract-tools-cost/ for a dated free-tier snapshot.',
       'Free PDF export—no signup, no watermark; drafts stay in this browser only.',
     ],
     faq: [
@@ -341,7 +343,7 @@ export const contractorInvoice: ToolDefinition = {
     'work-order',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-18',
 };
 
 export const cleaningInvoice: ToolDefinition = {
@@ -433,7 +435,10 @@ export const cleaningInvoice: ToolDefinition = {
     tips: [
       'Offer first-clean deep-clean pricing separately from maintenance cleans.',
       'Use this free cleaning service invoice template to match the same line labels on quote and invoice day.',
+      'Collect a first-visit deposit on /tools/deposit-invoice-template/ when you need money before the crew rolls.',
+      'Exterior soft-wash or driveway work belongs on /tools/pressure-washing-estimate/, not on a house-clean invoice.',
       'Read the cleaning invoice rates guide for move-out and recurring examples, then return here to export PDF.',
+      'Free local PDF vs SaaS trials: /studies/free-invoice-contract-tools-cost/.',
     ],
     faq: [
       {
@@ -466,12 +471,14 @@ export const cleaningInvoice: ToolDefinition = {
   },
   relatedSlugs: [
     'cleaning-estimate',
+    'deposit-invoice-template',
+    'pressure-washing-estimate',
     'invoice-late-fee-calculator',
     'quote-estimate-generator',
     'catering-quote',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-18',
 };
 
 export const cateringQuote: ToolDefinition = {
@@ -577,6 +584,7 @@ export const cateringQuote: ToolDefinition = {
     tips: [
       'Separate food, labor, and rentals so clients can trim scope cleanly.',
       'Store the accepted quote beside the signed vendor contract and deposit receipt.',
+      'Bill the hold-the-date deposit on /tools/deposit-invoice-template/ so AP sees the same quote number.',
       'Re-quote after the validity window if food or labor costs change.',
     ],
     faq: [
@@ -619,7 +627,7 @@ export const cateringQuote: ToolDefinition = {
     'deposit-invoice-template',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-18',
 };
 
 export const quoteEstimate: ToolDefinition = {
@@ -762,8 +770,9 @@ export const quoteEstimate: ToolDefinition = {
     tips: [
       'Number every estimate and archive the exported file.',
       'After acceptance, use Convert to invoice (or open /tools/contractor-invoice/) so line items match what the client approved.',
-      'When the client pays a deposit, mark the invoice paid and keep a payment receipt in the job file.',
+      'When you need money before work starts, bill the deposit on /tools/deposit-invoice-template/, then mark it paid when funds clear.',
       'For full remodel bids with allowances, switch to the construction estimate template at /tools/construction-estimate-template/.',
+      'Comparing free PDF tools to paid invoice apps? See /studies/free-invoice-contract-tools-cost/.',
     ],
     faq: [
       {
@@ -833,7 +842,7 @@ export const quoteEstimate: ToolDefinition = {
     'catering-quote',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-18',
 };
 
 export const receiptGenerator: ToolDefinition = {
@@ -1077,6 +1086,7 @@ export const workOrder: ToolDefinition = {
     tips: [
       'Link WO numbers to the original estimate number.',
       'After the crew signs off, bill completed lines on /tools/contractor-invoice/.',
+      'Collect a materials deposit on /tools/deposit-invoice-template/ before you dispatch the work order when parts must be ordered first.',
     ],
     faq: [
       {
@@ -1111,12 +1121,13 @@ export const workOrder: ToolDefinition = {
     'quote-estimate-generator',
     'construction-estimate-template',
     'contractor-invoice',
+    'deposit-invoice-template',
     'purchase-order-template',
     'change-order-template',
     'scope-of-work-template',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-18',
 };
 
 export const timesheetTemplate: ToolDefinition = {
@@ -1498,6 +1509,7 @@ export const changeOrderTemplate: ToolDefinition = {
     tips: [
       'Photo the condition before covering it up; note the photo log in the reason field.',
       'After signature, update the next progress invoice to include the CO number.',
+      'If the change needs money before materials ship, bill that portion on /tools/deposit-invoice-template/.',
     ],
     faq: [
       {
@@ -1537,13 +1549,14 @@ export const changeOrderTemplate: ToolDefinition = {
     'quote-estimate-generator',
     'construction-estimate-template',
     'contractor-invoice',
+    'deposit-invoice-template',
     'progress-invoice',
     'work-order',
     'lien-waiver-generator',
     'scope-of-work-template',
   ],
   publishedAt: '2026-11-13',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-18',
 };
 
 export const progressInvoice: ToolDefinition = {
@@ -1718,6 +1731,7 @@ export const progressInvoice: ToolDefinition = {
       'Mirror the same party names and job address you used on the estimate and change orders.',
       'When the draw clears, mark the invoice paid and keep a payment receipt in the job file.',
       'For open line-item billing without percent complete, use /tools/contractor-invoice/ instead.',
+      'Kickoff deposits before App 1 belong on /tools/deposit-invoice-template/, not as a fake percent-complete draw.',
     ],
     faq: [
       {
@@ -2222,6 +2236,7 @@ export const invoiceLateFeeCalculator: ToolDefinition = {
       'Put the late-fee rule on the original invoice so the reminder is not a surprise.',
       'After they pay, mark the invoice paid and keep a payment receipt that references the same invoice number.',
       'Keep the calculation PDF with the invoice in your records—IRS guidance expects documents that support gross receipts.',
+      'Deposit-first jobs should collect on /tools/deposit-invoice-template/ before you chase late fees on the balance.',
     ],
     faq: [
       {
@@ -2257,9 +2272,14 @@ export const invoiceLateFeeCalculator: ToolDefinition = {
     ],
     sources: estimateSources,
   },
-  relatedSlugs: ['contractor-invoice', 'progress-invoice', 'cleaning-service-invoice'],
+  relatedSlugs: [
+    'contractor-invoice',
+    'deposit-invoice-template',
+    'progress-invoice',
+    'cleaning-service-invoice',
+  ],
   publishedAt: '2026-11-19',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-18',
 };
 
 /** Trade preset of the construction estimate fields — roofing defaults only. */
@@ -2365,6 +2385,7 @@ export const roofingEstimate: ToolDefinition = {
       'Photo the existing roof and attic ventilation before you price.',
       'Match line labels on the later contractor invoice so AP can follow the job.',
       'When scope shifts after tear-off, use /tools/change-order-template/ before ordering extras.',
+      'Soft-wash or driveway cleaning next to the reroof belongs on /tools/pressure-washing-estimate/, not buried in shingle lines.',
     ],
     faq: [
       {
@@ -2408,9 +2429,10 @@ export const roofingEstimate: ToolDefinition = {
     'painting-estimate',
     'landscaping-estimate',
     'flooring-estimate',
+    'pressure-washing-estimate',
   ],
   publishedAt: '2026-11-19',
-  updatedAt: '2026-11-25',
+  updatedAt: '2026-12-18',
 };
 
 /** Trade preset of the construction estimate fields — painting defaults only. */
@@ -2515,6 +2537,7 @@ export const paintingEstimate: ToolDefinition = {
       'Walk the job with a moisture meter on suspect exterior trim before you lock a price.',
       'Take before photos of existing damage so punch-list debates stay fair.',
       'If the client adds a room mid-job, use /tools/change-order-template/ instead of a verbal yes.',
+      'Wash siding or decks before paint day with /tools/pressure-washing-estimate/ so prep is priced, not assumed.',
     ],
     faq: [
       {
@@ -2557,9 +2580,10 @@ export const paintingEstimate: ToolDefinition = {
     'roofing-estimate',
     'landscaping-estimate',
     'flooring-estimate',
+    'pressure-washing-estimate',
   ],
   publishedAt: '2026-11-19',
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-18',
 };
 
 /** Trade preset — landscaping / hardscape estimate (supports estimate cluster; long-tail). */
@@ -2661,6 +2685,7 @@ export const landscapingEstimate: ToolDefinition = {
       'Photo existing grades and irrigation heads before you dig.',
       'Match line labels on the later contractor invoice so AP can follow the job.',
       'When the client adds a retaining wall mid-job, use /tools/change-order-template/.',
+      'Patio and driveway wash-downs before hardscape day: /tools/pressure-washing-estimate/.',
     ],
     faq: [
       {
@@ -2697,9 +2722,10 @@ export const landscapingEstimate: ToolDefinition = {
     'painting-estimate',
     'flooring-estimate',
     'contractor-invoice',
+    'pressure-washing-estimate',
   ],
   publishedAt: '2026-11-25',
-  updatedAt: '2026-11-25',
+  updatedAt: '2026-12-18',
 };
 
 /** Trade preset — flooring estimate (supports estimate / quote long-tails). */
@@ -2939,7 +2965,7 @@ export const handymanEstimate: ToolDefinition = {
     tips: [
       'Photo existing hinges and supply lines before you price.',
       'Match line labels on the later contractor invoice.',
-      'For pressure-washing or cleaning-only bids, use the matching trade presets instead.',
+      'For pressure-washing-only bids, open /tools/pressure-washing-estimate/; for house cleans, use /tools/cleaning-estimate/.',
     ],
     faq: [
       {

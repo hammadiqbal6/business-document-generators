@@ -36,12 +36,14 @@ export const guides: Guide[] =
     "metaDescription": "Remodel bid checklist: photos, allowances, deposit follow-up, bathroom example. Fill the PDF in the construction quote generator—not a second template.",
     "answerFirst": "A construction estimate that wins jobs leads with clarity: site photos, measurable scope, labor vs materials, allowances, exclusions, deposit terms, and a validity date—then a short follow-up before expiry. This guide is the bid-presentation checklist; fill the PDF in the free construction quote and estimate generator, not the general service estimate tool.",
     "publishedAt": "2026-10-19",
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-18",
     "relatedToolSlugs": [
       "construction-estimate-template",
       "contractor-invoice",
       "work-order",
-      "quote-estimate-generator"
+      "quote-estimate-generator",
+      "pressure-washing-estimate",
+      "deposit-invoice-template"
     ],
     "relatedGuideSlugs": [
       "line-item-totals-explained",
@@ -212,11 +214,13 @@ export const guides: Guide[] =
     "metaDescription": "Learn retainer, cancellation, copyright, and usage clauses for photography contracts. Free editable template. Not legal advice.",
     "answerFirst": "Most photography contracts need six core clauses: scope with date, hours, and locations; payment and retainer; deliverables and timeline; image usage or license; cancellation; and liability limits. Add model releases when recognizable people appear outside the paying client. Draft yours in the free photography contract template, then have counsel review. You'll keep the same labels when you bill.",
     "publishedAt": "2026-10-19",
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-18",
     "relatedToolSlugs": [
       "photography-contract-template",
       "videography-contract",
-      "simple-nda"
+      "simple-nda",
+      "tattoo-consent-form-template",
+      "deposit-invoice-template"
     ],
     "relatedGuideSlugs": [
       "videography-contract-clauses",
@@ -356,9 +360,10 @@ export const guides: Guide[] =
     "metaDescription": "Build catering quotes with per-guest pricing, staff fees, service charges, tax, and deposit terms. Free catering quote generator included.",
     "answerFirst": "A clear catering quote lists the event basics, menu, per-guest or package pricing, staff hours, service fee versus gratuity, tax, guest-count rules, and deposit terms. Deposit size and balance timing are working patterns, not fixed rules. Many caterers use a deposit to hold the date and collect the balance once the final count locks.",
     "publishedAt": "2026-10-19",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-18",
     "relatedToolSlugs": [
       "catering-quote",
+      "deposit-invoice-template",
       "quote-estimate-generator"
     ],
     "relatedGuideSlugs": [
@@ -400,7 +405,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "How should deposits, tastings, and contract timing appear?",
-        "body": "A deposit holds the date and may credit toward the final invoice, with twenty-five to fifty percent deposits a common working pattern for caterers who need to buy food and lock staff. Balance timing that lands several days before service is another working pattern you choose, not a legal requirement, so write your numbers plainly on the quote. Balance timing that lands several days before service is another working pattern, not a legal requirement.\n\nSay the quiet assumption out loud in the document.\n\nChoose numbers that match your food-cost exposure and write them on the quote. Until deposit and signed event agreement land, treat the quote as an offer subject to availability. After signing, convert line items into invoices using the same per-guest math.\n\nTasting fees belong on the quote as their own line with a note if the fee credits toward the event total when the client books. State what happens to the deposit if the client cancels inside a stated window, matching your event contract language. The SBA’s stay-compliant guidance is a useful reminder to keep licenses, written terms, and records organized as you grow. Pair deposit language with a clear validity date on proteins and seasonal items so you can revise the quote before prep begins.\n\nIf two people can read the same paragraph and walk away with different obligations, rewrite it until the obligation sits in a sentence you could defend on a phone call.\n\nDon't imply the terms. Write them."
+        "body": "A deposit holds the date and may credit toward the final invoice, with twenty-five to fifty percent deposits a common working pattern for caterers who need to buy food and lock staff. Balance timing that lands several days before service is another working pattern you choose, not a legal requirement, so write your numbers plainly on the quote. Balance timing that lands several days before service is another working pattern, not a legal requirement.\n\nSay the quiet assumption out loud in the document.\n\nChoose numbers that match your food-cost exposure and write them on the quote. Until deposit and signed event agreement land, treat the quote as an offer subject to availability. After signing, convert line items into invoices using the same per-guest math. Bill the hold-the-date amount on /tools/deposit-invoice-template/ so the invoice number matches the quote.\n\nTasting fees belong on the quote as their own line with a note if the fee credits toward the event total when the client books. State what happens to the deposit if the client cancels inside a stated window, matching your event contract language. The SBA’s stay-compliant guidance is a useful reminder to keep licenses, written terms, and records organized as you grow. Pair deposit language with a clear validity date on proteins and seasonal items so you can revise the quote before prep begins.\n\nIf two people can read the same paragraph and walk away with different obligations, rewrite it until the obligation sits in a sentence you could defend on a phone call.\n\nDon't imply the terms. Write them."
       },
       {
         "heading": "What does a worked catering lunch quote look like?",
@@ -651,9 +656,10 @@ export const guides: Guide[] =
     "metaDescription": "What belongs on a residential rental application, authorization to verify, and fair housing basics. Free application form generator.",
     "answerFirst": "Use one consistent rental application for every prospect: the same questions on contact details, housing history, job and income, occupants, and screening authorization. Apply the same written criteria to every applicant for a given unit. Start with HUD’s fair housing resources, then confirm state and local rules with counsel before you finalize questions.",
     "publishedAt": "2026-10-20",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-18",
     "relatedToolSlugs": [
-      "rental-lease-application"
+      "rental-lease-application",
+      "tattoo-consent-form-template"
     ],
     "relatedGuideSlugs": [
       "what-to-include-on-a-receipt",
@@ -801,12 +807,13 @@ export const guides: Guide[] =
     "metaDescription": "Invoice vs estimate vs quote: what each document does, when to send it, and how to turn an accepted estimate into an invoice. Free templates.",
     "answerFirst": "An estimate or quote proposes price before work. An invoice requests payment for work done or due. Quotes are often treated as firmer fixed offers; estimates may leave more room for discovery. Keep matching line items when you convert an accepted offer into billing, and use separate document titles so AP never confuses an offer with a demand for payment.",
     "publishedAt": "2026-10-20",
-    "updatedAt": "2026-11-29",
+    "updatedAt": "2026-12-18",
     "legalNote": "This article is not legal or tax advice. Recordkeeping and tax rules vary by jurisdiction. Confirm requirements with a qualified professional for your situation.",
     "relatedToolSlugs": [
       "quote-estimate-generator",
       "construction-estimate-template",
-      "contractor-invoice"
+      "contractor-invoice",
+      "deposit-invoice-template"
     ],
     "relatedGuideSlugs": [
       "how-to-write-a-business-estimate",
@@ -1284,11 +1291,13 @@ export const guides: Guide[] =
     "metaDescription": "How to write a receipt of payment: who paid, amount, method, invoice reference, and balance. Mark the invoice paid and keep a copy with the job file.",
     "answerFirst": "Show who paid whom, the date, a unique receipt number, the amount, the payment method, and what it covers. If it pays an invoice, add that invoice number. Example: $1,200 by card toward invoice 1047, tax shown separately. Keep a copy. This guide covers a payment receipt for goods or services, not a monthly rent receipt.",
     "publishedAt": "2026-10-21",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-18",
     "legalNote": "This article is not legal or tax advice. Recordkeeping and tax rules vary by jurisdiction. Confirm requirements with a qualified professional for your situation.",
     "relatedToolSlugs": [
       "contractor-invoice",
-      "quote-estimate-generator"
+      "deposit-invoice-template",
+      "quote-estimate-generator",
+      "tattoo-consent-form-template"
     ],
     "relatedGuideSlugs": [
       "invoice-vs-estimate",
@@ -1613,10 +1622,11 @@ export const guides: Guide[] =
     "metaDescription": "When freelancers need an NDA, one-way vs mutual, and what to read before signing. Free simple NDA template. This is not legal advice.",
     "answerFirst": "Use an NDA when you'll share or receive unreleased product plans, customer lists, financials, or unpublished campaigns. Read the confidential-information definition, permitted purpose, exclusions, and term before you sign. Draft the PDF in the free simple NDA template, then have counsel review—this guide is a reading checklist, not legal advice.",
     "publishedAt": "2026-10-21",
-    "updatedAt": "2026-12-04",
+    "updatedAt": "2026-12-18",
     "relatedToolSlugs": [
       "simple-nda",
-      "freelance-web-design-contract"
+      "freelance-web-design-contract",
+      "tattoo-consent-form-template"
     ],
     "relatedGuideSlugs": [
       "freelance-payment-schedule-milestones",
@@ -2542,10 +2552,12 @@ export const guides: Guide[] =
     "metaDescription": "Write a business estimate or quote: scope, line items, tax, deposit, and a validity date. Clear examples plus a free generator—no invented rates.",
     "answerFirst": "A business estimate or quote names the client, describes measurable scope, prices labor and materials on clear lines, shows tax and any deposit, and ends with a validity date. Clients compare service quotes on clarity first. Draft it in the free estimate generator, then reuse the same lines when you invoice accepted work.",
     "publishedAt": "2026-11-13",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-18",
     "relatedToolSlugs": [
       "quote-estimate-generator",
-      "contractor-invoice"
+      "contractor-invoice",
+      "deposit-invoice-template",
+      "pressure-washing-estimate"
     ],
     "relatedGuideSlugs": [
       "invoice-vs-estimate",
@@ -3293,11 +3305,12 @@ export const guides: Guide[] =
     "metaDescription": "Progress billing contractor invoice example: accepted estimate lines, $1,000 deposit subtracted, $4,250 due in 15 days. Free invoice tool.",
     "answerFirst": "A progress contractor invoice repeats accepted estimate lines for work due now, subtracts deposits already paid, and shows balance due with a clear due date. In the sample below, invoice 220 subtracts a $1,000 deposit and leaves $4,250 due in 15 days. Build the same PDF in the contractor invoice tool. You'll keep the same labels when you bill.",
     "publishedAt": "2026-11-13",
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-18",
     "legalNote": "This article is not legal or tax advice. Recordkeeping and tax rules vary by jurisdiction. Confirm requirements with a qualified professional for your situation.",
     "relatedToolSlugs": [
       "contractor-invoice",
       "progress-invoice",
+      "deposit-invoice-template",
       "construction-estimate-template",
       "work-order"
     ],
@@ -3444,9 +3457,10 @@ export const guides: Guide[] =
     "metaDescription": "What Net 30, Net 15, EOM, and due on receipt mean on contractor invoices—plus how to write terms, set due dates, and keep payment records.",
     "answerFirst": "Invoice payment terms tell the client when money is due: Net 15, Net 30, EOM, or due on receipt. Put the same terms on the estimate and the invoice so AP isn't guessing. Pair late fees with counsel and state rules.",
     "publishedAt": "2026-11-19",
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-18",
     "relatedToolSlugs": [
       "contractor-invoice",
+      "deposit-invoice-template",
       "invoice-late-fee-calculator",
       "quote-estimate-generator"
     ],
@@ -3499,7 +3513,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "How do you write payment terms on a contractor invoice?",
-        "body": "Put three things in the header block: invoice date, payment terms phrase, and calendar due date. Then add payment instructions in plain language. Example header lines: Invoice date 2026-11-19 · Terms: Net 15 · Due: 2026-12-04 · Pay by ACH to the account on file.\n\nMatch the terms to whatever the signed estimate or contract already promised. Changing Net 30 to due on receipt on the final invoice without a conversation is how disputes start. If the job used progress billing, say which draw this invoice covers and subtract deposits already paid the way /guides/contractor-invoice-example/ walks through.\n\nDraft the PDF in /tools/contractor-invoice/ so quantity times rate, tax, amount paid, and balance due stay consistent. Keep the document titled Invoice. The SBA points small businesses toward staying legally compliant as they operate; clear written payment terms and retained copies support that habit without replacing licenses or insurance your state requires. Don't bury the terms in the footer."
+        "body": "Put three things in the header block: invoice date, payment terms phrase, and calendar due date. Then add payment instructions in plain language. Example header lines: Invoice date 2026-11-19 · Terms: Net 15 · Due: 2026-12-04 · Pay by ACH to the account on file.\n\nMatch the terms to whatever the signed estimate or contract already promised. Changing Net 30 to due on receipt on the final invoice without a conversation is how disputes start. If the job used progress billing, say which draw this invoice covers and subtract deposits already paid the way /guides/contractor-invoice-example/ walks through. Deposit-only kickoffs belong on /tools/deposit-invoice-template/ before the first progress invoice.\n\nDraft the PDF in /tools/contractor-invoice/ so quantity times rate, tax, amount paid, and balance due stay consistent. Keep the document titled Invoice. The SBA points small businesses toward staying legally compliant as they operate; clear written payment terms and retained copies support that habit without replacing licenses or insurance your state requires. Don't bury the terms in the footer. For a dated free-vs-paid software snapshot, see /studies/free-invoice-contract-tools-cost/."
       },
       {
         "heading": "How do Net 14, Net 15, and Net 30 compare in practice?",
@@ -3860,12 +3874,13 @@ export const guides: Guide[] =
     "metaDescription": "Freelance contract checklist: parties, scope, pay, IP, revisions, termination, and classification notes. Templates plus IRS contractor resources.",
     "answerFirst": "A freelance contract should name the parties, define the scope, set fees and invoice timing, state who owns the work product, cover revisions and kill fees, and explain how either side can end the job. Add confidentiality when needed. Templates help you draft; they aren't a substitute for advice on your facts.",
     "publishedAt": "2026-11-19",
-    "updatedAt": "2026-12-06",
+    "updatedAt": "2026-12-18",
     "relatedToolSlugs": [
       "freelance-web-design-contract",
       "independent-contractor-agreement",
       "service-agreement-template",
-      "simple-nda"
+      "simple-nda",
+      "deposit-invoice-template"
     ],
     "relatedGuideSlugs": [
       "freelance-web-design-contract-clauses",
@@ -3967,7 +3982,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "What belongs in payment and termination sections?",
-        "body": "Payment sections should state currency, total fee or rate, deposit, milestones, invoice timing, and late-payment consequences you actually enforce. Termination sections should say who can end the agreement, how much notice, what fees are due for work completed, and what happens to files and accounts.\n\nSkip revenge clauses you'll never use. Clear math beats dramatic language. If you bill Net 15, say so and use matching invoices later. If the client must pay a kill fee, define the trigger events.\n\nOral \"we'll figure it out\" endings are how portfolios and login access get stuck. Write the exit while everyone is still friendly."
+        "body": "Payment sections should state currency, total fee or rate, deposit, milestones, invoice timing, and late-payment consequences you actually enforce. Termination sections should say who can end the agreement, how much notice, what fees are due for work completed, and what happens to files and accounts.\n\nSkip revenge clauses you'll never use. Clear math beats dramatic language. If you bill Net 15, say so and use matching invoices later. Bill the kickoff deposit on /tools/deposit-invoice-template/ so milestone invoices stay sequential. If the client must pay a kill fee, define the trigger events.\n\nComparing free Docuklin PDFs to paid contract apps? See /studies/free-invoice-contract-tools-cost/ before you promise a client a watermark-free export from a SaaS trial.\n\nOral \"we'll figure it out\" endings are how portfolios and login access get stuck. Write the exit while everyone is still friendly."
       }
     ],
     "faq": [
@@ -3999,12 +4014,13 @@ export const guides: Guide[] =
     "metaDescription": "Price a job with labor, materials, and markup you can defend. Illustrative examples plus free estimate templates. No invented market rates.",
     "answerFirst": "To quote a job—also called pricing a job—add defendable labor, materials from supplier quotes, and markup for overhead and risk, then put the total on an estimate with a validity date. Samples here are illustrative, not market rates.",
     "publishedAt": "2026-11-22",
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-18",
     "relatedToolSlugs": [
       "quote-estimate-generator",
       "painting-estimate",
       "cleaning-estimate",
       "handyman-estimate",
+      "pressure-washing-estimate",
       "construction-estimate-template"
     ],
     "relatedGuideSlugs": [
@@ -4033,7 +4049,7 @@ export const guides: Guide[] =
     "sections": [
       {
         "heading": "How do you price a job from scratch?",
-        "body": "Start with scope, not the bottom line. Write what you'll deliver, exclude, and need from the client before you type a rate. Then estimate labor by phase (prep, install, punch) and pull materials from supplier quotes you keep in the job file.\n\nMarkup covers overhead, insurance, tools, and the risk that the job runs long. There's no single federal markup percent. Pick a method you can explain on a phone call, then show the client quantity times rate lines they can compare.\n\nI've underpriced punch lists that looked tiny on paper and ate a full afternoon. Draft the PDF in /tools/quote-estimate-generator/ for service packages, or /tools/construction-estimate-template/ for trade jobs with rooms and allowances. The SBA's compliance guidance is a nudge to keep written terms and records in order while you price. It's not a pricing formula."
+        "body": "Start with scope, not the bottom line. Write what you'll deliver, exclude, and need from the client before you type a rate. Then estimate labor by phase (prep, install, punch) and pull materials from supplier quotes you keep in the job file.\n\nMarkup covers overhead, insurance, tools, and the risk that the job runs long. There's no single federal markup percent. Pick a method you can explain on a phone call, then show the client quantity times rate lines they can compare.\n\nI've underpriced punch lists that looked tiny on paper and ate a full afternoon. Draft the PDF in /tools/quote-estimate-generator/ for service packages, /tools/pressure-washing-estimate/ for exterior wash bids, or /tools/construction-estimate-template/ for trade jobs with rooms and allowances. The SBA's compliance guidance is a nudge to keep written terms and records in order while you price. It's not a pricing formula."
       },
       {
         "heading": "How should labor, materials, and markup appear?",

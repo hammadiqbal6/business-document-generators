@@ -4,7 +4,7 @@ Living tracker for Docuklin SEO and growth work. **Read this before planning gro
 
 Settled technical SEO policy (IndexNow wiring, jev-seo false alarms, title/schema rules) still lives under **SEO state** in `AGENTS.md`. This file holds current metrics and the work queue.
 
-Last updated: **2026-12-18** (GSC Page with redirect / single-hop redirects)
+Last updated: **2026-12-18** (inbound links to striking-distance tools + cost study)
 
 ---
 
@@ -32,6 +32,10 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
+- **2026-12-18 — Internal links for striking-distance tools + cost study (this PR):**
+  - Boosted crawlable inbound **source pages** (tool/guide/page with path or `relatedSlugs` / `relatedToolSlugs`) without new thin URLs. Prefer tips/FAQ/related lists on sibling tools and guides; left construction/deposit construction blocks alone.
+  - **Before → after** (logical source pages): deposit invoice **8 → 25**; simple NDA **15 → 19**; pressure washing **7 → 15**; tattoo consent **2 → 17**; cost study **6 → 16**. Wedding videography hub anchor `wedding videography contract` verified.
+  - Vitest `tests/internal-link-targets.test.ts` asserts ≥15 for the four tools and ≥8 for the study. Google policy stay-current unchanged from earlier 2026-12-18 check (spam Last updated **2026-11-23**; Jan 2027 core Information). ads.txt / AdSense / IndexNow untouched.
 - **2026-12-18 — GSC “Page with redirect” follow-up (this PR):**
   - **Cause:** Live sitemap (76 URLs) has **0** redirecting locs; internal links already use final 200 URLs. GSC rows are (1) expected **http→https** / **www→apex**, (2) intentional **301** for policy-hidden `/tools/receipt-generator/` (still ~16 impressions; referring URLs stale), and (3) **two-hop chains** when zone Dynamic Redirect mapped `www` → same path on apex, then `_redirects` / slash rules fired again (relative `Location` on apex aliases).
   - **Fix:** Worker `canonicalRedirectForRequest` resolves host + path aliases + `/index.html` + trailing slash in **one absolute** hop (`src/lib/pathRedirects.ts` + `workerRedirect.ts`). `LEGACY_REDIRECT_HOSTS` includes `www.docuklin.com`. Cloudflare zone Dynamic Redirect: added www **alias single-hop** rules (receipt/invoice/estimate/authors/privacy-policy/sitemap); kept general www→apex. Vitest covers map sync with `public/_redirects`.
@@ -232,6 +236,7 @@ In-repo and confirmed off-repo completions.
 
 Prioritized open work. Owner-confirmed gaps preferred over guesses.
 
+0il. **After merge/deploy of internal-link boost PR:** IndexNow + GSC Request indexing for `/tools/deposit-invoice-template/`, `/tools/simple-nda/`, `/tools/pressure-washing-estimate/`, `/tools/tattoo-consent-form-template/`, `/studies/free-invoice-contract-tools-cost/` (and heavily linked hubs/home if desired). No new sitemap URLs required if only related/prose edits.
 0. **After merge/deploy of 2026-12-09 SEO/growth PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/scope-of-work-template/`, `/tools/deposit-invoice-template/`, `/guides/conditional-vs-unconditional-lien-waivers/`, `/tools/wedding-videography-contract-template/`, `/tools/quote-estimate-generator/`, `/tools/construction-estimate-template/`, `/hubs/estimates-invoices/`, `/hubs/contracts/`, and other title/content-changed URLs. In GA4 admin for `G-HR4DDMD97H`, mark **`document_downloaded`** as a key event (optionally also `tool_export_pdf` / `tool_export_docx`). Confirm Dec 2026 core **and spam** update status before large follow-ups.
 0r2. **Later PR (core-update pacing — Round 2 deferred tools):** Bid Proposal template (`bid-proposal-template`) and Payment Reminder Letter (`payment-reminder-letter`) per SEO brief §3. Do **not** ship during active Dec 2026 spam/core window as bulk adds; follow add-a-new-generator-tool skill when scheduled.
 0r2b. **Owner decisions still pending (not in this PR):** CSP `_headers` widen for additional GA4 hosts if Funding Choices/GA console requires it; Dutch tattoo page; model release; DJ contract; cleaning/lawn service agreements.
