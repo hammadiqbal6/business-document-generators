@@ -145,7 +145,12 @@ export const tattooConsent: ToolDefinition = {
     ],
     sources: formSources,
   },
-  relatedSlugs: ['simple-nda', 'photography-contract-template'],
+  relatedSlugs: [
+    'minor-tattoo-consent-form',
+    'piercing-consent-form-template',
+    'simple-nda',
+    'photography-contract-template',
+  ],
   publishedAt: '2026-10-19',
   updatedAt: '2026-12-09',
 };

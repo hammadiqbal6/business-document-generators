@@ -7,6 +7,7 @@
 | `/tools/contractor-invoice/` | contractor invoice | free invoice generator for contractors, construction invoice template, contractor invoice PDF | long-tail B2B |
 | `/tools/progress-invoice/` | progress invoice | progress billing invoice, progress invoice template, retainage invoice, construction progress invoice | long-tail B2B |
 | `/tools/deposit-invoice-template/` | deposit invoice template | deposit invoice, down payment invoice, proforma invoice template, how to invoice for a deposit | long-tail B2B |
+| `/tools/final-invoice-after-deposit/` | final invoice after deposit | balance due invoice after deposit, final invoice deposit credit, invoice remaining balance after deposit | long-tail B2B; pairs with deposit-invoice-template |
 | `/tools/photography-contract-template/` | photography contract template | wedding photography contract, photographer agreement | 1,100/mo, KD 6 |
 | `/tools/videography-contract/` | videography contract | videographer contract template, video contract template | profession long-tail; wedding → wedding-videography-contract-template; commercial → video-production-contract |
 | `/tools/wedding-videography-contract-template/` | wedding videography contract template | contract for wedding videographer, wedding video agreement, wedding videographer contract | GSC: wedding videography / wedding videographer; guide keeps how-to primary |
@@ -14,6 +15,8 @@
 | `/tools/podcast-script-template/` | podcast script template | podcast episode outline, interview podcast script | 600/mo, KD 1 |
 | `/tools/real-estate-flyer-template/` | real estate flyer template | property flyer, open house flyer | 350/mo, KD 8 |
 | `/tools/tattoo-consent-form-template/` | tattoo consent form template | tattoo release form, tattoo waiver | 150/mo, KD 0 |
+| `/tools/minor-tattoo-consent-form/` | minor tattoo consent form | parental consent tattoo form, guardian tattoo consent PDF, underage tattoo release | long-tail; legal-adjacent; many jurisdictions restrict minors |
+| `/tools/piercing-consent-form-template/` | piercing consent form template | body piercing consent form, piercing release form, piercing waiver | long-tail; legal-adjacent |
 | `/tools/freelance-web-design-contract/` | freelance web design contract | web design agreement, freelance contract template | long-tail |
 | `/tools/cleaning-service-invoice/` | cleaning service invoice | house cleaning invoice, commercial cleaning invoice | long-tail; pre-visit quote → cleaning-estimate |
 | `/tools/catering-quote/` | catering quote | catering estimate template, event catering proposal | long-tail |
@@ -38,7 +41,10 @@
 | `/tools/flooring-estimate/` | flooring estimate template | flooring estimate, flooring quote, LVP flooring quote | trade preset; estimate-cluster long-tail |
 | `/tools/handyman-estimate/` | handyman estimate template | handyman estimate, handyman quote, odd job estimate | trade preset of commercial estimate |
 | `/tools/pressure-washing-estimate/` | free pressure washing estimate | pressure washing estimate template, pressure washing estimate, power washing quote, house wash estimate | trade preset; near page 1: free pressure washing estimate |
+| `/tools/gutter-cleaning-estimate/` | gutter cleaning estimate template | gutter cleaning estimate, gutter cleaning quote, downspout cleaning estimate | trade preset of commercial estimate |
+| `/tools/window-cleaning-estimate/` | window cleaning estimate template | window cleaning estimate, window cleaning quote, interior exterior window cleaning | trade preset of commercial estimate |
 | `/tools/cleaning-estimate/` | cleaning estimate template | cleaning estimate, house cleaning estimate, cleaning quote | trade preset; invoice after visit → cleaning-service-invoice |
+| `/guides/handyman-estimate-disclaimer/` | handyman estimate disclaimer | handyman estimate exclusions, estimate validity disclaimer, not a fixed bid | supports handyman-estimate + construction-estimate-template |
 | `/guides/construction-estimate-that-wins-jobs/` | construction estimate that wins jobs | remodel bid checklist, construction bid presentation, bathroom estimate example; generator → construction-estimate-template; general quotes → how-to-write-a-business-estimate | supports tool; differentiated from generator |
 | `/guides/photography-contract-clauses/` | photography contract clauses | photography contract explained | supports photo contract |
 | `/guides/catering-quote-deposits/` | catering quote deposit | wedding catering pricing | supports catering quote |

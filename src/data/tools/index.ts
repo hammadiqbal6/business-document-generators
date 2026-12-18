@@ -42,6 +42,13 @@ import {
   rentalApplication,
   tattooConsent,
 } from './forms-creative';
+import {
+  finalInvoiceAfterDeposit,
+  gutterCleaningEstimate,
+  minorTattooConsent,
+  piercingConsent,
+  windowCleaningEstimate,
+} from './longtail-expansion';
 
 /**
  * Tool definitions kept in source but omitted from routes/sitemap (policy hide).
@@ -57,6 +64,8 @@ const catalogTools: ToolDefinition[] = [
   podcastScript,
   realEstateFlyer,
   tattooConsent,
+  minorTattooConsent,
+  piercingConsent,
   freelanceWebContract,
   cleaningInvoice,
   cateringQuote,
@@ -75,6 +84,7 @@ const catalogTools: ToolDefinition[] = [
   lienWaiverGenerator,
   progressInvoice,
   depositInvoiceTemplate,
+  finalInvoiceAfterDeposit,
   invoiceLateFeeCalculator,
   roofingEstimate,
   paintingEstimate,
@@ -83,6 +93,8 @@ const catalogTools: ToolDefinition[] = [
   handymanEstimate,
   pressureWashingEstimate,
   cleaningEstimate,
+  gutterCleaningEstimate,
+  windowCleaningEstimate,
   weddingVideographyContract,
   videoProductionContract,
 ];

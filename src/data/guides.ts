@@ -4488,6 +4488,120 @@ export const guides: Guide[] =
         "answer": "Start with /tools/lien-waiver-generator/ for an editable sample, then replace it with a statutory form when your project state requires one. This site isn't a law firm."
       }
     ]
+  },
+  {
+    "slug": "handyman-estimate-disclaimer",
+    "title": "Handyman Estimate Disclaimer Examples",
+    "metaDescription": "Copy-ready handyman estimate disclaimer examples: price validity, unforeseen conditions, materials, change orders, exclusions. Not a fixed bid unless stated. Not legal advice.",
+    "answerFirst": "A handyman estimate disclaimer states how long the price holds, what happens with unforeseen conditions, how materials may escalate, when change orders apply, and what is excluded—so the PDF is not read as a fixed bid unless you say it is. Copy the examples below into Notes, then price the punch list in the handyman estimate template.",
+    "publishedAt": "2026-12-18",
+    "updatedAt": "2026-12-18",
+    "legalNote": "This article is not legal advice and does not create an attorney-client relationship. Whether an estimate binds you, and which disclaimers help, depends on your contract wording and jurisdiction. Have a licensed attorney review language you rely on for consumer or high-value jobs.",
+    "relatedToolSlugs": [
+      "handyman-estimate",
+      "construction-estimate-template",
+      "change-order-template",
+      "quote-estimate-generator"
+    ],
+    "relatedGuideSlugs": [
+      "how-to-write-a-business-estimate",
+      "how-to-price-a-job",
+      "what-is-a-change-order",
+      "construction-estimate-that-wins-jobs",
+      "invoice-vs-estimate"
+    ],
+    "howTo": [
+      "Decide whether the PDF is a non-binding estimate, a firm quote, or a fixed bid—and say that in one sentence.",
+      "Add validity, unforeseen-conditions, materials, exclusions, and change-order lines in Notes.",
+      "Match those Notes to the punch-list lines on the handyman estimate before you export PDF.",
+      "When scope grows on site, issue a written change order before you buy extras."
+    ],
+    "sources": [
+      {
+        "label": "Cornell LII Wex — Contract",
+        "url": "https://www.law.cornell.edu/wex/contract",
+        "usedFor": "Plain-language reminder that offer, acceptance, and consideration—not marketing labels—drive whether a writing may bind"
+      },
+      {
+        "label": "SBA — Stay legally compliant",
+        "url": "https://www.sba.gov/business-guide/manage-your-business/stay-legally-compliant",
+        "usedFor": "Small-business habit of keeping clear written terms and records"
+      },
+      {
+        "label": "IRS — What kind of records should I keep",
+        "url": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep",
+        "usedFor": "Keeping support for income, expenses, and job documentation alongside estimate PDFs"
+      }
+    ],
+    "sections": [
+      {
+        "heading": "What should a handyman estimate disclaimer say?",
+        "body": "Say five things in plain English: how long the price is good, that hidden conditions can change the total, how materials are handled if prices move, what is excluded, and that added work needs a written change order. Add one line that the document is an estimate—not a fixed bid—unless you intend a firm package.\n\nI've watched clients treat a same-day punch-list PDF like a sealed bid because Notes only said \"thanks.\" Put the disclaimer next to the totals so nobody has to hunt. Price the tasks in /tools/handyman-estimate/. Larger remodel allowances belong on /tools/construction-estimate-template/."
+      },
+      {
+        "heading": "Copy-ready disclaimer examples (illustrative)",
+        "body": "Paste and edit. These are sample clauses for discussion, not attorney-reviewed forms.\n\nPrice validity: \"Prices on this estimate are good through [valid-until date]. After that date, labor or material lines may be revised.\"\n\nNot a fixed bid: \"Unless we both sign a fixed-price agreement that references these lines, this PDF is an estimate. Actual totals may change if scope or site conditions change.\"\n\nUnforeseen conditions: \"Concealed damage, unsafe wiring, rot, or blocked access found after work starts may require a written change order before we continue.\"\n\nMaterials: \"Client-supplied parts are installed as provided. Parts we purchase are billed at cost plus the markup shown, with receipts on request. Material prices may change if suppliers revise quotes after the validity date.\"\n\nExclusions: \"Painting, drywall patching, permits, and electrical beyond the listed tasks are excluded unless added in writing.\"\n\nChange orders: \"Extra tasks requested on site are billed only after a written change order (or revised estimate) is accepted.\""
+      },
+      {
+        "heading": "Estimate vs fixed bid vs change order",
+        "body": "An estimate proposes a price for a stated punch list. A fixed bid (or firm quote) locks that package when both sides accept it under clear terms. A change order documents new work after acceptance.\n\nCornell LII's contract basics are a useful gut check: labels on a PDF matter less than whether there was a clear offer, acceptance, and consideration. If you want the number to hold no matter what, say \"fixed price for the listed scope\" and define how unforeseen conditions are handled. Otherwise keep the estimate language and route extras through /tools/change-order-template/. See /guides/what-is-a-change-order/.",
+        "table": {
+          "caption": "How the paper trail usually splits",
+          "headers": [
+            "Document",
+            "Job",
+            "Docuklin starting point"
+          ],
+          "rows": [
+            [
+              "Handyman estimate",
+              "Price the punch list before work",
+              "<a href=\"/tools/handyman-estimate/\">Handyman estimate template</a>"
+            ],
+            [
+              "Construction estimate",
+              "Multi-trade remodel with allowances",
+              "<a href=\"/tools/construction-estimate-template/\">Construction estimate template</a>"
+            ],
+            [
+              "Change order",
+              "Add or remove work after acceptance",
+              "<a href=\"/tools/change-order-template/\">Change order template</a>"
+            ]
+          ]
+        }
+      },
+      {
+        "heading": "Worked example: Madison punch list Notes block",
+        "body": "Illustrative only. FixRight Handyman sends Casey Morgan estimate HM-2026-118 for door hinges, floating shelves, a faucet swap, and tub caulk. Notes say: prices good through 2026-12-13; client supplies shelves, brackets, and faucet; extra parts at cost with receipts; drywall, paint, and permits excluded; unforeseen supply-line corrosion may need a written change order; this PDF is an estimate, not a fixed bid.\n\nRebuild the lines in /tools/handyman-estimate/, then keep the accepted PDF with the job file. The IRS expects small businesses to keep records that support income and expenses—estimate PDFs and change orders belong in that same folder."
+      },
+      {
+        "heading": "Where do validity and exclusions usually fail?",
+        "body": "They fail when the disclaimer lives only in a text thread. Clients forward the PDF without the thread. Put validity and exclusions on the exported estimate.\n\nThey also fail when every line is a vague \"labor\" lump. Disclaimers cannot rescue a scope nobody can check off on job day. Write tasks first, disclaimer second. For markup math behind the rates, see /guides/how-to-price-a-job/. For general estimate structure, see /guides/how-to-write-a-business-estimate/."
+      }
+    ],
+    "faq": [
+      {
+        "question": "What is a handyman estimate disclaimer?",
+        "answer": "Short written terms on the estimate that cover price validity, exclusions, materials, unforeseen conditions, and change orders—so the PDF is not mistaken for an open-ended or fixed bid unless you say so."
+      },
+      {
+        "question": "Is a handyman estimate a binding contract?",
+        "answer": "It can become binding when the wording and acceptance create a clear deal under local law. Many crews treat the PDF as a priced offer that expires. Not legal advice—ask a licensed attorney for your facts."
+      },
+      {
+        "question": "Should every handyman estimate say it is not a fixed bid?",
+        "answer": "If you intend flexibility for discovery work, yes—say it. If you are locking a familiar faucet-swap package, say \"fixed price for the listed scope\" instead and define how extras are handled."
+      },
+      {
+        "question": "What exclusions belong on a handyman estimate?",
+        "answer": "Name the usual add-ons you will not do unless written: painting, drywall, permits, electrical beyond listed tasks, and client-supplied parts you will not warrant. Match exclusions to the punch list."
+      },
+      {
+        "question": "Where can I build the estimate PDF?",
+        "answer": "Use /tools/handyman-estimate/ for punch lists. Use /tools/construction-estimate-template/ for multi-trade remodels. Document extras with /tools/change-order-template/."
+      }
+    ]
   }
 ]
 
