@@ -17,10 +17,10 @@ export const constructionEstimate: ToolDefinition = {
   ],
   title: 'Construction Estimate & Quote Generator',
   metaDescription:
-    'Free construction estimate and quote generator with copy-ready disclaimers: scope, labor, materials, tax, deposit. Export PDF/Word—no signup.',
+    'Free construction quote generator for remodel bids: scope, labor, materials, allowances, tax, deposit, disclaimer examples. Export PDF/Word—no signup.',
   h1: 'Construction Estimate & Quote Generator',
   answerFirst:
-    'This is Docuklin’s construction estimate and quote generator for remodel and multi-trade bids: scope, labor and material lines, allowances, tax, deposit, validity date, and copy-ready disclaimer examples—no signup, no watermark. Preview live and export PDF or DOCX. Mixed consulting or light service quotes belong on the free estimate generator, not here.',
+    'This is Docuklin’s construction quote generator (and construction estimate generator) for remodel and multi-trade bids: scope, labor and material lines, allowances, tax, deposit, validity date, and copy-ready disclaimer examples—no signup, no watermark. Preview live and export PDF or DOCX. Mixed consulting or light service quotes belong on the free estimate generator, not here.',
   applicationCategory: 'BusinessApplication',
   isLegalAdjacent: false,
   documentTitle: 'Construction Estimate',

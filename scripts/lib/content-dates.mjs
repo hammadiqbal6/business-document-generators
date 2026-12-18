@@ -47,6 +47,7 @@ export function buildPathLastmodMap() {
     'src/data/tools/estimates.ts',
     'src/data/tools/contracts.ts',
     'src/data/tools/forms-creative.ts',
+    'src/data/tools/longtail-expansion.ts',
   ];
   for (const rel of toolFiles) {
     const src = fs.readFileSync(path.join(root, rel), 'utf8');

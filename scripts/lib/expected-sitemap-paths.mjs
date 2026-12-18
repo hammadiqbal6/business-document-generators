@@ -66,6 +66,7 @@ export function expectedIndexablePaths() {
     'src/data/tools/estimates.ts',
     'src/data/tools/contracts.ts',
     'src/data/tools/forms-creative.ts',
+    'src/data/tools/longtail-expansion.ts',
   ];
   /** @type {string[]} */
   const toolSlugs = [];

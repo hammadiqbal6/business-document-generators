@@ -8,8 +8,10 @@ describe('quote vs construction estimate intent split', () => {
 
   it('gives construction quote generator ownership to the construction template', () => {
     expect(construction.secondaryKeywords).toContain('construction quote generator');
-    expect(construction.title.toLowerCase()).toContain('construction quote');
-    expect(construction.h1.toLowerCase()).toContain('construction quote');
+    // Title leads with construction estimate (primaryKeyword); quote ownership stays in meta/lead.
+    expect(construction.title.toLowerCase().startsWith('construction estimate')).toBe(true);
+    expect(construction.title.toLowerCase()).toContain('quote');
+    expect(construction.h1.toLowerCase()).toContain('quote');
     expect(construction.metaDescription.toLowerCase()).toContain('construction quote');
     expect(construction.answerFirst.toLowerCase()).toContain('construction quote generator');
   });
