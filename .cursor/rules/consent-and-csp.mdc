@@ -16,4 +16,4 @@ globs: public/_headers,src/components/seo/**,src/layouts/**,src/lib/consentRegio
 ## CSP (`public/_headers`)
 
 - Keep the allowlist tight. Add hosts only for documented vendor needs + a real console violation.
-- Required today: GA4, AdSense + `fundingchoicesmessages.google.com`, Cloudflare Web Analytics, EmailJS (`api.emailjs.com` + jsDelivr SDK). See comments in `_headers` and `AGENTS.md`.
+- Required today: GA4 (include bare `https://analytics.google.com` on `connect-src`), AdSense + `fundingchoicesmessages.google.com`, Cloudflare Web Analytics, EmailJS (`api.emailjs.com` + jsDelivr SDK), homepage badge image hosts. `form-action 'self'`. See comments in `_headers` and `AGENTS.md`.

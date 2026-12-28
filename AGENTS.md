@@ -13,7 +13,7 @@ Standing instructions for agents. Read **[`docs/GROWTH-STATUS.md`](docs/GROWTH-S
 1. Open the “How to stay current” URLs in **`docs/google-policy-brief.md` §8** (Search Status Dashboard, Search docs changelog, spam policies, AdSense + Publisher Policies).
 2. If anything is **newer than the brief’s research date**, update `docs/google-policy-brief.md` and this file in the **same PR**, citing URL + date. Live sources win over the brief.
 3. Run the pre-merge checklist in brief **§7** (also summarized in `.cursor/skills/google-policy-check/SKILL.md`). Include a **Google policy check** section in the PR description.
-4. **December 2026 core update** shows a completed duration on the Search Status Dashboard as of **2026-12-18** (~23 days, 19 hours). **January 2027 core update** is listed as **Information** (dated Dec 16 2026). **December 2026 spam update** (dated Dec 8 2026) remains completed (~1 day, 4 hours). Prefer extending existing URLs over bulk new pages while a core window is open or newly listed; spam policies “Last updated” still **2026-11-23** as of 2026-12-18.
+4. **December 2026 core update** shows a completed duration on the Search Status Dashboard as of **2026-12-28** (~23 days, 19 hours). **January 2027 core update** is listed as **Information** (dated Dec 16 2026). **December 2026 spam update** (dated Dec 8 2026) remains completed (~1 day, 4 hours). Prefer extending existing URLs over bulk new pages while a core window is open or newly listed; spam policies “Last updated” still **2026-11-23**; AdSense Program policies still **August 4, 2026** as of 2026-12-28.
 
 ### Hard rules (Search spam + AdSense / Publisher)
 
@@ -68,8 +68,43 @@ Snapshot of settled technical SEO so agents do not re-probe finished wiring or f
 
 ### Open / off-page (not code)
 
-- Directory submissions; Fazier listing already wired (`src/config/directoryBadges.ts`, footer badge).
+- Directory submissions; Fazier listing remains in `src/config/directoryBadges.ts`. **PR #70** moved directory / launch-board badges to a **homepage-only** Featured-on strip (not every footer). After deploy: claim Website Launches + verify badge images.
 - Featured/MentionMatch journalist requests, Product Hunt launch, and editorial backlinks — site has essentially none yet; Thread Reader App unroll link is minor.
+
+## Settled as of 2026-12-28 (PR #70 — do not re-open as “bugs”)
+
+Snapshot of **PR #70** (`cursor/privacy-consent-indexing-9959`) so later agents do not re-implement or reverse these fixes. Full Done / Remaining queue: **`docs/GROWTH-STATUS.md`**. SEO issue log: **`docs/seo-issues.md`**.
+
+### What changed
+
+1. **Compliance / consent / GPC:** Consent Mode v2 defaults **all four** signals to **denied** worldwide; GA4 (`G-HR4DDMD97H`) loads only after Accept; cookie banner names **analytics and advertising**; footer **Cookie settings** reopens the choice; reject/withdraw expires `_ga` / `_ga_*`; `navigator.globalPrivacyControl === true` is an automatic opt-out. Google Signals / ad-personalization hits disabled in gtag config while ads are off.
+2. **Privacy / terms / cookies / contact:** `/privacy/` last-updated **2026-12-28** names controller **Hammad Iqbal, operating Docuklin**; GDPR bases + rights; retention; transfers; CCPA; DoubleClick + Google partner-sites; Cloudflare hosting / Web Analytics; homepage badge image hosts. `/terms/` names the operator + governing-law clause. `/cookies/` matches opt-in + Cookie settings + GPC. About / methodology / contact: internal config wording removed; contact form `method="post"` + privacy notice under the form. `rel="noopener"` on new-tab directory badges (do **not** add `nofollow` to verification badges).
+3. **CSP / a11y / 404:** `connect-src` includes bare `https://analytics.google.com` (wildcard `*.analytics.google.com` does not match the bare host); `form-action 'self'`; homepage badge hosts listed on `img-src`. `#doc-preview` is `tabindex="0"` + `role="region"` + accessible label. `/tools/*/embed/` wraps content in `<main>`. Worker returns HTTP **404** for `/404` and `/404/` with the styled body.
+4. **Indexing / content overlap:** kept `noindex, follow` on `/privacy/`, `/terms/`, `/cookies/`, and embeds (out of sitemap). Kept **301** `/tools/receipt-generator/` → `/tools/contractor-invoice/`. Distinct worked examples + inbound contextual links for the six December URLs that were weak/unindexed: `/guides/handyman-estimate-disclaimer/`, `/tools/gutter-cleaning-estimate/`, `/tools/minor-tattoo-consent-form/`, `/tools/final-invoice-after-deposit/`, `/tools/piercing-consent-form-template/`, `/tools/window-cleaning-estimate/` (also differentiated `/tools/pressure-washing-estimate/` vs the new exterior-wash presets).
+5. **SEO / schema / homepage UX:** homepage `@graph` keeps a single WebSite + Organization + Person; `alternateName` is `docuklin.com` (not a duplicate “Docuklin”). Homepage title/meta and `/about/` tie the brand to `docuklin.com`. Compact live estimate generator on the homepage (shared generator; auto-mount). Tightened redundant homepage prose.
+6. **Website Launches + dofollow badges:** shared `<head>` has `<meta name="websitelaunches-verification" content="ac757bef5db6f37662446d0d40371c81" />`. Homepage-only Featured-on strip: RanksYou, directree, SiftFox, ToolLaunches, Fazier, yourhack text link — dofollow, `rel="noopener"`. Badges are **not** repeated in the global footer.
+
+### Why (audit findings)
+
+- **AdSense / GDPR / CCPA / GPC:** outside EEA/UK/CH, GA4 previously set `_ga` cookies before any choice, all four Consent Mode signals defaulted to **granted**, and the banner mentioned analytics only. That failed an opt-in + accurate-notice + Do-not-sell/GPC bar.
+- **Privacy completeness:** `/privacy/` lacked named controller, GDPR bases/rights, retention, transfers, and California disclosures; public pages leaked config names (`PUBLIC_ADS_ENABLED`, `PUBLIC_AUTHOR_URL`, “site config”).
+- **CSP:** GA4 collect hosts include the **bare** `analytics.google.com`; `form-action` was unset; badge images need allowed origins.
+- **GSC indexing:** six December URLs were still weak/unindexed; gutter / window / pressure-washing (and consent) copy shared overlapping 5-word n-grams. Fix: differentiate in place + inbound links — **not** new doorway pages.
+- **HTTP 404:** `/404/` served the styled 404 HTML with status **200** (soft 404).
+- **Brand / homepage UX:** schema `alternateName` duplicated the brand; homepage was a link list without an interactive generator; brand was weakly tied to `docuklin.com` in title/meta/about.
+- **Backlinks / listings:** Website Launches claim needs the verification meta; free directory listings asked for homepage dofollow badges after deploy.
+
+### Progress as of 2026-12-28 (in-repo)
+
+- Implemented on PR #70; local `npm test` + `npm run audit` passed. CI on the PR branch was green before the docs-only follow-up.
+- **Not done in-repo until after merge/deploy:** production deploy, IndexNow ping, GSC sitemap resubmit / Request indexing, Website Launches claim, live badge image check, AdSense `ads.txt` live recheck.
+- **Do not reverse:** Consent Mode **denied-by-default** (do not restore granted-by-default GA4 outside EEA); homepage-only badges (do not put the Featured-on strip back in every footer); `noindex` on privacy/terms/cookies/embeds; receipt-generator 301.
+
+### Remaining after merge/deploy (owner)
+
+1. **AdSense `ads.txt` recheck** — file was **not** changed in PR #70 (`public/ads.txt` seller line unchanged). After deploy, confirm live `https://docuklin.com/ads.txt` still returns `google.com, pub-9917549241084882, DIRECT, f08c47fec0942fa0`.
+2. **GSC:** resubmit `https://docuklin.com/sitemap-index.xml`; URL Inspection → **Request indexing** for the six URLs above (and homepage + substantially changed peers). Do **not** run IndexNow from a PR agent before deploy.
+3. **Website Launches + badges:** claim the listing with the verification meta; confirm homepage badge images load (CSP `img-src`) and links stay dofollow + `noopener`.
 
 ## 2. Repo map
 
@@ -169,7 +204,8 @@ Keep the allowlist tight. Widen only for a live console violation + vendor docs.
 
 | Purpose | Hosts (why) |
 |---------|-------------|
-| GA4 | `googletagmanager.com`, `google-analytics.com`, `*.google-analytics.com`, `*.analytics.google.com` |
+| GA4 | `googletagmanager.com`, `google-analytics.com`, `*.google-analytics.com`, bare `analytics.google.com`, `*.analytics.google.com` |
+| Homepage badge images | `ranksyou.com`, `www.directree.io`, `siftfox.com`, `toollaunches.com`, `fazier.com` (plus `img-src https:`) |
 | AdSense + Funding Choices CMP | `pagead2.googlesyndication.com`, `googlesyndication.com`, `fundingchoicesmessages.google.com`, `*.adtrafficquality.google`, DoubleClick frames |
 | Cloudflare Web Analytics | `static.cloudflareinsights.com`, `cloudflareinsights.com` |
 | EmailJS | `api.emailjs.com`, `cdn.jsdelivr.net` (SDK) |

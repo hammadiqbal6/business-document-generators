@@ -168,7 +168,7 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Done (as of 2026-12-28)
 
-- **Privacy / consent / CSP / homepage / indexing pack:** Consent Mode denied-by-default worldwide + GA4 gated behind Accept + GPC + Cookie settings + `_ga` wipe; privacy/terms/cookies/about/methodology/contact refreshed; CSP bare `analytics.google.com` + `form-action 'self'`; Worker HTTP 404 on `/404/`; embed `<main>` + focusable `#doc-preview`; homepage quick generator + Featured-on badges + Website Launches meta; brand schema alternateName = `docuklin.com`; distinct long-tail worked examples + inbound links for six weak URLs. ads.txt / AdSense / IndexNow untouched. See `docs/GROWTH-STATUS.md`.
+- **Privacy / consent / CSP / homepage / indexing pack (PR #70):** Consent Mode denied-by-default worldwide + GA4 gated behind Accept + GPC + Cookie settings + `_ga` wipe (**why:** AdSense/GDPR/CCPA — GA4 previously fired before choice). Privacy/terms/cookies/about/methodology/contact refreshed (controller, GDPR, CCPA, retention). CSP bare `analytics.google.com` + `form-action 'self'`. Worker HTTP 404 on `/404/`. Embed `<main>` + focusable `#doc-preview`. Homepage quick generator + Featured-on badges + Website Launches meta; brand schema `alternateName` = `docuklin.com`. Distinct long-tail worked examples + inbound links for six weak/unindexed December URLs. ads.txt / AdSense / IndexNow untouched. See `docs/GROWTH-STATUS.md` and **AGENTS.md** “Settled as of 2026-12-28”.
 
 ### Done (as of 2026-12-18)
 
@@ -188,8 +188,7 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Remaining (as of 2026-12-28)
 
-- After deploy: IndexNow + GSC Request indexing for the six long-tail URLs, homepage, privacy/cookies/terms (noindex stays), and pages that gained inbound links / consent copy.
-- Owner: claim Website Launches listing using the new verification meta; confirm directory badges load under CSP.
+- After deploy: **AdSense `ads.txt` live recheck** (file unchanged in PR #70). **GSC:** resubmit sitemap + Request indexing for the six December URLs (handyman disclaimer, gutter, window, final invoice, minor tattoo, piercing) plus homepage/peers. **Website Launches** claim + homepage badge verification. Cookies/privacy/terms stay noindex.
 - Owner: after AdSense approval, flip `ADSENSE_APPROVED=true` in `siteDefaults.mjs` and keep `PUBLIC_ADS_ENABLED=true` + slot IDs in Workers Builds.
 - See `docs/GROWTH-STATUS.md` Remaining for IndexNow / GSC / GA4 / owner ops.
 
