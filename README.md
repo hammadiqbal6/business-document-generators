@@ -168,7 +168,7 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Done (as of 2026-12-28)
 
-- **Long-tail differentiation + inbound links:** distinct worked examples for gutter, window, pressure washing, minor tattoo, piercing, final invoice, and the handyman disclaimer guide; visible inbound prose from indexed tools/hubs/guides into those six URLs. See `docs/GROWTH-STATUS.md`.
+- **Privacy / consent / CSP / homepage / indexing pack:** Consent Mode denied-by-default worldwide + GA4 gated behind Accept + GPC + Cookie settings + `_ga` wipe; privacy/terms/cookies/about/methodology/contact refreshed; CSP bare `analytics.google.com` + `form-action 'self'`; Worker HTTP 404 on `/404/`; embed `<main>` + focusable `#doc-preview`; homepage quick generator + Featured-on badges + Website Launches meta; brand schema alternateName = `docuklin.com`; distinct long-tail worked examples + inbound links for six weak URLs. ads.txt / AdSense / IndexNow untouched. See `docs/GROWTH-STATUS.md`.
 
 ### Done (as of 2026-12-18)
 
@@ -188,10 +188,9 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 
 ### Remaining (as of 2026-12-28)
 
-- After deploy: IndexNow + GSC Request indexing for the six differentiated long-tail URLs and the indexed pages that now link to them.
-- After deploy: IndexNow + GSC Request indexing for new/changed URLs (final invoice after deposit, minor tattoo / piercing consent, gutter / window cleaning estimates, handyman disclaimer guide, and refreshed striking-distance pages) if not done after the 2026-12-18 expansion.
+- After deploy: IndexNow + GSC Request indexing for the six long-tail URLs, homepage, privacy/cookies/terms (noindex stays), and pages that gained inbound links / consent copy.
+- Owner: claim Website Launches listing using the new verification meta; confirm directory badges load under CSP.
 - Owner: after AdSense approval, flip `ADSENSE_APPROVED=true` in `siteDefaults.mjs` and keep `PUBLIC_ADS_ENABLED=true` + slot IDs in Workers Builds.
-- After deploy: confirm Worker absolute `Location` on apex path aliases; optional disable general zone www→apex rule once Worker www hops are verified.
 - See `docs/GROWTH-STATUS.md` Remaining for IndexNow / GSC / GA4 / owner ops.
 
 ### Remaining (as of 2026-12-14)

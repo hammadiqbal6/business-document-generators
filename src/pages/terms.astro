@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/content/Breadcrumbs.astro';
 import { siteConfig } from '../config/site';
 
 const path = '/terms/';
+const siteHost = new URL(siteConfig.siteUrl).hostname;
 ---
 <BaseLayout
   title={`Terms of Use for ${siteConfig.siteName} Generators`}
@@ -15,7 +16,7 @@ const path = '/terms/';
   <h1>Terms of Use</h1>
   <p class="content-meta">Last updated: 2026-12-28</p>
   <p class="lead">
-    By using {siteConfig.siteName} (operated by {siteConfig.author.name} at docuklin.com), you agree
+    By using {siteConfig.siteName} (operated by {siteConfig.author.name} at {siteHost}), you agree
     to these terms. The site provides free browser-based document generators and educational
     articles only.
   </p>
@@ -102,6 +103,6 @@ const path = '/terms/';
     Questions about these terms:
     <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
     or use the <a href="/contact/">contact form</a>. Operator: {siteConfig.author.name}, operating
-    {siteConfig.siteName} at docuklin.com.
+    {siteConfig.siteName} at {siteHost}.
   </p>
 </BaseLayout>
