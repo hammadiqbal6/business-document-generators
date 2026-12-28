@@ -109,14 +109,14 @@ export const finalInvoiceAfterDeposit: ToolDefinition = {
     companyPhone: '(303) 555-0142',
     companyEmail: 'billing@summitbuild.example',
     invoiceNumber: 'INV-2026-014F',
-    issueDate: '2026-12-18',
-    dueDate: '2026-12-25',
+    issueDate: '2026-12-28',
+    dueDate: '2027-01-11',
     jobReference: 'CE-2026-014',
     depositInvoiceRef: 'DEP-2026-014',
     clientName: 'Jordan Lee',
     clientAddress: '88 Cedar Lane, Denver, CO 80220',
     projectDescription:
-      'Kitchen remodel final invoice against accepted estimate CE-2026-014: cabinets, LVP flooring, and related labor. Deposit DEP-2026-014 already paid. Excludes plumbing and electrical by others.',
+      'Closing bill for the Cedar Lane kitchen: cabinet boxes set, LVP installed, punch items signed off. Credits deposit DEP-2026-014. Plumbing and electrical stayed with other trades.',
     jobTotal: 12500,
     taxRate: 8.31,
     depositPaid: 6769.38,
@@ -143,8 +143,8 @@ export const finalInvoiceAfterDeposit: ToolDefinition = {
       },
     ],
     workedExample: {
-      heading: 'Sample: kitchen remodel final after 50% deposit (illustrative)',
-      body: 'Summit Build Co. bills Jordan Lee on INV-2026-014F against estimate CE-2026-014. Full job total is $12,500 pre-tax. Tax at 8.31% brings the grand total to $13,538.75. Deposit DEP-2026-014 already paid $6,769.38 (50% of grand). Balance due now is $6,769.37 by 2026-12-25.\n\nRebuild those defaults in the form, then swap in your cleared deposit amount. Collect the deposit first with /tools/deposit-invoice-template/ so the credit matches a real receipt in the job file.',
+      heading: 'Sample: Cedar Lane close-out after the 50% hold (illustrative)',
+      body: 'Walkthrough day on Cedar Lane. Summit Build Co. issues INV-2026-014F to Jordan Lee once cabinets and LVP are in and the punch list is signed. Pre-tax job total stays $12,500. Sample tax 8.31% makes the grand $13,538.75. The cleared hold on DEP-2026-014 was $6,769.38, so this PDF credits that amount and asks $6,769.37 by 2027-01-11.\n\nThe deposit PDF asked for money to lock the start week. This one closes the job. Rebuild the defaults, then swap in the amount that actually hit the bank. First ask lives on /tools/deposit-invoice-template/.',
     },
     commonMistakes: [
       'Sending a final total that never shows the deposit credit, so the client thinks they owe the full amount again.',
@@ -196,7 +196,7 @@ export const finalInvoiceAfterDeposit: ToolDefinition = {
     'invoice-late-fee-calculator',
   ],
   publishedAt: '2026-12-18',
-  updatedAt: '2026-12-18',
+  updatedAt: '2026-12-28',
 };
 
 /** Parental / guardian consent for minor tattoo sessions where local law allows. */
@@ -269,21 +269,21 @@ export const minorTattooConsent: ToolDefinition = {
     { id: 'clauses', label: 'Acknowledgements', type: 'clauses', section: 'Acknowledgements' },
   ],
   defaults: {
-    studioName: 'InkHarbor Studio',
-    artistName: 'R. Nguyen',
-    studioLicense: 'BA-OR-10488 (sample)',
-    minorName: 'Taylor Avery',
-    minorDob: '2010-06-18',
+    studioName: 'Northline Tattoo',
+    artistName: 'L. Okonkwo',
+    studioLicense: 'BA-MN-7721 (sample)',
+    minorName: 'Samira Patel',
+    minorDob: '2009-11-02',
     minorPhone: '',
-    guardianName: 'Jordan Avery',
+    guardianName: 'Anika Patel',
     guardianRelationship: 'Parent',
-    guardianPhone: '(503) 555-0144',
-    guardianEmail: 'jordan@client.invalid',
-    guardianAddress: '210 Hawthorne Blvd, Portland, OR 97214',
+    guardianPhone: '(612) 555-0188',
+    guardianEmail: 'anika@client.invalid',
+    guardianAddress: '918 Lyndale Ave S, Minneapolis, MN 55403',
     designDescription:
-      'Small line-work initial (approx. 1 inch), based on approved stencil. Sample only—confirm local age rules before any session.',
-    placement: 'Inner left forearm',
-    sessionDate: '2026-12-18',
+      'Small crescent moon, about 1.25 inches, black line only, from an approved stencil. Sample only—confirm local age rules before any session.',
+    placement: 'Right ankle, outer side',
+    sessionDate: '2026-12-28',
     guardianIdVerified: true,
     minorIdVerified: true,
     aftercareProvided: true,
@@ -343,8 +343,8 @@ export const minorTattooConsent: ToolDefinition = {
         body: 'Use this page only where local law allows tattooing a minor with parent or guardian consent. Many states and counties ban tattooing under 18, limit placements, or require notarized forms. Adult clients belong on /tools/tattoo-consent-form-template/.\n\nStudio checklist narrative: /guides/tattoo-consent-documentation/. This generator is not a government form and is not legal or medical advice.',
       },
       {
-        heading: 'Guardian authority and ID checks',
-        body: 'Record the guardian’s legal name, relationship, phone, and that government photo ID was verified. Where regulations require it, also verify the minor’s age proof. Photocopy only what local rules permit—full ID images may be restricted.\n\nRefuse service when authority is unclear (for example a non-guardian relative without paperwork). Keep signed copies per local retention rules; this site does not store client forms.',
+        heading: 'Guardian authority, DOB, and age-law checks',
+        body: 'Start with the minor’s date of birth and the guardian’s legal name, relationship, and phone. Check government photo ID for the guardian. Where regulations require it, also verify the minor’s age proof against that DOB. Photocopy only what local rules permit—full ID images may be restricted.\n\nAge-law is the gate, not the artwork. Refuse service when authority is unclear (for example a non-guardian relative without paperwork) or when the county bans tattooing under 18. Keep signed copies per local retention rules; this site does not store client forms.',
       },
       {
         heading: 'Risks, health, design, and aftercare',
@@ -352,8 +352,8 @@ export const minorTattooConsent: ToolDefinition = {
       },
     ],
     workedExample: {
-      heading: 'Worked example: parental consent session (illustrative)',
-      body: 'InkHarbor Studio / artist R. Nguyen books Taylor Avery (DOB 2010-06-18) with parent Jordan Avery for a small line-work initial on the inner left forearm on 2026-12-18. Staff verify guardian ID and minor age proof, mark aftercare provided, and leave risk, health, design, aftercare, release, and photo clauses editable.\n\nNames and ages are samples only. Confirm your county’s minimum age and guardian rules before any needle time. Adult sessions stay on /tools/tattoo-consent-form-template/.',
+      heading: 'Worked example: Minneapolis guardian session (illustrative)',
+      body: 'Northline Tattoo / artist L. Okonkwo books Samira Patel (DOB 2009-11-02) with parent Anika Patel for a small crescent moon on the outer right ankle on 2026-12-28. Front desk writes the DOB on the packet, checks Anika’s photo ID, confirms Samira’s age proof, and only then lets the stencil go on. Aftercare is marked provided to both of them.\n\nNames, DOB, and ages are samples. Confirm your county’s minimum age, guardian presence, and notarization rules before any needle time. If the law bans minors, stop. Adult sessions stay on /tools/tattoo-consent-form-template/.',
     },
     commonMistakes: [
       'Using a minor form in a jurisdiction that bans tattooing under 18.',
@@ -386,7 +386,7 @@ export const minorTattooConsent: ToolDefinition = {
       {
         question: 'What should a parent tattoo consent form include?',
         answer:
-          'Studio and artist identity, minor name and DOB, guardian name/relationship/contact, ID checks, design and placement, risk and health acknowledgements, aftercare confirmation, and signature lines.',
+          'Studio and artist identity, minor legal name and date of birth, guardian name/relationship/contact, ID checks, a note that local age law was confirmed, design and placement, risk and health acknowledgements, aftercare confirmation, and signature lines.',
       },
       {
         question: 'Is this minor tattoo consent form free?',
@@ -403,7 +403,7 @@ export const minorTattooConsent: ToolDefinition = {
     'photography-contract-template',
   ],
   publishedAt: '2026-12-18',
-  updatedAt: '2026-12-18',
+  updatedAt: '2026-12-28',
 };
 
 /** Body piercing consent / release for licensed studios. */
@@ -451,15 +451,15 @@ export const piercingConsent: ToolDefinition = {
     { id: 'clauses', label: 'Acknowledgements', type: 'clauses', section: 'Acknowledgements' },
   ],
   defaults: {
-    studioName: 'InkHarbor Studio',
-    piercerName: 'M. Ortiz',
-    clientName: 'Jordan Avery',
-    clientDob: '1994-03-12',
-    clientPhone: '(503) 555-0144',
-    clientEmail: 'jordan@client.invalid',
-    jewelryType: 'Implant-grade titanium labret, 16g (sample)',
-    placement: 'Left earlobe',
-    sessionDate: '2026-12-18',
+    studioName: 'Cartilage & Co. Piercing',
+    piercerName: 'S. Brennan',
+    clientName: 'Devon Hale',
+    clientDob: '1998-08-21',
+    clientPhone: '(206) 555-0162',
+    clientEmail: 'devon@client.invalid',
+    jewelryType: 'Implant-grade titanium circular barbell, 16g (sample)',
+    placement: 'Right helix',
+    sessionDate: '2026-12-28',
     idVerified: true,
     aftercareProvided: true,
     clauses: [
@@ -518,8 +518,8 @@ export const piercingConsent: ToolDefinition = {
       },
     ],
     workedExample: {
-      heading: 'Worked example: earlobe piercing (illustrative)',
-      body: 'InkHarbor Studio / piercer M. Ortiz books Jordan Avery (DOB 1994-03-12) for a left earlobe piercing with implant-grade titanium labret (16g) on 2026-12-18. Staff check government ID, mark aftercare provided, and leave risk, health, jewelry, aftercare, release, and photo clauses editable for studio policy.\n\nNumbers and names are samples. Swap your studio details and follow local licensing checklists. Cross-link adult tattoo consent at /tools/tattoo-consent-form-template/ when the same client books ink later.',
+      heading: 'Worked example: adult helix piercing (illustrative)',
+      body: 'Cartilage & Co. Piercing / piercer S. Brennan books adult client Devon Hale (DOB 1998-08-21) for a right helix with an implant-grade titanium circular barbell, 16g, on 2026-12-28. Staff check government ID, ask about nickel and other metal allergies, mark aftercare provided, and leave risk, health, jewelry, aftercare, release, and photo clauses editable.\n\nThis packet is about jewelry gauge, placement, and cartilage healing—not ink. Names are samples. Swap your studio details and follow local licensing checklists. Adult tattoo consent stays on /tools/tattoo-consent-form-template/. Guardian tattoo flows, where lawful, stay on /tools/minor-tattoo-consent-form/.',
     },
     commonMistakes: [
       'Skipping metal allergy questions.',
@@ -569,7 +569,7 @@ export const piercingConsent: ToolDefinition = {
     'photography-contract-template',
   ],
   publishedAt: '2026-12-18',
-  updatedAt: '2026-12-18',
+  updatedAt: '2026-12-28',
 };
 
 /** Trade preset — gutter cleaning estimate. */
@@ -632,28 +632,28 @@ export const gutterCleaningEstimate: ToolDefinition = {
     { id: 'notes', label: 'Notes / exclusions', type: 'textarea', rows: 3, section: 'Notes' },
   ],
   defaults: {
-    companyName: 'ClearJet Exterior Wash',
-    companyAddress: '77 Service Rd\nTampa, FL 33609',
-    companyPhone: '(813) 555-0144',
-    companyEmail: 'quotes@clearjet.example',
-    estimateNumber: 'GC-2026-018',
-    estimateDate: '2026-12-18',
-    validUntil: '2027-01-08',
-    clientName: 'Alex Rivera',
-    clientAddress: '415 Palm Court, Tampa, FL 33606',
-    projectName: 'Gutter clean + downspout flush – 2 story',
+    companyName: 'Maple Ridge Gutter Crew',
+    companyAddress: '40 Mill Yard Rd\nGrand Rapids, MI 49503',
+    companyPhone: '(616) 555-0139',
+    companyEmail: 'bids@mapleridgegutter.example',
+    estimateNumber: 'GC-2026-041',
+    estimateDate: '2026-12-28',
+    validUntil: '2027-01-18',
+    clientName: 'Priya Shah',
+    clientAddress: '1842 Oak Hollow Dr, Grand Rapids, MI 49506',
+    projectName: 'Leaf-season gutter clean + downspout flush – 3 story',
     scope:
-      'Hand-clean ~180 linear feet of K-style gutters on a two-story home. Flush four downspouts; clear visible outlet clogs at grade. Haul leaf/debris off-site. Gutter guard removal/reinstall not included unless listed. Roof wash, fascia repair, and window cleaning not included.',
+      'Hand-clean about 240 linear feet of K-style gutters on a three-story colonial after peak leaf drop. Flush six downspouts and clear outlet clogs at grade. Bag and haul wet leaves off-site. Guard removal, fascia repair, roof wash, and window glass are out unless listed.',
     lineItems: [
-      { description: 'Gutter cleaning – K-style (2 story)', quantity: 180, unit: 'lf', rate: 1.85 },
-      { description: 'Downspout flush / outlet clear', quantity: 4, unit: 'ea', rate: 25 },
-      { description: 'Debris haul-off', quantity: 1, unit: 'ls', rate: 45 },
-      { description: 'Travel / setup (within service area)', quantity: 1, unit: 'ls', rate: 35 },
+      { description: 'Gutter cleaning – K-style (3 story, leaf season)', quantity: 240, unit: 'lf', rate: 2.15 },
+      { description: 'Downspout flush / outlet clear', quantity: 6, unit: 'ea', rate: 28 },
+      { description: 'Debris haul-off (bagged leaves)', quantity: 1, unit: 'ls', rate: 55 },
+      { description: 'Travel / setup (within service area)', quantity: 1, unit: 'ls', rate: 40 },
     ],
-    taxRate: 7.5,
+    taxRate: 6,
     depositPercent: 0,
     notes:
-      'Sample rates only—replace with your production rates. Steep roof or brittle fascia may need a change order. Excludes gutter guard work, repairs, roof soft wash, and interior window cleaning.',
+      'Sample rates only—replace with your production rates. Ice dams or packed elbows may need a return trip on a change order. Excludes gutter guards, repairs, roof work, and window cleaning.',
   },
   content: {
     howToUse: [
@@ -673,8 +673,8 @@ export const gutterCleaningEstimate: ToolDefinition = {
       },
     ],
     workedExample: {
-      heading: 'Worked example: ClearJet Tampa gutter clean GC-2026-018 (illustrative)',
-      body: 'ClearJet bids Alex Rivera at 415 Palm Court (valid through 2027-01-08): hand-clean ~180 lf of two-story K-style gutters, flush four downspouts, haul debris—no guards, roof wash, or windows. Lines: 180 lf × $1.85; 4 downspouts × $25; haul-off $45; travel $35. Sample tax 7.5%; no deposit on this small seasonal job.\n\nRates are examples only. Add /tools/window-cleaning-estimate/ if the client wants glass the same day.',
+      heading: 'Worked example: Maple Ridge leaf-season clean GC-2026-041 (illustrative)',
+      body: 'Maple Ridge Gutter Crew bids Priya Shah at 1842 Oak Hollow Dr in Grand Rapids (valid through 2027-01-18). Scope is a late-fall leaf clean: about 240 lf of three-story K-style, six downspout flushes, bagged haul-off. Guards, fascia, roof wash, and glass stay out. Lines: 240 lf × $2.15; 6 downspouts × $28; haul-off $55; travel $40. Sample tax 6%; no deposit on this seasonal visit.\n\nRates are examples only. Add /tools/window-cleaning-estimate/ if the client wants glass the same week.',
     },
     commonMistakes: [
       'One lump “gutter clean” with no lf or story count.',
@@ -725,7 +725,7 @@ export const gutterCleaningEstimate: ToolDefinition = {
     'contractor-invoice',
   ],
   publishedAt: '2026-12-18',
-  updatedAt: '2026-12-18',
+  updatedAt: '2026-12-28',
 };
 
 /** Trade preset — window cleaning estimate. */
@@ -788,29 +788,29 @@ export const windowCleaningEstimate: ToolDefinition = {
     { id: 'notes', label: 'Notes / exclusions', type: 'textarea', rows: 3, section: 'Notes' },
   ],
   defaults: {
-    companyName: 'ClearJet Exterior Wash',
-    companyAddress: '77 Service Rd\nTampa, FL 33609',
-    companyPhone: '(813) 555-0144',
-    companyEmail: 'quotes@clearjet.example',
-    estimateNumber: 'WC-2026-033',
-    estimateDate: '2026-12-18',
-    validUntil: '2027-01-08',
-    clientName: 'Alex Rivera',
-    clientAddress: '415 Palm Court, Tampa, FL 33606',
-    projectName: 'Interior + exterior window clean – 2 story',
+    companyName: 'Pane & Track Window Co.',
+    companyAddress: '88 Warehouse Ave\nBoise, ID 83702',
+    companyPhone: '(208) 555-0174',
+    companyEmail: 'quotes@panetrack.example',
+    estimateNumber: 'WC-2026-071',
+    estimateDate: '2026-12-28',
+    validUntil: '2027-01-18',
+    clientName: 'Elena Cho / Harbor Lane Books',
+    clientAddress: '412 Main St, Boise, ID 83702',
+    projectName: 'Storefront glass + tracks + screens – ground floor retail',
     scope:
-      'Clean 28 window panes exterior and interior on a two-story home (reachable from ground or interior). Wipe accessible tracks; remove/replace 6 screens. Skylights, hard-water restoration, and French-door muntin detailing not included unless listed. Water from client hose bib.',
+      'Clean 16 large storefront panes (exterior street glass and interior shop glass) on a ground-floor bookstore. Wipe 8 accessible sill tracks. Remove, wash, and rehang 4 operable screens on the side office windows. High atrium glass, hard-water restoration, and vinyl lettering scrape-off are out unless listed. Water from the shop hose bib after close.',
     lineItems: [
-      { description: 'Exterior window clean (2 story)', quantity: 28, unit: 'pane', rate: 6.5 },
-      { description: 'Interior window clean', quantity: 28, unit: 'pane', rate: 5.5 },
-      { description: 'Track wipe (accessible)', quantity: 14, unit: 'opening', rate: 3 },
-      { description: 'Screen remove / clean / rehang', quantity: 6, unit: 'ea', rate: 8 },
-      { description: 'Travel / setup (within service area)', quantity: 1, unit: 'ls', rate: 35 },
+      { description: 'Exterior storefront pane clean', quantity: 16, unit: 'pane', rate: 9 },
+      { description: 'Interior storefront pane clean', quantity: 16, unit: 'pane', rate: 7.5 },
+      { description: 'Track wipe (accessible sills)', quantity: 8, unit: 'opening', rate: 4 },
+      { description: 'Screen remove / clean / rehang', quantity: 4, unit: 'ea', rate: 10 },
+      { description: 'After-hours travel / setup', quantity: 1, unit: 'ls', rate: 45 },
     ],
-    taxRate: 7.5,
+    taxRate: 6,
     depositPercent: 25,
     notes:
-      'Sample rates only—replace with your production rates. Hard-water or construction dust may need a separate restoration line. Excludes skylights, gutter cleaning, and pressure washing of siding.',
+      'Sample rates only—replace with your production rates. Construction dust or hard-water spots need a separate restoration line. Excludes atrium glass, gutters, and siding wash.',
   },
   content: {
     howToUse: [
@@ -826,12 +826,12 @@ export const windowCleaningEstimate: ToolDefinition = {
       },
       {
         heading: 'Pane counts vs flat packages',
-        body: 'Per-pane lines help clients drop the upstairs bathrooms without rewriting the whole bid. Flat packages work for small condos when Notes still list pane counts. Construction clean and hard-water spots are common extras—price them separately.',
+        body: 'Per-pane lines help a shop drop interior glass without rewriting the whole bid. Flat packages work for small storefronts when Notes still list pane, track, and screen counts. Construction dust and hard-water spots are common extras—price them separately.',
       },
     ],
     workedExample: {
-      heading: 'Worked example: ClearJet Tampa window clean WC-2026-033 (illustrative)',
-      body: 'ClearJet bids Alex Rivera at 415 Palm Court (valid through 2027-01-08): 28 panes exterior and interior on two stories, wipe 14 accessible tracks, clean/rehang 6 screens—no skylights or hard-water restoration. Lines: exterior 28 × $6.50; interior 28 × $5.50; tracks 14 × $3; screens 6 × $8; travel $35. Sample tax 7.5%; 25% deposit to hold the calendar.\n\nRates are examples only. Add /tools/gutter-cleaning-estimate/ if overflow stains need a same-day gutter clean.',
+      heading: 'Worked example: Harbor Lane Books storefront WC-2026-071 (illustrative)',
+      body: 'Pane & Track Window Co. bids Elena Cho for Harbor Lane Books at 412 Main St in Boise (valid through 2027-01-18). After close: 16 storefront panes inside and out, 8 sill tracks wiped, 4 office screens washed and rehung. Atrium glass and hard-water restoration stay out. Lines: exterior 16 × $9; interior 16 × $7.50; tracks 8 × $4; screens 4 × $10; after-hours travel $45. Sample tax 6%; 25% deposit to hold the night slot.\n\nRates are examples only. Add /tools/gutter-cleaning-estimate/ if overflow stains need a gutter visit the same week.',
     },
     commonMistakes: [
       'Counting “windows” when the client means panes or lites.',
@@ -882,5 +882,5 @@ export const windowCleaningEstimate: ToolDefinition = {
     'contractor-invoice',
   ],
   publishedAt: '2026-12-18',
-  updatedAt: '2026-12-18',
+  updatedAt: '2026-12-28',
 };

@@ -166,6 +166,10 @@ PR / `main` CI: path-filtered parallel `build` + `test` jobs (npm cache, Astro/V
 
 Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR must refresh both files** (see `AGENTS.md`). Do not invent metrics.
 
+### Done (as of 2026-12-28)
+
+- **Long-tail differentiation + inbound links:** distinct worked examples for gutter, window, pressure washing, minor tattoo, piercing, final invoice, and the handyman disclaimer guide; visible inbound prose from indexed tools/hubs/guides into those six URLs. See `docs/GROWTH-STATUS.md`.
+
 ### Done (as of 2026-12-18)
 
 - **SEO/UX long-tail expansion:** full tool `answerFirst` leads (no mid-sentence trim); auto-mount full editor on idle; AdSense hard-gated off via `ADSENSE_APPROVED` until approval; striking-distance title/meta/disclaimer upgrades; corporate→wedding videography callout; five new tools + handyman disclaimer guide; inbound link boost for deposit/NDA/pressure-washing/tattoo + cost study. See `docs/GROWTH-STATUS.md`.
@@ -182,9 +186,10 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 - **Round 2 SEO brief:** Article JSON-LD `image`; guide CTA contrast; meta 120–155; idle hydrate; GSC clusters; SOW + deposit tools; lien-waiver guide. ads.txt / AdSense / IndexNow untouched.
 - See `docs/GROWTH-STATUS.md` for Round 1–2 detail.
 
-### Remaining (as of 2026-12-18)
+### Remaining (as of 2026-12-28)
 
-- After deploy: IndexNow + GSC Request indexing for new/changed URLs (final invoice after deposit, minor tattoo / piercing consent, gutter / window cleaning estimates, handyman disclaimer guide, and refreshed striking-distance pages).
+- After deploy: IndexNow + GSC Request indexing for the six differentiated long-tail URLs and the indexed pages that now link to them.
+- After deploy: IndexNow + GSC Request indexing for new/changed URLs (final invoice after deposit, minor tattoo / piercing consent, gutter / window cleaning estimates, handyman disclaimer guide, and refreshed striking-distance pages) if not done after the 2026-12-18 expansion.
 - Owner: after AdSense approval, flip `ADSENSE_APPROVED=true` in `siteDefaults.mjs` and keep `PUBLIC_ADS_ENABLED=true` + slot IDs in Workers Builds.
 - After deploy: confirm Worker absolute `Location` on apex path aliases; optional disable general zone www→apex rule once Worker www hops are verified.
 - See `docs/GROWTH-STATUS.md` Remaining for IndexNow / GSC / GA4 / owner ops.

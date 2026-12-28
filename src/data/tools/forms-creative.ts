@@ -73,7 +73,7 @@ export const tattooConsent: ToolDefinition = {
       },
       {
         heading: 'ID check and age / guardian rules',
-        body: 'Record that government photo ID was verified (and the ID type where regulations allow) before any stencil. Minors need guardian consent only where local law allows tattooing minors; many areas prohibit certain placements or require notarized guardian forms. Write an expired-ID policy so the front desk does not invent one under pressure.\n\nPhotocopy only what regulations permit—full ID images may be restricted in your state. Keep copies per local retention rules in an access-controlled folder; this site does not store client forms.',
+        body: 'Record that government photo ID was verified (and the ID type where regulations allow) before any stencil. Minors need guardian consent only where local law allows tattooing minors; many areas prohibit certain placements or require notarized guardian forms. Where that work is lawful, use /tools/minor-tattoo-consent-form/ so DOB, guardian ID, and age-law checks sit on their own packet. Write an expired-ID policy so the front desk does not invent one under pressure.\n\nPhotocopy only what regulations permit—full ID images may be restricted in your state. Keep copies per local retention rules in an access-controlled folder; this site does not store client forms.',
       },
       {
         heading: 'Health disclosures and risk acknowledgements',
@@ -99,6 +99,7 @@ export const tattooConsent: ToolDefinition = {
       'Store signed forms securely per privacy law; this site does not store them.',
       'Not legal or medical advice. Have counsel and your health department review your final form.',
       'Open /guides/tattoo-consent-documentation/ for studio checklists, then generate the PDF here.',
+      'Piercing jewelry and placement belong on /tools/piercing-consent-form-template/, not this tattoo packet.',
       'If a client needs an interpreter, document that they declined or accepted interpreter assistance.',
     ],
     faq: [
@@ -110,7 +111,7 @@ export const tattooConsent: ToolDefinition = {
       {
         question: 'Can minors use this form?',
         answer:
-          'Only where local law allows tattooing minors—and then typically with parent/guardian consent and ID rules. Default this tool for adults of legal age.',
+          'Only where local law allows tattooing minors—and then typically with parent/guardian consent and ID rules. Default this tool for adults of legal age. Where minors are allowed, use /tools/minor-tattoo-consent-form/.',
       },
       {
         question: 'Do tattoo consent forms have to meet state or local rules?',
@@ -152,7 +153,7 @@ export const tattooConsent: ToolDefinition = {
     'photography-contract-template',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-09',
+  updatedAt: '2026-12-28',
 };
 
 export const rentalApplication: ToolDefinition = {

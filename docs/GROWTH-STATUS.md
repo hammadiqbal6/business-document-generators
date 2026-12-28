@@ -4,7 +4,7 @@ Living tracker for Docuklin SEO and growth work. **Read this before planning gro
 
 Settled technical SEO policy (IndexNow wiring, jev-seo false alarms, title/schema rules) still lives under **SEO state** in `AGENTS.md`. This file holds current metrics and the work queue.
 
-Last updated: **2026-12-18** (SEO/UX long-tail expansion + inbound links)
+Last updated: **2026-12-28** (long-tail differentiation + inbound links for unindexed URLs)
 
 ---
 
@@ -32,6 +32,12 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
+- **2026-12-28 — Long-tail differentiation + inbound links (this PR):**
+  - Distinct worked examples so gutter, window, and pressure-washing estimates no longer share ClearJet / Alex Rivera / 415 Palm Court. Gutter: Maple Ridge Gutter Crew, Priya Shah, Grand Rapids leaf-season lf + downspouts. Window: Pane & Track Window Co., Harbor Lane Books / Elena Cho, Boise storefront panes/tracks/screens. Pressure washing: SprayLine Wash Co., Marcus Webb, Raleigh brick ranch + driveway sq ft.
+  - Distinct consent samples: minor tattoo Northline Tattoo / Samira Patel / Anika Patel (guardian + DOB + age-law); piercing Cartilage & Co. / adult Devon Hale / right helix jewelry. Final invoice close-out narrative sharpened vs the deposit ask (same Summit Build paper trail). Handyman disclaimer guide example moved to Oak & Nail / Ruth Delgado / Providence.
+  - Visible inbound prose from indexed pages: handyman tool + estimates hub → disclaimer guide; pressure washing + cleaning estimate → gutter/window tools; contractor + progress invoice → final invoice after deposit; tattoo consent tool + `tattoo-consent-documentation` → minor tattoo; tattoo consent tool + forms hub FAQ → piercing. Vitest `tests/internal-link-targets.test.ts` covers the six paths. `updatedAt` **2026-12-28** on edited tools/guides.
+  - Google policy stay-current **2026-12-28:** spam policies still Last updated **2026-11-23**; AdSense Program policies **Aug 4, 2026**; Jan 2027 core still Information (Dec 16); Dec 2026 core completed. ads.txt / AdSense / IndexNow / consent / CSP untouched.
+  - AI-style heuristic (`scripts/audit/ai-style-check.mjs`): edited guides `tattoo-consent-documentation` and `handyman-estimate-disclaimer` **PASS**. HF detector not run in this environment.
 - **2026-12-18 — SEO/UX long-tail expansion (this PR):**
   - **Truncated intros:** removed `shortLead(40)` word-trim on `/tools/[slug]/` so every tool renders the full `answerFirst` (no mid-sentence cutoffs). Vitest `tests/tool-lead-no-truncation.test.ts`.
   - **Editor friction:** `DocumentGeneratorLazy` auto-mounts the full React editor on idle for tool pages (skeleton reserved height for CLS; no click/typing gate). Vitest `tests/generator-auto-mount.test.ts`.
@@ -239,7 +245,7 @@ In-repo and confirmed off-repo completions.
 
 Prioritized open work. Owner-confirmed gaps preferred over guesses.
 
-0il. **After merge/deploy of SEO/UX long-tail expansion PR:** IndexNow + GSC Request indexing for `/tools/final-invoice-after-deposit/`, `/tools/minor-tattoo-consent-form/`, `/tools/piercing-consent-form-template/`, `/tools/gutter-cleaning-estimate/`, `/tools/window-cleaning-estimate/`, `/guides/handyman-estimate-disclaimer/`, plus refreshed deposit/NDA/pressure/construction/videography/tattoo/study URLs. Confirm live pages show full leads, auto-mounted editor, and **no** AdSense script/250px slots until `ADSENSE_APPROVED` is flipped.
+0il. **After merge/deploy of long-tail differentiation + inbound-link work (and the 2026-12-18 expansion if not done):** IndexNow + GSC Request indexing for `/tools/final-invoice-after-deposit/`, `/tools/minor-tattoo-consent-form/`, `/tools/piercing-consent-form-template/`, `/tools/gutter-cleaning-estimate/`, `/tools/window-cleaning-estimate/`, `/guides/handyman-estimate-disclaimer/`, plus refreshed pressure-washing, cleaning-estimate, handyman, contractor-invoice, progress-invoice, tattoo consent, and hub URLs. Confirm live pages show full leads, auto-mounted editor, and **no** AdSense script/250px slots until `ADSENSE_APPROVED` is flipped.
 0. **After merge/deploy of 2026-12-09 SEO/growth PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/scope-of-work-template/`, `/tools/deposit-invoice-template/`, `/guides/conditional-vs-unconditional-lien-waivers/`, `/tools/wedding-videography-contract-template/`, `/tools/quote-estimate-generator/`, `/tools/construction-estimate-template/`, `/hubs/estimates-invoices/`, `/hubs/contracts/`, and other title/content-changed URLs. In GA4 admin for `G-HR4DDMD97H`, mark **`document_downloaded`** as a key event (optionally also `tool_export_pdf` / `tool_export_docx`). Confirm Dec 2026 core **and spam** update status before large follow-ups.
 0r2. **Later PR (core-update pacing — Round 2 deferred tools):** Bid Proposal template (`bid-proposal-template`) and Payment Reminder Letter (`payment-reminder-letter`) per SEO brief §3. Do **not** ship during active Dec 2026 spam/core window as bulk adds; follow add-a-new-generator-tool skill when scheduled.
 0r2b. **Owner decisions still pending (not in this PR):** CSP `_headers` widen for additional GA4 hosts if Funding Choices/GA console requires it; Dutch tattoo page; model release; DJ contract; cleaning/lawn service agreements.

@@ -266,7 +266,7 @@ export const contractorInvoice: ToolDefinition = {
       },
       {
         heading: 'What to show for deposits and prior payments',
-        body: 'Put prior deposits in Amount already paid so Amount due is honest. Mirror the deposit percent from the estimate notes. If a client asks for proof of payment later, the receipt PDF—not a highlighted invoice—is the cleaner paper trail.',
+        body: 'Put prior deposits in Amount already paid so Amount due is honest. Mirror the deposit percent from the estimate notes. If a client asks for proof of payment later, the receipt PDF—not a highlighted invoice—is the cleaner paper trail.\n\nWhen the deposit already cleared on its own PDF and you only need the closing balance, use /tools/final-invoice-after-deposit/ so the credit and remaining due sit on one page.',
       },
     ],
     workedExample: {
@@ -284,6 +284,7 @@ export const contractorInvoice: ToolDefinition = {
       'Price the job first with the free quote generator at /tools/quote-estimate-generator/ or the construction estimate generator at /tools/construction-estimate-template/.',
       'For contract draws with retainage and balance-to-finish, use /tools/progress-invoice/.',
       'Bill a deposit-only request on /tools/deposit-invoice-template/ before the first progress draw.',
+      'After that deposit clears and the job is done, close the balance on /tools/final-invoice-after-deposit/.',
       'When a deposit clears, mark the invoice paid and keep a payment receipt in the job file.',
       'Comparing paid invoicing apps? Read /studies/free-invoice-contract-tools-cost/ for a dated free-tier snapshot.',
       'Free PDF export—no signup, no watermark; drafts stay in this browser only.',
@@ -343,7 +344,7 @@ export const contractorInvoice: ToolDefinition = {
     'work-order',
   ],
   publishedAt: '2026-10-19',
-  updatedAt: '2026-12-18',
+  updatedAt: '2026-12-28',
 };
 
 export const cleaningInvoice: ToolDefinition = {
@@ -1732,6 +1733,7 @@ export const progressInvoice: ToolDefinition = {
       'When the draw clears, mark the invoice paid and keep a payment receipt in the job file.',
       'For open line-item billing without percent complete, use /tools/contractor-invoice/ instead.',
       'Kickoff deposits before App 1 belong on /tools/deposit-invoice-template/, not as a fake percent-complete draw.',
+      'A simple deposit-then-balance job with no retainage draws belongs on /tools/final-invoice-after-deposit/ after the hold clears.',
     ],
     faq: [
       {
@@ -1777,7 +1779,7 @@ export const progressInvoice: ToolDefinition = {
     'construction-estimate-template',
   ],
   publishedAt: '2026-11-19',
-  updatedAt: '2026-12-06',
+  updatedAt: '2026-12-28',
 };
 
 export const depositInvoiceTemplate: ToolDefinition = {
@@ -2945,7 +2947,7 @@ export const handymanEstimate: ToolDefinition = {
     whatToInclude: [
       {
         heading: 'What belongs on a handyman estimate',
-        body: 'List each task so the client can check them off on job day. Separate trip or minimum fees from labor hours. Call out client-supplied parts versus materials you buy. State access notes (pets, locked rooms) and a short validity window—hardware prices move.\n\nFor full remodel bids with allowances, use /tools/construction-estimate-template/. For a mixed-service quote without a punch list, use /tools/quote-estimate-generator/. After acceptance, bill on /tools/contractor-invoice/ and mark the invoice paid and keep a payment receipt in the job file.',
+        body: 'List each task so the client can check them off on job day. Separate trip or minimum fees from labor hours. Call out client-supplied parts versus materials you buy. State access notes (pets, locked rooms) and a short validity window—hardware prices move.\n\nCopy-ready Notes language for validity, unforeseen conditions, and change orders lives at /guides/handyman-estimate-disclaimer/. For full remodel bids with allowances, use /tools/construction-estimate-template/. For a mixed-service quote without a punch list, use /tools/quote-estimate-generator/. After acceptance, bill on /tools/contractor-invoice/ and mark the invoice paid and keep a payment receipt in the job file.',
       },
       {
         heading: 'Hourly vs flat task lines',
@@ -2965,6 +2967,7 @@ export const handymanEstimate: ToolDefinition = {
     tips: [
       'Photo existing hinges and supply lines before you price.',
       'Match line labels on the later contractor invoice.',
+      'Paste validity and exclusion lines from /guides/handyman-estimate-disclaimer/ into Notes before you export.',
       'For pressure-washing-only bids, open /tools/pressure-washing-estimate/; for house cleans, use /tools/cleaning-estimate/.',
     ],
     faq: [
@@ -3007,7 +3010,7 @@ export const handymanEstimate: ToolDefinition = {
     'work-order',
   ],
   publishedAt: '2026-11-29',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-28',
 };
 
 /** Trade preset — pressure washing estimate. */
@@ -3055,29 +3058,29 @@ export const pressureWashingEstimate: ToolDefinition = {
     { id: 'notes', label: 'Notes / exclusions', type: 'textarea', rows: 3, section: 'Notes' },
   ],
   defaults: {
-    companyName: 'ClearJet Exterior Wash',
-    companyAddress: '77 Service Rd\nTampa, FL 33609',
-    companyPhone: '(813) 555-0144',
-    companyEmail: 'quotes@clearjet.example',
-    estimateNumber: 'PW-2026-052',
-    estimateDate: '2026-11-29',
-    validUntil: '2026-12-20',
-    clientName: 'Alex Rivera',
-    clientAddress: '415 Palm Court, Tampa, FL 33606',
-    projectName: 'House wash + driveway + rear deck',
+    companyName: 'SprayLine Wash Co.',
+    companyAddress: '19 Yard Gate\nRaleigh, NC 27603',
+    companyPhone: '(919) 555-0155',
+    companyEmail: 'bids@sprayline.example',
+    estimateNumber: 'PW-2026-088',
+    estimateDate: '2026-12-28',
+    validUntil: '2027-01-18',
+    clientName: 'Marcus Webb',
+    clientAddress: '67 Pinecrest Ln, Raleigh, NC 27609',
+    projectName: 'Brick ranch wash + driveway + flagstone patio',
     scope:
-      'Soft wash two-story vinyl siding (approx. 2,400 sq ft wall surface). Pressure wash concrete driveway (~800 sq ft) and rear composite deck (~320 sq ft). Pre-treat mildew with house-wash detergent; rinse plants after. Gutters, roof, and window interiors not included. Water from client hose bib.',
+      'Soft wash single-story brick ranch walls (approx. 1,850 sq ft wall surface). Pressure wash concrete driveway (~640 sq ft) and rear flagstone patio (~280 sq ft). Pre-treat mildew with house-wash detergent; rinse shrubs after. Gutters, roof, and window glass not included. Water from client hose bib.',
     lineItems: [
-      { description: 'House soft wash – vinyl siding', quantity: 2400, unit: 'sq ft', rate: 0.35 },
-      { description: 'Driveway pressure wash', quantity: 800, unit: 'sq ft', rate: 0.28 },
-      { description: 'Composite deck wash', quantity: 320, unit: 'sq ft', rate: 0.45 },
-      { description: 'Detergent / biocide package', quantity: 1, unit: 'ls', rate: 65 },
-      { description: 'Travel / setup (within service area)', quantity: 1, unit: 'ls', rate: 40 },
+      { description: 'House soft wash – brick ranch walls', quantity: 1850, unit: 'sq ft', rate: 0.32 },
+      { description: 'Driveway pressure wash', quantity: 640, unit: 'sq ft', rate: 0.26 },
+      { description: 'Flagstone patio wash', quantity: 280, unit: 'sq ft', rate: 0.42 },
+      { description: 'Detergent / biocide package', quantity: 1, unit: 'ls', rate: 58 },
+      { description: 'Travel / setup (within service area)', quantity: 1, unit: 'ls', rate: 38 },
     ],
-    taxRate: 7.5,
+    taxRate: 7.25,
     depositPercent: 25,
     notes:
-      'Sample rates for the template only—replace with your production rates. Soft wash pressure kept below levels that lift vinyl. Excludes roof, gutters, window glass, oil-stain remediation, and HOA permit fees.',
+      'Sample rates for the template only—replace with your production rates. Soft wash pressure kept low on painted trim. Excludes roof, gutters, window glass, oil-stain remediation, and HOA permit fees.',
   },
   content: {
     howToUse: [
@@ -3097,8 +3100,8 @@ export const pressureWashingEstimate: ToolDefinition = {
       },
     ],
     workedExample: {
-      heading: 'Worked example: ClearJet Tampa exterior wash PW-2026-052 (illustrative)',
-      body: 'ClearJet Exterior Wash bids Alex Rivera at 415 Palm Court (valid through 2026-12-20): soft wash ~2,400 sq ft vinyl siding; pressure wash ~800 sq ft driveway and ~320 sq ft rear composite deck; pre-treat mildew with house-wash detergent; rinse plants after; water from client hose bib—no roof, gutters, or window interiors. Lines: siding 2400 × $0.35/sq ft; driveway 800 × $0.28; deck 320 × $0.45; detergent package $65; travel/setup $40. Sample tax 7.5%; 25% deposit to hold the calendar.\n\nNotes cap soft-wash pressure for vinyl and exclude oil-stain remediation. Bill the deposit on /tools/contractor-invoice/ after acceptance. Every rate is illustrative.',
+      heading: 'Worked example: SprayLine Raleigh ranch wash PW-2026-088 (illustrative)',
+      body: 'SprayLine Wash Co. bids Marcus Webb at 67 Pinecrest Ln in Raleigh (valid through 2027-01-18): soft wash ~1,850 sq ft brick ranch walls; pressure wash ~640 sq ft driveway and ~280 sq ft flagstone patio; pre-treat mildew; rinse shrubs; water from the hose bib. Roof, gutters, and glass stay out. Lines: walls 1850 × $0.32/sq ft; driveway 640 × $0.26; patio 280 × $0.42; detergent $58; travel $38. Sample tax 7.25%; 25% deposit to hold the calendar.\n\nThis bid is square-foot siding and flatwork, not linear-foot gutters or pane counts. Pair those jobs with /tools/gutter-cleaning-estimate/ and /tools/window-cleaning-estimate/. Bill the deposit on /tools/contractor-invoice/ after acceptance. Every rate is illustrative.',
     },
     commonMistakes: [
       'Using high pressure on vinyl without saying soft wash.',
@@ -3157,7 +3160,7 @@ export const pressureWashingEstimate: ToolDefinition = {
     'work-order',
   ],
   publishedAt: '2026-11-29',
-  updatedAt: '2026-12-18',
+  updatedAt: '2026-12-28',
 };
 
 /** Trade preset — cleaning estimate (pre-visit quote; invoice after). */
@@ -3256,7 +3259,7 @@ export const cleaningEstimate: ToolDefinition = {
     tips: [
       'Walk through once before locking a recurring rate.',
       'Match package names on the later cleaning invoice.',
-      'For exterior washes, use /tools/pressure-washing-estimate/.',
+      'For exterior washes, use /tools/pressure-washing-estimate/. Leaf-season gutters belong on /tools/gutter-cleaning-estimate/; storefront or house glass belongs on /tools/window-cleaning-estimate/.',
     ],
     faq: [
       {
@@ -3297,5 +3300,5 @@ export const cleaningEstimate: ToolDefinition = {
     'contractor-invoice',
   ],
   publishedAt: '2026-11-29',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-28',
 };
