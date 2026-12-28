@@ -1,18 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/ads/AdSlot.astro';
+import DocumentGeneratorLazy from '../components/generators/DocumentGeneratorLazy.astro';
+import DirectoryBadge from '../components/layout/DirectoryBadge.astro';
 import { siteConfig } from '../config/site';
-import { CATEGORY_META, getFeaturedTools, getToolsByCategory, allTools } from '../data/tools';
+import { HOMEPAGE_DIRECTORY_BADGES } from '../config/directoryBadges';
+import { CATEGORY_META, getFeaturedTools, getToolsByCategory, getToolBySlug, allTools } from '../data/tools';
 import type { ToolCategory } from '../data/tools/types';
 import { homeGraphJsonLd } from '../lib/seo';
 
 const featured = getFeaturedTools();
 const cats = Object.keys(CATEGORY_META) as ToolCategory[];
 const toolCount = allTools.length;
+const quickTool = getToolBySlug('quote-estimate-generator');
+const siteHost = new URL(siteConfig.siteUrl).hostname;
+const homeUpdatedAt = '2026-12-28';
 ---
 <BaseLayout
-  title="Free Estimate, Invoice & Contract Generators"
-  description="Make a free estimate, quote, invoice, or contract in your browser. Live preview, PDF and Word download, no signup—and nothing is uploaded to a server."
+  title={`${siteConfig.siteName}: Free Estimate & Invoice Generators`}
+  description={`${siteConfig.siteName} (${siteHost}) — free estimate, quote, invoice, and contract generators in your browser. Live preview, PDF and Word download, no signup—nothing is uploaded to a server.`}
   path="/"
   includeSiteGraph={false}
   jsonLd={[homeGraphJsonLd()]}
@@ -20,17 +26,32 @@ const toolCount = allTools.length;
   ogImageAlt={`${siteConfig.siteName} — free contractor and freelancer document templates`}
 >
   <section class="hero">
-    <p class="content-meta" style="margin-bottom:0.35rem;">{siteConfig.siteName}</p>
+    <p class="content-meta" style="margin-bottom:0.35rem;">{siteConfig.siteName} · {siteHost}</p>
     <h1>Free contractor &amp; freelancer document templates</h1>
     <p class="lead answer-first">
       Create construction estimates, contractor invoices, photography contracts, NDAs, and more in your
-      browser—then download PDF or DOCX. No signup and no server-side storage. Pick a generator below.
+      browser on {siteConfig.siteName}—then download PDF or DOCX. No signup and no server-side storage.
+    </p>
+    <p class="content-meta">
+      Last updated <time datetime={homeUpdatedAt}>{homeUpdatedAt}</time>
     </p>
     <div class="hero-actions">
       <a href="/tools/quote-estimate-generator/">Free estimate generator</a>
       <a class="secondary" href="/tools/contractor-invoice/">Contractor invoice</a>
     </div>
   </section>
+
+  {quickTool && (
+    <section class="home-quick-generator" aria-labelledby="quick-gen-h">
+      <h2 id="quick-gen-h">Try the free estimate generator</h2>
+      <p>
+        Fill a few fields below for a live preview, or open the
+        <a href={`/tools/${quickTool.slug}/`}>full estimate page</a>
+        for how-to copy, FAQs, and sources.
+      </p>
+      <DocumentGeneratorLazy tool={quickTool} autoOpen={true} />
+    </section>
+  )}
 
   <section aria-labelledby="popular-h">
     <h2 id="popular-h">Popular generators</h2>
@@ -46,11 +67,36 @@ const toolCount = allTools.length;
 
   <AdSlot placement="home-top" minHeight={90} />
 
+  <section aria-labelledby="listed-on-h" class="home-listed-on">
+    <h2 id="listed-on-h">Featured on</h2>
+    <div class="home-badge-strip" aria-label="Directory listings">
+      {HOMEPAGE_DIRECTORY_BADGES.map((badge) => (
+        <DirectoryBadge
+          href={badge.href}
+          src={badge.src}
+          alt={badge.alt}
+          width={badge.width}
+          height={badge.height}
+          rel={badge.rel}
+        />
+      ))}
+      <a
+        class="directory-badge directory-badge--text"
+        href="https://yourhack.ai/directory/docuklin"
+        data-yh-badge="docuklin"
+        target="_blank"
+        rel="noopener"
+      >
+        Listed on yourhack
+      </a>
+    </div>
+  </section>
+
   <section aria-labelledby="all-tools-h">
     <h2 id="all-tools-h">All templates by category</h2>
     <p>
-      Every generator on {siteConfig.siteName} is listed below ({toolCount} tools). Featured cards above are a shortlist;
-      open a hub for category guidance, or jump straight to a template.
+      Every generator on {siteConfig.siteName} is listed below ({toolCount} tools). Open a hub for
+      category guidance, or jump straight to a template.
     </p>
     {cats.map((c) => {
       const m = CATEGORY_META[c];
@@ -80,7 +126,6 @@ const toolCount = allTools.length;
       <a href="/tools/quote-estimate-generator/">free quote and estimate generator</a>,
       bill with a
       <a href="/tools/contractor-invoice/">free invoice generator for contractors</a>,
-      confirm payment with a,
       or price a remodel with a
       <a href="/tools/construction-estimate-template/">construction estimate / construction quote template</a>.
       Trade presets cover
@@ -88,22 +133,28 @@ const toolCount = allTools.length;
       <a href="/tools/painting-estimate/">painting</a>,
       <a href="/tools/landscaping-estimate/">landscaping</a>,
       <a href="/tools/flooring-estimate/">flooring</a>,
+      <a href="/tools/pressure-washing-estimate/">pressure washing</a>,
+      <a href="/tools/gutter-cleaning-estimate/">gutter cleaning</a>,
       and
-      <a href="/tools/pressure-washing-estimate/">pressure washing</a>
-      estimates with product-specific line items. Collect a deposit before work with the
-      <a href="/tools/deposit-invoice-template/">deposit invoice template</a>.
+      <a href="/tools/window-cleaning-estimate/">window cleaning</a>
+      estimates. Collect a deposit with the
+      <a href="/tools/deposit-invoice-template/">deposit invoice template</a>,
+      then close the job on the
+      <a href="/tools/final-invoice-after-deposit/">final invoice after deposit</a>.
     </p>
     <p>
       Creative and service freelancers can open a
       <a href="/tools/photography-contract-template/">photography contract</a>,
       <a href="/tools/videography-contract/">videography contract</a>,
       <a href="/tools/wedding-videography-contract-template/">wedding videography contract</a>,
-      <a href="/tools/video-production-contract/">video production contract</a>,
       <a href="/tools/service-agreement-template/">service agreement</a>,
       or
-      <a href="/tools/simple-nda/">simple NDA</a>. Also: cleaning and catering quotes,
-      <a href="/tools/tattoo-consent-form-template/">tattoo consent forms</a>, rental applications,
-      podcast scripts, and real estate flyers.
+      <a href="/tools/simple-nda/">simple NDA</a>. Also:
+      <a href="/tools/tattoo-consent-form-template/">tattoo consent</a>,
+      <a href="/tools/minor-tattoo-consent-form/">minor tattoo consent</a>,
+      <a href="/tools/piercing-consent-form-template/">piercing consent</a>,
+      rental applications, podcast scripts, and real estate flyers. Handyman notes language:
+      <a href="/guides/handyman-estimate-disclaimer/">handyman estimate disclaimer</a>.
     </p>
     <p>
       Choose a category below, or open the
@@ -160,3 +211,49 @@ const toolCount = allTools.length;
     </p>
   </section>
 </BaseLayout>
+
+<style>
+  .home-quick-generator {
+    margin: 1.5rem 0 2rem;
+  }
+  .home-quick-generator > p {
+    max-width: 52ch;
+    margin: 0.35rem 0 1rem;
+  }
+  .home-listed-on {
+    margin: 1.75rem 0 2rem;
+  }
+  .home-badge-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 0.75rem;
+  }
+  .home-badge-strip :global(.directory-badge) {
+    display: inline-flex;
+    line-height: 0;
+  }
+  .home-badge-strip :global(.directory-badge img) {
+    height: auto;
+    max-height: 56px;
+    width: auto;
+  }
+  .directory-badge--text {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border-strong, #c5d0cb);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink, #1a1f1e);
+    text-decoration: none;
+    background: #fff;
+  }
+  .directory-badge--text:hover {
+    border-color: var(--brand, #0f6b5c);
+    color: var(--brand, #0f6b5c);
+  }
+</style>

@@ -6,12 +6,12 @@ globs: public/_headers,src/components/seo/**,src/layouts/**,src/lib/consentRegio
 
 ## Consent
 
-- Consent Mode v2 uses **region-specific defaults** in `Analytics.astro` (gtag `consent default` + `region`):
-  - **EEA / UK (`GB`) / CH:** `ad_storage`, `ad_user_data`, `ad_personalization`, and `analytics_storage` are **denied** until Google’s CMP (or Accept when ads are off) updates them.
-  - **Everywhere else:** `analytics_storage` (and ad storage signals) are **granted** by default so GA4 counts users; the site banner offers **Reject / Do not sell or share**, which denies all four and stores `docuforge:cookie-ok=0`.
-- EEA / UK / CH: Google AdSense Privacy & messaging (Funding Choices / IAB TCF) is the CMP when ads are on. Worker sets `window.__docuklinGeo` via `consentRegions.ts`; hide the site cookie bar there when ads are enabled.
-- Other regions: site Accept + Reject / Do not sell or share banner (opt-out). Do not invent a second CMP stack.
-- Load `gtag.js` promptly (no `requestIdleCallback` deferral). Queue custom events through `dataLayer` when the gtag stub is not ready (`src/lib/analytics.ts`).
+- Consent Mode v2 defaults **all four** signals (`ad_storage`, `ad_user_data`, `ad_personalization`, `analytics_storage`) to **denied** everywhere until explicit opt-in. GA4 (`gtag.js`) loads only after Accept (or Google CMP grant when ads are on).
+- Banner copy must mention **analytics and advertising** cookies. Footer **Cookie settings** reopens the choice; reject/withdraw expires `_ga` / `_ga_*` cookies.
+- Honor `navigator.globalPrivacyControl === true` as automatic opt-out (deny + remember `docuforge:cookie-ok=0`).
+- EEA / UK (`GB`) / CH: Google AdSense Privacy & messaging (Funding Choices / IAB TCF) is the CMP when ads are on. Worker sets `window.__docuklinGeo` via `consentRegions.ts`; hide the site cookie bar there when ads are enabled.
+- When ads are off: site Accept + Reject / Do not sell or share banner (opt-in). Do not invent a second CMP stack.
+- Queue custom events through `dataLayer` when the gtag stub is not ready (`src/lib/analytics.ts`).
 
 ## CSP (`public/_headers`)
 

@@ -1,12 +1,11 @@
 ---
 import { siteConfig } from '../../config/site';
-import { CONSENT_MODE_REGIONS } from '../../lib/consentRegions';
 
 const gaId = siteConfig.ga4MeasurementId;
-const consentRegions = [...CONSENT_MODE_REGIONS];
+const adsEnabled = siteConfig.adsEnabled && Boolean(siteConfig.adsensePublisherId);
 ---
 {gaId && (
-  <script is:inline define:vars={{ gaId, consentRegions }}>
+  <script is:inline define:vars={{ gaId, adsEnabled }}>
     (function () {
       window.dataLayer = window.dataLayer || [];
       function gtag() {
@@ -14,22 +13,13 @@ const consentRegions = [...CONSENT_MODE_REGIONS];
       }
       window.gtag = gtag;
 
-      // Consent Mode v2 — EEA/UK/CH: denied analytics + ads until Google CMP / opt-in.
+      // Consent Mode v2 — deny ALL storage signals everywhere until explicit opt-in
+      // (or Google CMP when ads are on in EEA/UK/CH). No region defaults to granted.
       gtag('consent', 'default', {
         ad_storage: 'denied',
         ad_user_data: 'denied',
         ad_personalization: 'denied',
         analytics_storage: 'denied',
-        wait_for_update: 2000,
-        region: consentRegions,
-      });
-      // Everywhere else: analytics granted by default (owner policy 2026-11-27).
-      // Ads also granted outside CMP regions so AdSense can measure; Reject / DNS flips all to denied.
-      gtag('consent', 'default', {
-        ad_storage: 'granted',
-        ad_user_data: 'granted',
-        ad_personalization: 'granted',
-        analytics_storage: 'granted',
         wait_for_update: 500,
       });
       gtag('js', new Date());
@@ -38,6 +28,41 @@ const consentRegions = [...CONSENT_MODE_REGIONS];
       var CONSENT_KEY = 'docuforge:cookie-ok';
       var loaded = false;
       var configured = false;
+
+      function hasGlobalPrivacyControl() {
+        try {
+          return navigator.globalPrivacyControl === true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      /** Expire GA cookies when consent is rejected or withdrawn. */
+      function clearGaCookies() {
+        try {
+          var cookies = document.cookie ? document.cookie.split(';') : [];
+          var expire = '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+          var host = location.hostname || '';
+          var domainParts = host.split('.');
+          var domains = [''];
+          if (domainParts.length >= 2) {
+            domains.push('; domain=.' + domainParts.slice(-2).join('.'));
+            if (domainParts.length > 2) {
+              domains.push('; domain=.' + host);
+            }
+          }
+          for (var i = 0; i < cookies.length; i++) {
+            var name = cookies[i].split('=')[0].trim();
+            if (name === '_ga' || name.indexOf('_ga_') === 0) {
+              for (var d = 0; d < domains.length; d++) {
+                document.cookie = name + expire + domains[d];
+              }
+            }
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      }
 
       function loadGaTag() {
         if (!gaId) return;
@@ -50,10 +75,16 @@ const consentRegions = [...CONSENT_MODE_REGIONS];
         }
         if (!configured) {
           configured = true;
-          gtag('config', gaId, {
+          var config = {
             anonymize_ip: true,
             send_page_view: true,
-          });
+          };
+          // When AdSense is off, disable Google Signals / ad personalization hits.
+          if (!adsEnabled) {
+            config.allow_google_signals = false;
+            config.allow_ad_personalization_signals = false;
+          }
+          gtag('config', gaId, config);
         }
       }
 
@@ -87,17 +118,27 @@ const consentRegions = [...CONSENT_MODE_REGIONS];
           ad_user_data: 'denied',
           ad_personalization: 'denied',
         });
+        clearGaCookies();
       }
 
       /**
-       * Consent Mode v2 load path:
-       * - Apply stored Accept/Reject preference (if any), then load gtag.js promptly
-       *   (no idle delay — short visits were lost when the tag waited for requestIdleCallback).
-       * - EEA/UK/CH defaults stay denied until Google CMP or Accept.
-       * - Elsewhere defaults grant analytics (and ad storage); Reject / DNS denies and remembers.
+       * Consent Mode v2 load path (opt-in everywhere):
+       * - Default: all four signals denied; GA4 does not load until Accept.
+       * - Global Privacy Control (GPC) → treat as opt-out (deny + remember).
+       * - Stored Accept → grant + load GA; stored Reject → deny + clear _ga*.
+       * - No stored choice → leave denied (banner handles opt-in).
        */
       function bootTag() {
         try {
+          if (hasGlobalPrivacyControl()) {
+            try {
+              localStorage.setItem(CONSENT_KEY, '0');
+            } catch (e) {
+              /* ignore */
+            }
+            denyAnalytics();
+            return;
+          }
           var v = null;
           try {
             v = localStorage.getItem(CONSENT_KEY);
@@ -111,12 +152,13 @@ const consentRegions = [...CONSENT_MODE_REGIONS];
               ad_user_data: 'granted',
               ad_personalization: 'granted',
             });
+            loadGaTag();
           } else if (v === '0') {
             denyAnalytics();
           }
-          loadGaTag();
+          // No stored preference: stay denied; do not load gtag.js until Accept.
         } catch (e) {
-          loadGaTag();
+          /* stay denied */
         }
       }
 
@@ -124,6 +166,7 @@ const consentRegions = [...CONSENT_MODE_REGIONS];
 
       window.__docuforgeGrantAnalytics = grantAnalytics;
       window.__docuforgeDenyAnalytics = denyAnalytics;
+      window.__docuforgeClearGaCookies = clearGaCookies;
 
       // Outbound reference clicks (sources / references)
       document.addEventListener(

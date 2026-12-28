@@ -82,7 +82,8 @@ describe('brand defaults (Docuklin live output)', () => {
   it('puts configurable name / alternateName / logo / sameAs on Organization JSON-LD', () => {
     const org = organizationJsonLd();
     expect(org.name).toBe(siteConfig.siteName);
-    expect(org.alternateName).toEqual([siteConfig.siteShortName]);
+    // Short name equals brand — alternateName should be hostname only (no duplicate Docuklin).
+    expect(org.alternateName).toEqual(['docuklin.com']);
     expect(org.logo.url).toBe(`${siteConfig.siteUrl}${siteConfig.logoPath}`);
     expect(org.sameAs).toEqual([...siteConfig.organizationSameAs]);
     expect(siteConfig.author.sameAs).toEqual(
@@ -93,7 +94,13 @@ describe('brand defaults (Docuklin live output)', () => {
     );
 
     const home = homeGraphJsonLd();
+    expect(home['@graph']).toHaveLength(3);
+    const types = home['@graph'].map((n: { '@type'?: string }) => n['@type']);
+    expect(types).toEqual(['WebSite', 'Organization', 'Person']);
     const graphOrg = home['@graph'].find((n: { '@type'?: string }) => n['@type'] === 'Organization');
+    const graphSite = home['@graph'].find((n: { '@type'?: string }) => n['@type'] === 'WebSite');
     expect(graphOrg?.sameAs).toEqual([...siteConfig.organizationSameAs]);
+    expect(graphSite?.name).toBe('Docuklin');
+    expect(graphSite?.alternateName).toEqual(['docuklin.com']);
   });
 });

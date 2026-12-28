@@ -67,6 +67,11 @@ const contactEmail = siteConfig.contactEmail;
     <>
       <h2 class="contact-form-heading">Send a message</h2>
       <ContactForm serviceId={serviceId} templateId={templateId} publicKey={publicKey} />
+      <p class="contact-privacy-note">
+        Messages are delivered through our email provider so we can reply. Do not include
+        confidential client contracts or sensitive personal data. See the
+        <a href="/privacy/">privacy policy</a> for retention and your rights.
+      </p>
       {contactEmail && (
         <>
           <noscript>
@@ -139,6 +144,12 @@ const contactEmail = siteConfig.contactEmail;
   .contact-form-heading {
     font-size: 1.15rem;
     margin: 1.25rem 0 0.5rem;
+  }
+  .contact-privacy-note {
+    max-width: 36rem;
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    color: var(--muted, #5a6560);
   }
   .contact-faq {
     margin: 0.75rem 0 0;

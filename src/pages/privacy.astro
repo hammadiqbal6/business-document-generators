@@ -4,82 +4,207 @@ import Breadcrumbs from '../components/content/Breadcrumbs.astro';
 import { siteConfig } from '../config/site';
 
 const path = '/privacy/';
+const controllerName = `${siteConfig.author.name}, operating ${siteConfig.siteName}`;
+const siteHost = new URL(siteConfig.siteUrl).hostname;
 ---
 <BaseLayout
   title={`Privacy Policy for ${siteConfig.siteName} Users`}
-  description={`Privacy policy for ${siteConfig.siteName}: client-side generators, optional analytics cookies, Google AdSense and Analytics disclosures, and data you control.`}
+  description={`Privacy policy for ${siteConfig.siteName} (${siteHost}): data controller, GDPR rights, analytics and AdSense disclosures, retention, and California privacy notices.`}
   path={path}
   noindex={true}
 >
   <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Privacy', path }]} />
   <h1>Privacy Policy</h1>
-  <p class="content-meta">Last updated: 2026-11-13</p>
+  <p class="content-meta">Last updated: 2026-12-28</p>
   <p>
-    {siteConfig.siteName} (“we”) operates {siteConfig.siteUrl}. This policy explains what we collect when you use our website and tools,
-    what we do not collect, and how to contact us about privacy requests.
+    {siteConfig.siteName} (“we”, “us”) is operated by {controllerName} at
+    <a href={siteConfig.siteUrl}>{siteHost}</a>. This policy explains what we collect when you use
+    our website and tools, what we do not collect, your rights, and how to contact us about privacy
+    requests.
+  </p>
+
+  <h2>Data controller</h2>
+  <p>
+    The data controller is <strong>{controllerName}</strong> ({siteHost}). Contact:
+    <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+    or the <a href="/contact/">contact page</a> with “Privacy” in the subject line.
   </p>
 
   <h2>Document generators (no server storage)</h2>
   <p>
-    Form data you enter in our generators is processed in your browser to render previews and exports. We do not transmit your document
-    contents to our servers for storage or review. If you click “Save locally,” data is stored in your browser’s localStorage only and
-    never leaves your device unless you export or copy it yourself.
+    Form data you enter in our generators is processed in your browser to render previews and
+    exports. We do not transmit your document contents to our servers for storage or review. If you
+    click “Save locally,” data is stored in your browser’s localStorage only and never leaves your
+    device unless you export or copy it yourself.
   </p>
   <p>
-    Because we do not host user-generated contracts or filled forms, a typical privacy request will not involve deleting document text
-    from our systems—we usually have none. You can clear local drafts by using each tool’s clear-draft control or by clearing site data
-    in your browser.
+    Because we do not host user-generated contracts or filled forms, a typical privacy request will
+    not involve deleting document text from our systems—we usually have none. You can clear local
+    drafts by using each tool’s clear-draft control or by clearing site data in your browser.
   </p>
 
-  <h2>Log data</h2>
+  <h2>Log data and hosting</h2>
   <p>
-    Our hosting provider (Cloudflare) may log IP addresses, user agents, requested URLs, and similar technical data for security,
-    reliability, and abuse prevention. We use these logs for operations—not for building marketing profiles of individuals.
+    The site is hosted on <strong>Cloudflare</strong>. Cloudflare may log IP addresses, user agents,
+    requested URLs, and similar technical data for security, reliability, and abuse prevention. We
+    use these logs for operations—not for building marketing profiles of individuals. See also
+    Cloudflare Web Analytics below.
+  </p>
+
+  <h2>Legal bases (GDPR / UK GDPR)</h2>
+  <p>Where the GDPR or UK GDPR applies, we process personal data on these bases:</p>
+  <ul>
+    <li>
+      <strong>Consent</strong> — optional analytics cookies and advertising cookies (when ads are
+      enabled), via the site cookie banner or Google’s certified CMP in EEA/UK/CH when ads are on.
+    </li>
+    <li>
+      <strong>Legitimate interests</strong> — operating a secure website (security logs, abuse
+      prevention), answering contact messages you send us, and improving reliability.
+    </li>
+    <li>
+      <strong>Contract / pre-contract steps</strong> — responding to messages you initiate when they
+      relate to using the free tools.
+    </li>
+    <li>
+      <strong>Legal obligation</strong> — when we must retain or disclose information to comply with
+      applicable law.
+    </li>
+  </ul>
+
+  <h2>Your rights</h2>
+  <p>
+    Depending on where you live, you may have rights to access, rectify, erase, restrict, or port
+    personal data we hold about you; to object to certain processing; to withdraw consent at any
+    time (without affecting processing before withdrawal); and to lodge a complaint with a
+    supervisory authority (for example your EU/EEA data protection authority or the UK ICO).
+  </p>
+  <p>
+    To exercise these rights, email
+    <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+    with “Privacy” in the subject. For analytics/advertising cookies, use the persistent
+    <strong>Cookie settings</strong> control in the site footer (or clear site data) so consent can
+    be changed without only relying on browser settings. If your browser sends
+    <strong>Global Privacy Control (GPC)</strong>, we treat that as an opt-out of analytics and ad
+    storage.
+  </p>
+
+  <h2>Retention</h2>
+  <ul>
+    <li>
+      <strong>Contact messages:</strong> kept only as long as needed to respond and follow up,
+      typically up to <strong>24 months</strong>, then deleted or minimized unless a longer period
+      is required for a dispute or legal obligation.
+    </li>
+    <li>
+      <strong>Analytics (GA4):</strong> Google Analytics retention follows the property setting
+      (commonly up to <strong>14 months</strong> for event-level data). We do not keep a separate
+      copy of GA event payloads on Docuklin servers.
+    </li>
+    <li>
+      <strong>Security / edge logs (Cloudflare):</strong> retained according to Cloudflare’s
+      standard log retention for the plan in use, typically on the order of days to weeks for raw
+      request logs, used for security and reliability.
+    </li>
+    <li>
+      <strong>Local drafts:</strong> remain in your browser until you clear them; we cannot delete
+      them remotely.
+    </li>
+  </ul>
+
+  <h2>International data transfers</h2>
+  <p>
+    Our hosting, email routing (EmailJS when the contact form is enabled), and Google services may
+    process data in the United States and other countries. Where required, those providers use
+    Standard Contractual Clauses or other approved transfer mechanisms. Details are in each
+    provider’s privacy documentation (Cloudflare, Google, EmailJS).
   </p>
 
   <h2>Google Analytics (optional)</h2>
   <p>
-    If enabled, we use Google Analytics 4 to understand aggregate traffic (for example, which tools are opened). Consent Mode v2 uses
-    region-specific defaults. In the EEA, UK, and Switzerland, analytics and ad-related storage stay denied until Google’s certified CMP
-    updates consent (or until you Accept the site cookie bar when ads are off). Everywhere else, <code>analytics_storage</code> (and
-    related ad storage signals) default to granted so visits are counted; the site banner offers Accept and
-    <strong>Reject / Do not sell or share</strong>, which denies storage and stores your choice for later visits. You can also opt out via
-    browser settings or Google’s tools. Measurement ID is configured in site settings. We may record events such as opening a tool editor,
-    exporting PDF/DOCX, copying an embed snippet, and clicking outbound reference links.
+    When configured, we use Google Analytics 4 (measurement ID <code>G-HR4DDMD97H</code>) for
+    aggregate traffic. Consent Mode v2 defaults <strong>all</strong> storage signals
+    (<code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code>,
+    <code>ad_personalization</code>) to <strong>denied</strong> everywhere until you Accept (or
+    Google’s CMP updates consent when ads are on in EEA/UK/CH). The GA4 tag loads only after
+    opt-in. Rejecting consent or withdrawing it expires existing <code>_ga</code> /
+    <code>_ga_*</code> cookies. GPC is treated as an automatic opt-out.
+  </p>
+  <p>
+    We may record events such as opening a tool editor, exporting PDF/DOCX, copying an embed
+    snippet, and clicking outbound reference links—only when analytics storage is granted.
   </p>
 
   <h2>Google AdSense and advertising cookies</h2>
   <p>
-    If we display Google AdSense ads, Google and its partners may use cookies (or similar technologies) to serve ads based on your prior
-    visits to this or other websites. Third-party vendors, including Google, use cookies to serve ads. You can opt out of personalized
-    advertising by visiting
-    <a href="https://www.google.com/settings/ads" rel="noopener noreferrer">Google Ads Settings</a> and
+    When Google AdSense is enabled on this site, Google and its partners (including DoubleClick)
+    may use cookies or similar technologies to serve and measure ads based on your prior visits to
+    this or other websites. Learn how Google uses data from partner sites at
+    <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">
+      Google’s Partner Sites policy
+    </a>.
+    You can opt out of personalized advertising via
+    <a href="https://www.google.com/settings/ads" rel="noopener noreferrer">Google Ads Settings</a>
+    and
     <a href="https://optout.aboutads.info/" rel="noopener noreferrer">aboutads.info</a>.
   </p>
   <p>
-    For visitors in the EEA, UK, and Switzerland, personalized ads use Google’s certified AdSense GDPR consent message (Privacy &amp;
-    messaging / Funding Choices, IAB Transparency and Consent Framework v2.2), loaded with the AdSense script. That message is the consent
-    UI for those regions; the site’s own cookie bar is not shown there. See <a href="/cookies/">our cookie notice</a> for which tool
-    applies where.
+    For visitors in the EEA, UK, and Switzerland, personalized ads use Google’s certified AdSense
+    GDPR consent message (Privacy &amp; messaging / Funding Choices, IAB Transparency and Consent
+    Framework v2.2), loaded with the AdSense script when ads are on. That message is the consent UI
+    for those regions; the site’s own cookie bar is not shown there when ads are enabled. See
+    <a href="/cookies/">our cookie notice</a> for which tool applies where.
   </p>
   <p>
-    AdSense is controlled by site configuration (<code>PUBLIC_ADS_ENABLED</code> and a publisher ID). When ads are off, we do not load the
-    AdSense script (and therefore do not show Google’s CMP message).
+    When ads are off, we do not load the AdSense script (and therefore do not show Google’s CMP
+    message). Analytics consent still uses the site cookie banner.
+  </p>
+
+  <h2>Cloudflare Web Analytics and third-party assets</h2>
+  <p>
+    We may use <strong>Cloudflare Web Analytics</strong> (script host
+    <code>static.cloudflareinsights.com</code>) for privacy-oriented aggregate traffic measurement.
+    Directory listing badges on the homepage may load images from third parties such as
+    <strong>Fazier</strong> (<code>fazier.com</code>), RanksYou, directree, SiftFox, and
+    ToolLaunches. Those badge requests are initiated by your browser when the homepage loads; they
+    are not used to fill generator forms.
   </p>
 
   <h2>Contact form</h2>
   <p>
-    If the contact form is enabled, messages you send are delivered through our email provider (EmailJS on the free plan uses their
-    servers to route mail). Do not include confidential client contracts or sensitive personal data you would not put in an ordinary email.
+    If the contact form is enabled, messages you send are delivered through our email provider
+    (EmailJS on the free plan uses their servers to route mail). Do not include confidential client
+    contracts or sensitive personal data you would not put in an ordinary email. Retention is
+    described above.
+  </p>
+
+  <h2>California / CCPA privacy disclosures</h2>
+  <p>
+    If you are a California resident, you may have rights under the CCPA/CPRA to know, delete, and
+    correct personal information, and to opt out of “sale” or “sharing” of personal information for
+    cross-context behavioral advertising. We do not sell personal information for money. When ads
+    or analytics cookies are used for advertising measurement, you can opt out via
+    <strong>Reject / Do not sell or share</strong> on the cookie banner, the footer
+    <strong>Cookie settings</strong> control, GPC, or the industry links above. We do not knowingly
+    sell or share personal information of consumers under 16.
+  </p>
+  <p>
+    Categories we may collect (depending on your use of the site): identifiers and internet
+    activity (IP, user agent, pages viewed) via hosting/analytics; contact details you submit in a
+    message. We do not collect filled generator document contents on our servers.
   </p>
 
   <h2>Children</h2>
-  <p>This site is intended for business users and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+  <p>
+    This site is intended for business users and is not directed at children under 13. We do not
+    knowingly collect personal information from children.
+  </p>
 
   <h2>Changes</h2>
   <p>
-    We may update this policy when our tools, hosting, or advertising setup changes. The “Last updated” date at the top reflects the latest
-    revision. Continued use of the site after changes means you have read the updated policy.
+    We may update this policy when our tools, hosting, or advertising setup changes. The “Last
+    updated” date at the top reflects the latest revision. Continued use of the site after changes
+    means you have read the updated policy.
   </p>
 
   <h2>Contact</h2>

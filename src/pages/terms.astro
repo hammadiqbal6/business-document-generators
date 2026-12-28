@@ -13,10 +13,11 @@ const path = '/terms/';
 >
   <Breadcrumbs items={[{ name: 'Home', path: '/' }, { name: 'Terms', path }]} />
   <h1>Terms of Use</h1>
-  <p class="content-meta">Last updated: 2026-10-24</p>
+  <p class="content-meta">Last updated: 2026-12-28</p>
   <p class="lead">
-    By using {siteConfig.siteName}, you agree to these terms. The site provides free browser-based
-    document generators and educational articles only.
+    By using {siteConfig.siteName} (operated by {siteConfig.author.name} at docuklin.com), you agree
+    to these terms. The site provides free browser-based document generators and educational
+    articles only.
   </p>
 
   <h2>Service description</h2>
@@ -89,10 +90,18 @@ const path = '/terms/';
     use after changes constitutes acceptance of the updated terms.
   </p>
 
+  <h2>Governing law</h2>
+  <p>
+    These terms are governed by the laws of Pakistan, without regard to conflict-of-law rules,
+    except where mandatory consumer-protection laws in your country of residence require otherwise.
+    Courts in Pakistan have non-exclusive jurisdiction, subject to those mandatory protections.
+  </p>
+
   <h2>Contact</h2>
   <p>
     Questions about these terms:
     <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
-    or use the <a href="/contact/">contact form</a>.
+    or use the <a href="/contact/">contact form</a>. Operator: {siteConfig.author.name}, operating
+    {siteConfig.siteName} at docuklin.com.
   </p>
 </BaseLayout>

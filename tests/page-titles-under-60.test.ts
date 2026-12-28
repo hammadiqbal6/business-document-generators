@@ -10,7 +10,7 @@ const hubSrc = readFileSync(resolve('src/pages/hubs/[category].astro'), 'utf8');
 const hubTitles = [...hubSrc.matchAll(/title:\s*'((?:\\'|[^'])*)'/g)].map((m) => m[1]);
 
 const staticTitles = [
-  'Free Estimate, Invoice & Contract Generators',
+  'Docuklin: Free Estimate & Invoice Generators',
   'Free Business Document Generators',
   'Guides: Estimates, Invoices & Contracts',
   'Original Document Tool Studies',

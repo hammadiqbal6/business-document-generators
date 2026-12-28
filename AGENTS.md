@@ -176,10 +176,10 @@ Keep the allowlist tight. Widen only for a live console violation + vendor docs.
 
 ### Consent
 
-- Consent Mode v2 uses **region-specific defaults** in `Analytics.astro`:
-  - **EEA / UK (`GB`) / CH:** `ad_storage`, `ad_user_data`, `ad_personalization`, and `analytics_storage` **denied** by default (Google AdSense Privacy & messaging / Funding Choices / IAB TCF v2.2 is the CMP when ads are on). Worker injects `window.__docuklinGeo` (`consentRegions.ts`); site cookie bar suppressed there when ads are on.
-  - **Everywhere else:** `analytics_storage` (and ad storage signals) **granted** by default so GA4 counts users; site banner offers Accept plus **Reject / Do not sell or share** (denies all four; remembers via `docuforge:cookie-ok`).
-- Load GA promptly (no idle deferral). Custom events queue through `dataLayer` (`src/lib/analytics.ts`) so early `tool_opened` hits are not dropped.
+- Consent Mode v2 defaults **all four** signals to **denied** everywhere until explicit opt-in. GA4 loads only after Accept. Banner mentions analytics + advertising; footer **Cookie settings** reopens the choice; reject/withdraw clears `_ga` / `_ga_*`. Honor Global Privacy Control as opt-out.
+ - **EEA / UK (`GB`) / CH with ads on:** Google AdSense Privacy & messaging / Funding Choices / IAB TCF v2.2 is the CMP; Worker injects `window.__docuklinGeo` (`consentRegions.ts`); site cookie bar suppressed there when ads are on.
+ - **Elsewhere / ads off:** site Accept + **Reject / Do not sell or share** (opt-in; remembers via `docuforge:cookie-ok`).
+- Custom events queue through `dataLayer` (`src/lib/analytics.ts`) so early `tool_opened` hits are not dropped when the tag is not yet loaded.
 - See `docs/ADSENSE.md`, `docs/DEPLOYMENT.md`, `.cursor/rules/consent-and-csp.mdc`.
 
 ## 7. Adding pages / tools
