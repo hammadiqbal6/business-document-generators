@@ -166,6 +166,10 @@ PR / `main` CI: path-filtered parallel `build` + `test` jobs (npm cache, Astro/V
 
 Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR must refresh both files** (see `AGENTS.md`). Do not invent metrics.
 
+### Done (as of 2026-12-28)
+
+- **Privacy / consent / CSP / homepage / indexing pack (PR #70):** Consent Mode denied-by-default worldwide + GA4 gated behind Accept + GPC + Cookie settings + `_ga` wipe (**why:** AdSense/GDPR/CCPA — GA4 previously fired before choice). Privacy/terms/cookies/about/methodology/contact refreshed (controller, GDPR, CCPA, retention). CSP bare `analytics.google.com` + `form-action 'self'`. Worker HTTP 404 on `/404/`. Embed `<main>` + focusable `#doc-preview`. Homepage quick generator + Featured-on badges + Website Launches meta; brand schema `alternateName` = `docuklin.com`. Distinct long-tail worked examples + inbound links for six weak/unindexed December URLs. ads.txt / AdSense / IndexNow untouched. See `docs/GROWTH-STATUS.md` and **AGENTS.md** “Settled as of 2026-12-28”.
+
 ### Done (as of 2026-12-18)
 
 - **SEO/UX long-tail expansion:** full tool `answerFirst` leads (no mid-sentence trim); auto-mount full editor on idle; AdSense hard-gated off via `ADSENSE_APPROVED` until approval; striking-distance title/meta/disclaimer upgrades; corporate→wedding videography callout; five new tools + handyman disclaimer guide; inbound link boost for deposit/NDA/pressure-washing/tattoo + cost study. See `docs/GROWTH-STATUS.md`.
@@ -182,11 +186,10 @@ Short mirror of [`docs/GROWTH-STATUS.md`](docs/GROWTH-STATUS.md). **Every PR mus
 - **Round 2 SEO brief:** Article JSON-LD `image`; guide CTA contrast; meta 120–155; idle hydrate; GSC clusters; SOW + deposit tools; lien-waiver guide. ads.txt / AdSense / IndexNow untouched.
 - See `docs/GROWTH-STATUS.md` for Round 1–2 detail.
 
-### Remaining (as of 2026-12-18)
+### Remaining (as of 2026-12-28)
 
-- After deploy: IndexNow + GSC Request indexing for new/changed URLs (final invoice after deposit, minor tattoo / piercing consent, gutter / window cleaning estimates, handyman disclaimer guide, and refreshed striking-distance pages).
+- After deploy: **AdSense `ads.txt` live recheck** (file unchanged in PR #70). **GSC:** resubmit sitemap + Request indexing for the six December URLs (handyman disclaimer, gutter, window, final invoice, minor tattoo, piercing) plus homepage/peers. **Website Launches** claim + homepage badge verification. Cookies/privacy/terms stay noindex.
 - Owner: after AdSense approval, flip `ADSENSE_APPROVED=true` in `siteDefaults.mjs` and keep `PUBLIC_ADS_ENABLED=true` + slot IDs in Workers Builds.
-- After deploy: confirm Worker absolute `Location` on apex path aliases; optional disable general zone www→apex rule once Worker www hops are verified.
 - See `docs/GROWTH-STATUS.md` Remaining for IndexNow / GSC / GA4 / owner ops.
 
 ### Remaining (as of 2026-12-14)

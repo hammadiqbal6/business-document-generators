@@ -17,12 +17,23 @@ interface Props {
 }
 
 const { href, src, alt, width, height, rel, newTab = true } = Astro.props;
+/** Always include noopener on new-tab badges; never force nofollow on directory verification links. */
+const linkRel = (() => {
+  const parts = new Set(
+    (rel || '')
+      .split(/\s+/)
+      .map((p) => p.trim())
+      .filter(Boolean),
+  );
+  if (newTab) parts.add('noopener');
+  return parts.size ? [...parts].join(' ') : undefined;
+})();
 ---
 <a
   class="directory-badge"
   href={href}
   {...(newTab ? { target: '_blank' } : {})}
-  {...(rel ? { rel } : {})}
+  {...(linkRel ? { rel: linkRel } : {})}
 >
   <img
     src={src}

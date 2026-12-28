@@ -1,5 +1,5 @@
 # Google Search + AdSense policy brief: getyardtally.com & docuklin.com
-Researched 2026-12-04 (Asia/Karachi); stay-current re-check **2026-12-18**. Primary sources first, news second. Every point cites a URL.
+Researched 2026-12-04 (Asia/Karachi); stay-current re-check **2026-12-28**. Primary sources first, news second. Every point cites a URL.
 **Re-verify before each change**: see section 8. If a source below disagrees with this file, the source wins.
 
 Sites: getyardtally.com = home and garden calculators + guides. docuklin.com = business document generators/templates
@@ -34,9 +34,10 @@ Sites: getyardtally.com = home and garden calculators + guides. docuklin.com = b
 | Dec 11-29, 2025 | December 2025 core update | same dashboard |
 | Aug 4, 2026 | AdSense Program policies page last updated | https://support.google.com/adsense/answer/48182 |
 
-Takeaway: Google has run 3 core updates in 2026 so far, a 4th (**December 2026 core**) remains on the dashboard as
-Information (as of 2026-12-14). The **December 2026 spam update** (started Dec 8) shows a completed duration on the
-dashboard as of the 2026-12-14 check. Scaled/low-effort (often AI) content remains the main enforcement theme.
+Takeaway: Google has run 3 core updates in 2026 so far; the **December 2026 core** shows a completed duration
+as of **2026-12-28** (was Information on 2026-12-14). **January 2027 core** remains Information (dated Dec 16).
+The **December 2026 spam update** (started Dec 8) shows a completed duration. Scaled/low-effort (often AI)
+content remains the main enforcement theme.
 **Don't ship bulk page generation during an open core rollout.** Prefer extending existing URLs.
 
 Stay-current note (2026-12-14): spam policies page still **Last updated 2026-11-23**

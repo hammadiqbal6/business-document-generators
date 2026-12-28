@@ -46,6 +46,7 @@ export type { DirectoryBadgeConfig } from './directoryBadges';
 export {
   FAZIER_DIRECTORY_BADGE,
   FAZIER_DIRECTORY_BADGES_JSON,
+  HOMEPAGE_DIRECTORY_BADGES,
   parseDirectoryBadgesJson,
   resolveDirectoryBadges,
 } from './directoryBadges';

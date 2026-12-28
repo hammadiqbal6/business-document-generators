@@ -67,11 +67,9 @@ const guideCount = guides.length;
 
   <h2>Author profile and sameAs</h2>
   <p>
-    Person and Organization schema use configurable profile URLs (<code>PUBLIC_AUTHOR_URL</code>,
-    <code>PUBLIC_AUTHOR_SAME_AS</code>, <code>PUBLIC_ORG_SAME_AS</code>). Defaults include the
-    maintainer’s GitHub and the Reddit profile documented in growth notes. LinkedIn, X (Twitter), and
-    a longer personal bio are owner-supplied when those profiles exist—this site does not invent them.
-    See the About page for the visible bio block.
+    Person and Organization schema use the maintainer’s public profile URLs (currently GitHub and
+    Reddit). LinkedIn, X (Twitter), and a longer personal bio appear only when those profiles are
+    published—this site does not invent them. See the About page for the visible bio block.
   </p>
 
   <h2>AI / automation disclosure</h2>
@@ -92,6 +90,15 @@ const guideCount = guides.length;
       </thead>
       <tbody>
         <tr>
+          <td><time datetime="2026-12-28">2026-12-28</time></td>
+          <td>
+            Consent Mode: analytics and ad storage denied by default worldwide until Accept; GPC
+            honored as opt-out; Cookie settings in footer; GA4 gated behind opt-in; privacy/terms/
+            cookies refreshed for controller, GDPR rights, retention, CCPA, and AdSense partner
+            disclosures.
+          </td>
+        </tr>
+        <tr>
           <td><time datetime="2026-12-04">2026-12-04</time></td>
           <td>
             GSC SEO pass: wedding vs corporate videography intent split; construction quote primary on
@@ -111,8 +118,8 @@ const guideCount = guides.length;
         <tr>
           <td><time datetime="2026-11-27">2026-11-27</time></td>
           <td>
-            Consent Mode v2 region defaults: analytics denied in EEA/UK/CH; granted elsewhere with
-            Reject / Do not sell or share opt-out. GA loads promptly (no idle deferral).
+            Consent Mode v2 geo bootstrap for EEA/UK/CH CMP deferral; later superseded by
+            denied-by-default worldwide opt-in (2026-12-28). GA load no longer deferred to idle.
           </td>
         </tr>
         <tr>

@@ -1,9 +1,7 @@
 ---
 import { siteConfig } from '../../config/site';
 import { allTools, getFeaturedTools } from '../../data/tools';
-import DirectoryBadge from './DirectoryBadge.astro';
 const year = new Date().getFullYear();
-const directoryBadges = siteConfig.directoryBadges;
 const featured = getFeaturedTools();
 const contactEmail = siteConfig.contactEmail;
 ---
@@ -45,6 +43,11 @@ const contactEmail = siteConfig.contactEmail;
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/terms/">Terms</a></li>
           <li><a href="/cookies/">Cookies</a></li>
+          <li>
+            <button type="button" class="footer-cookie-settings" data-cookie-settings>
+              Cookie settings
+            </button>
+          </li>
         </ul>
       </div>
     </div>
@@ -55,19 +58,23 @@ const contactEmail = siteConfig.contactEmail;
     {contactEmail && (
       <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
     )}
-    {directoryBadges.length > 0 && (
-      <div class="footer-badges" aria-label="Directory listings">
-        {directoryBadges.map((badge) => (
-          <DirectoryBadge
-            href={badge.href}
-            src={badge.src}
-            alt={badge.alt}
-            width={badge.width}
-            height={badge.height}
-            rel={badge.rel}
-          />
-        ))}
-      </div>
-    )}
   </div>
 </footer>
+<style>
+  .footer-cookie-settings {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    text-align: left;
+  }
+  .footer-cookie-settings:hover,
+  .footer-cookie-settings:focus-visible {
+    color: var(--brand, #0f6b5c);
+  }
+</style>

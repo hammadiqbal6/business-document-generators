@@ -7,7 +7,8 @@ import { profilePageJsonLd } from '../lib/seo';
 const path = '/about/';
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
 const author = siteConfig.author;
-const aboutUpdatedAt = '2026-12-18';
+const aboutUpdatedAt = '2026-12-28';
+const siteHost = new URL(siteConfig.siteUrl).hostname;
 const jsonLd = [
   profilePageJsonLd({
     dateCreated: `${siteConfig.launchedAt}T00:00:00+05:00`,
@@ -18,16 +19,16 @@ const profileLinks = author.sameAs.filter(Boolean);
 ---
 <BaseLayout
   title={`About ${siteConfig.siteName} – Free Document Generators`}
-  description={`About ${siteConfig.siteName}: who builds these free browser-based business document generators, how the templates are made, and clear limits. Contact ${siteConfig.contactEmail}.`}
+  description={`About ${siteConfig.siteName} (${siteHost}): who builds these free browser document generators, how templates are made, and clear limits.`}
   path={path}
   jsonLd={jsonLd}
 >
   <Breadcrumbs items={crumbs} />
   <h1>About {siteConfig.siteName}</h1>
   <p class="lead">
-    {siteConfig.siteName} is a free set of niche business document generators—estimates, invoices,
-    contracts, consent forms, and creative templates. Fill a form in the browser, preview the
-    document, and export PDF or DOCX. Form inputs stay on your device.
+    {siteConfig.siteName} ({siteHost}) is a free set of niche business document generators—estimates,
+    invoices, contracts, consent forms, and creative templates. Fill a form in the browser, preview
+    the document, and export PDF or DOCX. Form inputs stay on your device.
   </p>
   <p class="content-meta byline">
     Last updated <time datetime={aboutUpdatedAt}>{aboutUpdatedAt}</time>
@@ -80,9 +81,8 @@ const profileLinks = author.sameAs.filter(Boolean);
   </div>
   <p>
     There is no headshot here on purpose. This page does not invent credentials, expert titles, or
-    stock photos. LinkedIn, X (Twitter), and a longer personal bio can be added via site config when
-    the owner publishes those profiles—see <a href="/methodology/">Methodology</a> and deployment
-    configuration docs.
+    stock photos. Additional public profiles (for example LinkedIn or X) appear here only when the
+    maintainer publishes them—see <a href="/methodology/">Methodology</a>.
   </p>
 
   <h2>How the templates are made</h2>
@@ -112,12 +112,13 @@ const profileLinks = author.sameAs.filter(Boolean);
 
   <h2>How the site is funded</h2>
   <p>
-    The site is free. Google Analytics is configured for aggregate traffic. Google AdSense may be
-    enabled when the publisher flag is set. There are no affiliate links today.
+    The site is free. Google Analytics is configured for aggregate traffic (opt-in via cookie
+    consent). Google AdSense may be enabled after publisher approval. There are no affiliate links
+    today.
   </p>
 
   <h2>Other free tool sites by the same maintainer</h2>
-  <p>Listed here only, not in every footer:</p>
+  <p>Sister sites by the same maintainer:</p>
   <ul>
     {siteConfig.siblingSites.map((s) => (
       <li><a href={s.url} rel="noopener noreferrer">{s.name}</a></li>

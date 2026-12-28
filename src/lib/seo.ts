@@ -96,13 +96,30 @@ export function personNode() {
   };
 }
 
+/** Deduped alternateName list — avoid repeating siteName when shortName matches. */
+function brandAlternateNames(): string[] {
+  const names = new Set<string>();
+  const short = siteConfig.siteShortName?.trim();
+  if (short && short !== siteConfig.siteName) names.add(short);
+  try {
+    const host = new URL(siteConfig.siteUrl).hostname;
+    if (host && host.toLowerCase() !== siteConfig.siteName.toLowerCase()) {
+      names.add(host);
+    }
+  } catch {
+    /* ignore */
+  }
+  return [...names];
+}
+
 function organizationNode() {
   const email = siteConfig.contactEmail || undefined;
+  const alternateName = brandAlternateNames();
   return {
     '@type': 'Organization',
     '@id': orgId(),
     name: siteConfig.siteName,
-    alternateName: [siteConfig.siteShortName],
+    ...(alternateName.length ? { alternateName } : {}),
     url: absoluteUrl('/'),
     ...(email ? { email } : {}),
     logo: organizationLogo(),
@@ -118,8 +135,9 @@ function organizationNode() {
   };
 }
 
-/** Home-page @graph: WebSite + Organization + Person */
+/** Home-page @graph: WebSite + Organization + Person (single graph — no duplicate nodes). */
 export function homeGraphJsonLd() {
+  const alternateName = brandAlternateNames();
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -127,7 +145,7 @@ export function homeGraphJsonLd() {
         '@type': 'WebSite',
         '@id': websiteId(),
         name: siteConfig.siteName,
-        alternateName: [siteConfig.siteShortName],
+        ...(alternateName.length ? { alternateName } : {}),
         url: absoluteUrl('/'),
         inLanguage: siteConfig.htmlLang,
         description: siteConfig.tagline,
@@ -148,12 +166,13 @@ export function organizationJsonLd() {
 }
 
 export function webSiteJsonLd() {
+  const alternateName = brandAlternateNames();
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': websiteId(),
     name: siteConfig.siteName,
-    alternateName: [siteConfig.siteShortName],
+    ...(alternateName.length ? { alternateName } : {}),
     url: absoluteUrl('/'),
     description: siteConfig.tagline,
     inLanguage: siteConfig.htmlLang,

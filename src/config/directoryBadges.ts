@@ -30,6 +30,46 @@ export const FAZIER_DIRECTORY_BADGE: DirectoryBadgeConfig = {
 };
 
 /**
+ * Homepage-only “Featured on / Listed on” badge strip (dofollow; no nofollow).
+ * Not rendered in the global footer — privacy discloses these third-party images.
+ */
+export const HOMEPAGE_DIRECTORY_BADGES: DirectoryBadgeConfig[] = [
+  {
+    href: 'https://ranksyou.com/tool/docuklin',
+    src: 'https://ranksyou.com/badge/ranked-light.svg',
+    alt: 'Ranked on RanksYou',
+    width: 174,
+    height: 56,
+    rel: 'noopener',
+  },
+  {
+    href: 'https://www.directree.io',
+    src: 'https://www.directree.io/badge/directree-badge-lightmode.svg',
+    alt: 'Verified on directree',
+    width: 200,
+    height: 37,
+    rel: 'noopener',
+  },
+  {
+    href: 'https://siftfox.com/tool/docuklin',
+    src: 'https://siftfox.com/badges/live-light.svg',
+    alt: 'Live on SiftFox',
+    width: 168,
+    height: 56,
+    rel: 'noopener',
+  },
+  {
+    href: 'https://toollaunches.com/tool/docuklin',
+    src: 'https://toollaunches.com/badge/featured-light.svg',
+    alt: 'Featured on ToolLaunches',
+    width: 214,
+    height: 56,
+    rel: 'noopener',
+  },
+  { ...FAZIER_DIRECTORY_BADGE },
+];
+
+/**
  * JSON value equivalent to the legacy Fazier-only footer badge.
  * Set as PUBLIC_DIRECTORY_BADGES in Cloudflare / Workers Builds to migrate off
  * PUBLIC_FAZIER_BADGE_ENABLED while keeping the same render.

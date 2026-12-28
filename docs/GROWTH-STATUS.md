@@ -4,7 +4,7 @@ Living tracker for Docuklin SEO and growth work. **Read this before planning gro
 
 Settled technical SEO policy (IndexNow wiring, jev-seo false alarms, title/schema rules) still lives under **SEO state** in `AGENTS.md`. This file holds current metrics and the work queue.
 
-Last updated: **2026-12-18** (SEO/UX long-tail expansion + inbound links)
+Last updated: **2026-12-28** (PR #70 pack + progress log: consent, indexing, badges, post-merge owner items)
 
 ---
 
@@ -23,7 +23,7 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 | GSC (last 30 days → 2026-12-04, owner brief) | **2** clicks, **1,740** impressions, avg position **64.9** |
 | GSC API (Nov 5–Dec 7 2026, this PR) | Quote-estimate ~465 impressions / 1 click; construction quote generator still cannibalized toward quote-estimate before this fix |
 | Indexing (GSC URL Inspection of sitemap, 2026-12-04) | **72** Submitted and indexed / **74** sitemap URLs; **2** Discovered – currently not indexed: `/tools/simple-nda/`, `/guides/construction-estimate-that-wins-jobs/`; Breadcrumbs rich results PASS (0 errors) on 68 URLs |
-| GA4 (28 days) | **3** users (pre–geo consent grant outside EEA/UK/CH; Cloudflare page views include bots) |
+| GA4 (28 days) | **3** users (historical; 2026-12-28 opt-in defaults will lower unconsented counts; Cloudflare page views include bots) |
 | Domain rating | Ahrefs-style DR **2** (owner-reported, earlier window) |
 
 ---
@@ -32,6 +32,17 @@ As of **2026-11-17** (owner-reported GSC/GA4 window) unless noted; **3-month GSC
 
 In-repo and confirmed off-repo completions.
 
+- **2026-12-28 — Privacy / consent / CSP / homepage / indexing pack (PR #70):**
+  - **Consent Mode v2 opt-in everywhere:** all four signals default **denied**; GA4 loads only after Accept; banner mentions analytics + advertising; footer **Cookie settings** reopens choice; reject/withdraw expires `_ga` / `_ga_*`; honor Global Privacy Control as opt-out. Google Signals / ad personalization disabled in gtag config when ads are off. **Why:** AdSense/GDPR/CCPA audit — outside EEA/UK/CH, GA4 previously set `_ga` before any choice and all four signals defaulted to granted while the banner mentioned analytics only.
+  - **Legal pages:** `/privacy/` (controller Hammad Iqbal operating Docuklin, GDPR bases/rights, retention, transfers, CCPA, DoubleClick + partner-sites, Cloudflare hosting/Web Analytics, directory badge hosts); `/cookies/` + `/terms/` (operator + governing law) + about/methodology/contact cleanup (no internal config wording); contact form `method="post"` + privacy notice. **Why:** compliance audit — controller/rights/retention/CCPA missing; public pages leaked `PUBLIC_*` / “site config” wording.
+  - **CSP:** bare `https://analytics.google.com` in connect-src; `form-action 'self'`; homepage badge hosts listed in img-src. **Why:** wildcard `*.analytics.google.com` missed the bare GA4 host; `form-action` was unset; new badge images need allowed origins.
+  - **A11y + HTTP 404:** embed pages wrap content in `<main>`; `#doc-preview` is keyboard-focusable (`tabindex="0"` + region label). Worker forces HTTP **404** on `/404` and `/404/`. **Why:** keyboard users could not reach the scrollable preview; GSC/indexing audit — styled 404 HTML was served as **200**.
+  - **Brand / homepage:** WebSite/Organization `alternateName` deduped to `docuklin.com`; homepage title/meta/about tie Docuklin ↔ docuklin.com; interactive quick estimate generator above the fold. **Why:** schema duplicated the brand short name; homepage was a link list; brand was weakly tied to the domain.
+  - **Website Launches + dofollow badges:** verification meta `websitelaunches-verification`; homepage-only Featured-on strip (RanksYou, directree, SiftFox, ToolLaunches, Fazier, yourhack text); directory badges removed from global footer; `rel="noopener"` (no `nofollow` on verification badges). **Why:** free dofollow backlink verification after deploy.
+  - **Long-tail differentiation + inbound links:** distinct worked examples (gutter Maple Ridge/Grand Rapids; window Pane & Track/Boise storefront; pressure SprayLine/Raleigh; minor Northline/guardian; piercing Cartilage & Co./helix; final invoice close-out; handyman disclaimer Oak & Nail/Providence). Visible inbound prose from indexed tools/hubs/guides into the six previously weak URLs. Vitest: consent-opt-in, worker-404, a11y-preview-embed, directory homepage badges, internal-link-targets. **Why:** GSC indexing audit — six December URLs still weak/unindexed; gutter/window/pressure-washing (and consent) copy overlapped. Kept `noindex, follow` on privacy/terms/cookies/embeds; kept receipt-generator **301**.
+  - Google policy stay-current **2026-12-28:** spam policies still Last updated **2026-11-23**; AdSense Program policies **Aug 4, 2026**; Jan 2027 core still Information (Dec 16); Dec 2026 core completed. **ads.txt / AdSense snippet / IndexNow key untouched.**
+  - AI-style heuristic: edited guides `tattoo-consent-documentation` and `handyman-estimate-disclaimer` **PASS**. HF detector not run in this environment.
+  - **In-repo progress 2026-12-28:** PR #70 implements the pack; post-merge owner items are Remaining `0il` (do not invent console results).
 - **2026-12-18 — SEO/UX long-tail expansion (this PR):**
   - **Truncated intros:** removed `shortLead(40)` word-trim on `/tools/[slug]/` so every tool renders the full `answerFirst` (no mid-sentence cutoffs). Vitest `tests/tool-lead-no-truncation.test.ts`.
   - **Editor friction:** `DocumentGeneratorLazy` auto-mounts the full React editor on idle for tool pages (skeleton reserved height for CLS; no click/typing gate). Vitest `tests/generator-auto-mount.test.ts`.
@@ -239,10 +250,13 @@ In-repo and confirmed off-repo completions.
 
 Prioritized open work. Owner-confirmed gaps preferred over guesses.
 
-0il. **After merge/deploy of SEO/UX long-tail expansion PR:** IndexNow + GSC Request indexing for `/tools/final-invoice-after-deposit/`, `/tools/minor-tattoo-consent-form/`, `/tools/piercing-consent-form-template/`, `/tools/gutter-cleaning-estimate/`, `/tools/window-cleaning-estimate/`, `/guides/handyman-estimate-disclaimer/`, plus refreshed deposit/NDA/pressure/construction/videography/tattoo/study URLs. Confirm live pages show full leads, auto-mounted editor, and **no** AdSense script/250px slots until `ADSENSE_APPROVED` is flipped.
+0il. **After merge/deploy of PR #70 (2026-12-28 privacy + long-tail pack):**
+  - **AdSense `ads.txt` recheck (owner):** PR #70 did **not** change `public/ads.txt`. Confirm live `https://docuklin.com/ads.txt` still serves `google.com, pub-9917549241084882, DIRECT, f08c47fec0942fa0`. Confirm **no** AdSense script/250px slots until `ADSENSE_APPROVED` is flipped.
+  - **GSC (owner):** resubmit `https://docuklin.com/sitemap-index.xml`; IndexNow runs on Workers Builds after deploy (do not ping from the PR). URL Inspection → **Request indexing** for `/guides/handyman-estimate-disclaimer/`, `/tools/gutter-cleaning-estimate/`, `/tools/minor-tattoo-consent-form/`, `/tools/final-invoice-after-deposit/`, `/tools/piercing-consent-form-template/`, `/tools/window-cleaning-estimate/`, plus `/`, refreshed pressure-washing / cleaning-estimate / handyman / contractor-invoice / progress-invoice / tattoo consent / hub URLs. Cookies/privacy/terms stay noindex.
+  - **Website Launches + badges (owner):** claim the listing with `<meta name="websitelaunches-verification" content="ac757bef5db6f37662446d0d40371c81" />`; confirm homepage Featured-on images load (CSP) and stay dofollow + `noopener`. Expect GA4 users only after Accept (opt-in).
 0. **After merge/deploy of 2026-12-09 SEO/growth PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/scope-of-work-template/`, `/tools/deposit-invoice-template/`, `/guides/conditional-vs-unconditional-lien-waivers/`, `/tools/wedding-videography-contract-template/`, `/tools/quote-estimate-generator/`, `/tools/construction-estimate-template/`, `/hubs/estimates-invoices/`, `/hubs/contracts/`, and other title/content-changed URLs. In GA4 admin for `G-HR4DDMD97H`, mark **`document_downloaded`** as a key event (optionally also `tool_export_pdf` / `tool_export_docx`). Confirm Dec 2026 core **and spam** update status before large follow-ups.
 0r2. **Later PR (core-update pacing — Round 2 deferred tools):** Bid Proposal template (`bid-proposal-template`) and Payment Reminder Letter (`payment-reminder-letter`) per SEO brief §3. Do **not** ship during active Dec 2026 spam/core window as bulk adds; follow add-a-new-generator-tool skill when scheduled.
-0r2b. **Owner decisions still pending (not in this PR):** CSP `_headers` widen for additional GA4 hosts if Funding Choices/GA console requires it; Dutch tattoo page; model release; DJ contract; cleaning/lawn service agreements.
+0r2b. **Owner decisions still pending:** Dutch tattoo page; model release; DJ contract; cleaning/lawn service agreements. (Bare `analytics.google.com` + `form-action 'self'` shipped 2026-12-28; widen further only if a live console violation requires it.)
 0w. **Out of repo (ops):** Cloudflare WAF / custom rules to drop or challenge scanner probes for `/.env`, `/wp-admin`, `.aws` (and similar) — not implemented in-repo.
 0x. **After merge/deploy of SEO audit follow-ups (if not done):** run IndexNow; GSC URL Inspection → **Request indexing** for `/`, `/tools/construction-estimate-template/`, `/tools/pressure-washing-estimate/`, `/studies/`, and other shortened title URLs; confirm live embed headers show one CSP with `frame-ancestors *` (no leftover `'self'`).
 0y. **After merge/deploy of wedding cannibalization + LCP PR:** run IndexNow; GSC URL Inspection → **Request indexing** for `/tools/wedding-videography-contract-template/`, `/tools/videography-contract/`, `/guides/wedding-videography-contract/`, `/guides/videography-contract-clauses/`. Confirm Dec 2026 core update status before large follow-ups.

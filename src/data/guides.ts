@@ -505,9 +505,10 @@ export const guides: Guide[] =
     "metaDescription": "Free tattoo consent form template checklist: ID, health disclosures, design approval, aftercare, and signatures. Not legal or medical advice.",
     "answerFirst": "A complete tattoo consent record usually needs six elements: client identity and age verification, design and placement, risk acknowledgements, aftercare receipt, health disclosures, and signatures—with retention per your state or local health rules. This is documentation, not legal or medical advice. Start with the free tattoo consent form template, then match your board’s requirements.",
     "publishedAt": "2026-10-19",
-    "updatedAt": "2026-11-22",
+    "updatedAt": "2026-12-28",
     "relatedToolSlugs": [
-      "tattoo-consent-form-template"
+      "tattoo-consent-form-template",
+      "minor-tattoo-consent-form"
     ],
     "relatedGuideSlugs": [
       "what-to-include-on-a-receipt",
@@ -536,7 +537,7 @@ export const guides: Guide[] =
     "sections": [
       {
         "heading": "How should studios verify ID and age on a tattoo consent form?",
-        "body": "Check government photo ID and record the ID type (and number where regulations allow) before any stencil goes on. Minors need guardian consent per your jurisdiction; many areas prohibit certain placements or require notarized guardian forms.\n\nKeep copies per local retention rules. Digital storage should be access-controlled because forms can contain personal health information. Write an expired-ID policy so the front desk does not invent one under pressure.\n\nSome boards accept only current government ID; others allow grace periods. Photocopy only what regulations permit—full ID images may be restricted in your state. Build the identity block into the free tattoo consent form template at /tools/tattoo-consent-form-template/ so staff never invent fields on the fly."
+        "body": "Check government photo ID and record the ID type (and number where regulations allow) before any stencil goes on. Minors need guardian consent per your jurisdiction; many areas prohibit certain placements or require notarized guardian forms. Where local law allows guardian-authorized work, record the minor’s DOB and use /tools/minor-tattoo-consent-form/ instead of stretching the adult packet.\n\nKeep copies per local retention rules. Digital storage should be access-controlled because forms can contain personal health information. Write an expired-ID policy so the front desk does not invent one under pressure.\n\nSome boards accept only current government ID; others allow grace periods. Photocopy only what regulations permit—full ID images may be restricted in your state. Build the identity block into the free tattoo consent form template at /tools/tattoo-consent-form-template/ so staff never invent fields on the fly."
       },
       {
         "heading": "What health disclosures belong on a tattoo consent form?",
@@ -608,7 +609,7 @@ export const guides: Guide[] =
       },
       {
         "heading": "How should guest observers, guardians, and language access be handled?",
-        "body": "When friends watch the session, note whether minors are present in the procedure room per shop policy, and require guardian signatures with full legal names matching ID. Photography for portfolio during healing should be a separate checkbox so clients understand marketing use is optional and language-access options are documented when needed. Photography for portfolio during healing should be a separate checkbox so clients understand marketing use is optional.\n\nOn my jobs, vague language always costs someone time.\n\nOffer forms in languages your clients commonly read when your board allows translations. Plain-language summaries of risks help clients who are nervous or unfamiliar with medical terms. If a client needs an interpreter, document that they declined or accepted interpreter assistance.\n\nFile the PDF with the job.\n\nNever rush signatures when someone asks for time to read. Pause the appointment rather than skipping initials on the design approval block. Ready to tighten your packet? Use the free tattoo consent form template at /tools/tattoo-consent-form-template/, then confirm every field against your health department sample forms before you go live.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
+        "body": "When friends watch the session, note whether minors are present in the procedure room per shop policy, and require guardian signatures with full legal names matching ID. If the client is the minor, stop and confirm age law first—then use /tools/minor-tattoo-consent-form/ where that work is lawful. Photography for portfolio during healing should be a separate checkbox so clients understand marketing use is optional and language-access options are documented when needed.\n\nOn my jobs, vague language always costs someone time.\n\nOffer forms in languages your clients commonly read when your board allows translations. Plain-language summaries of risks help clients who are nervous or unfamiliar with medical terms. If a client needs an interpreter, document that they declined or accepted interpreter assistance.\n\nFile the PDF with the job.\n\nNever rush signatures when someone asks for time to read. Pause the appointment rather than skipping initials on the design approval block. Ready to tighten your packet? Use the free tattoo consent form template at /tools/tattoo-consent-form-template/, then confirm every field against your health department sample forms before you go live.\n\nYou'll sleep better when the document matches the conversation.\n\nDon't imply the terms. Write them."
       }
     ],
     "faq": [
@@ -642,7 +643,7 @@ export const guides: Guide[] =
       },
       {
         "question": "Should piercers use the same template?",
-        "answer": "Piercing consent overlaps but may need different risk language. Use a piercing-specific template if your shop offers both services so clients see accurate aftercare for jewelry type. Don't leave it implied in a text thread."
+        "answer": "Piercing consent overlaps but may need different risk language. Use /tools/piercing-consent-form-template/ if your shop offers both services so clients see accurate aftercare for jewelry type. Don't leave it implied in a text thread."
       },
       {
         "question": "Should artists initial the form too?",
@@ -4511,7 +4512,7 @@ export const guides: Guide[] =
     "metaDescription": "Copy-ready handyman estimate disclaimers: validity, unforeseen conditions, materials, change orders, exclusions. Not fixed bid unless stated. Not legal advice.",
     "answerFirst": "A handyman estimate disclaimer states how long the price holds, what happens with unforeseen conditions, how materials may escalate, when change orders apply, and what is excluded so the PDF isn't read as a fixed bid unless you say it is. Copy the examples below into Notes, then price the punch list in the handyman estimate template.",
     "publishedAt": "2026-12-18",
-    "updatedAt": "2026-12-18",
+    "updatedAt": "2026-12-28",
     "legalNote": "This article is not legal advice and does not create an attorney-client relationship. Whether an estimate binds you, and which disclaimers help, depends on your contract wording and jurisdiction. Have a licensed attorney review language you rely on for consumer or high-value jobs.",
     "relatedToolSlugs": [
       "handyman-estimate",
@@ -4588,8 +4589,8 @@ export const guides: Guide[] =
         }
       },
       {
-        "heading": "Worked example: Madison punch list Notes block",
-        "body": "Illustrative only. FixRight Handyman sends Casey Morgan estimate HM-2026-118 for door hinges, floating shelves, a faucet swap, and tub caulk. Notes say: prices good through 2026-12-13; client supplies shelves, brackets, and faucet; extra parts at cost with receipts; drywall, paint, and permits excluded; unforeseen supply-line corrosion may need a written change order; this PDF is an estimate, not a fixed bid.\n\nRebuild the lines in /tools/handyman-estimate/, then keep the accepted PDF with the job file. The IRS expects small businesses to keep records that support income and expenses. Estimate PDFs and change orders belong in that same folder."
+        "heading": "Worked example: Providence closet and fan Notes block",
+        "body": "Illustrative only. Oak & Nail Handyman sends Ruth Delgado estimate HM-2026-204 for a sticking closet door, a noisy bathroom exhaust fan, and two curtain rods at 55 Harbor View in Providence. Notes say: prices good through 2027-01-11; client supplies the fan and rods; extra shims and wire nuts at cost with receipts; painting, drywall, and permits excluded; a seized fan housing or hidden knob-and-tube may need a written change order; this PDF is an estimate, not a fixed bid.\n\nRebuild similar lines in /tools/handyman-estimate/, then keep the accepted PDF with the job file. The IRS expects small businesses to keep records that support income and expenses. Estimate PDFs and change orders belong in that same folder."
       },
       {
         "heading": "Where do validity and exclusions usually fail?",

@@ -43,7 +43,13 @@ export default {
       DEFAULT_LEGACY_REDIRECT_HOSTS,
     );
 
-    if (request.method === 'GET' || request.method === 'HEAD') {
+    const requestPath = new URL(request.url).pathname;
+    // Soft-404 utility URL: skip slash/host redirects so /404 and /404/ both
+    // return HTTP 404 with the styled page (not 200 / not a redirect chain).
+    const forceNotFound =
+      requestPath === '/404' || requestPath === '/404/';
+
+    if (!forceNotFound && (request.method === 'GET' || request.method === 'HEAD')) {
       const redirect = canonicalRedirectForRequest(
         request.url,
         canonical,
@@ -54,11 +60,36 @@ export default {
       }
     }
 
-    const assetResponse = await env.ASSETS.fetch(request);
-    if (request.method === 'HEAD') return assetResponse;
+    // Prefer trailing-slash asset for /404 so we still get the styled page body.
+    const assetRequest =
+      forceNotFound && requestPath === '/404'
+        ? new Request(new URL('/404/', request.url).toString(), request)
+        : request;
+    const assetResponse = await env.ASSETS.fetch(assetRequest);
+    const responseStatus = forceNotFound ? 404 : assetResponse.status;
+    const responseStatusText = forceNotFound
+      ? 'Not Found'
+      : assetResponse.statusText;
+
+    if (request.method === 'HEAD') {
+      if (!forceNotFound) return assetResponse;
+      const headHeaders = new Headers(assetResponse.headers);
+      return new Response(null, {
+        status: responseStatus,
+        statusText: responseStatusText,
+        headers: headHeaders,
+      });
+    }
 
     const contentType = assetResponse.headers.get('content-type');
-    if (!isHtmlContentType(contentType)) return assetResponse;
+    if (!isHtmlContentType(contentType)) {
+      if (!forceNotFound) return assetResponse;
+      return new Response(assetResponse.body, {
+        status: responseStatus,
+        statusText: responseStatusText,
+        headers: assetResponse.headers,
+      });
+    }
 
     const cf = (request as Request & { cf?: CfProperties }).cf;
     const country = cf?.country || '';
@@ -75,8 +106,8 @@ export default {
     headers.delete('content-length');
 
     return new Response(body, {
-      status: assetResponse.status,
-      statusText: assetResponse.statusText,
+      status: responseStatus,
+      statusText: responseStatusText,
       headers,
     });
   },

@@ -2,7 +2,7 @@
 
 Living audit log. Update when an issue type is found or fixed. Recurring checklist also lives in **`AGENTS.md`**. Policy source: [`docs/google-policy-brief.md`](./google-policy-brief.md) (2026-12-04). Hidden URLs: [`docs/hidden-pages.md`](./hidden-pages.md).
 
-Last audit pass: **2026-12-18** (GSC Page with redirect chains / Worker single-hop absolute redirects).
+Last audit pass: **2026-12-28** (PR #70: consent/GPC/CSP, privacy completeness, 6 December URLs, `/404/` HTTP 404, homepage badges).
 
 ---
 
@@ -15,7 +15,8 @@ Last audit pass: **2026-12-18** (GSC Page with redirect chains / Worker single-h
 | Legal disclaimer must state not legal advice + jurisdiction + consult licensed attorney | All `isLegalAdjacent` tools | Strengthened `toolDisclaimerBanner` / `toolTrustDisclaimer` in `src/lib/disclaimers.ts` (2026-12-04) |
 | Visible last updated / last reviewed | Tools + guides | Already on tool byline + guide byline (`updatedAt`); bump on real edits only |
 | Methodology / how templates are made | `/methodology/` | Exists; changelog row added for this PR |
-| About / E-E-A-T without invented credentials | `/about/` | Exists; owner TODO: longer bio / LinkedIn / X when real profiles exist (`PUBLIC_AUTHOR_*`) — do **not** invent |
+| About / E-E-A-T without invented credentials | `/about/` | Exists; owner TODO: longer bio / LinkedIn / X when real profiles exist — do **not** invent. **2026-12-28:** removed public “site config” / deployment-docs wording; page ties Docuklin to `docuklin.com`. |
+| Privacy / consent / CCPA / GPC incomplete | `/privacy/`, `/cookies/`, banner, Analytics | **2026-12-28 (PR #70):** denied-by-default Consent Mode; GA4 after Accept; GPC opt-out; Cookie settings; `_ga*` wipe; privacy controller/GDPR/retention/CCPA; DoubleClick + partner-sites; Cloudflare + badge hosts. Keep `/privacy/` `noindex`. |
 | No attorney-reviewed claims | Sitewide | Policy + content rules; audits/voice guide |
 
 ### 2. Keyword cannibalization
@@ -35,6 +36,7 @@ Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per UR
 |---------|-------|--------------|
 | Short worked examples / generic FAQ | Many tools (podcast, flyer, rental, photography, freelance web, event vendor, simple NDA, work order, trade presets, tattoo) | Expanded unique what-to-include, worked examples, FAQs (2026-12-04). Prefer unique content over hide. |
 | Trade estimate presets share field model | roofing/painting/landscaping/flooring/handyman/pressure-washing/cleaning | Allowed (same math, different defaults + copy). Not doorway pages. |
+| Exterior-wash + consent near-duplicates (5-word overlap) | gutter / window / pressure washing; minor tattoo / piercing | **2026-12-28:** differentiated in place (distinct companies, cities, jobs, worked examples). No 301 merge — intents differ (lf gutters vs panes vs sq ft wash). |
 | Thin `/studies/` index (~55 words) | `/studies/` | **Kept indexable** (real study already linked). Expanded intro: what studies are, citeable snapshots, what ships next (2026-12-06). Noindex would hide a valid hub. |
 | Branded titles over 60 chars | ~22 tools/guides/hubs/home | Shortened source titles; priority phrases kept for construction + free pressure washing estimate (2026-12-06). Vitest `page-titles-under-60`. |
 
@@ -48,6 +50,8 @@ Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per UR
 | Receipt generator removed from public catalog | `/tools/receipt-generator/` | **Hidden gone + 301 → `/tools/contractor-invoice/`** (owner keep-gone 2026-12-14) — see hidden-pages.md |
 | GSC “Page with redirect” (Dec 17 2026 email) | http/www hosts; `/tools/receipt-generator/`; www+alias chains | **2026-12-18:** not sitemap noise. Expected permanent redirects + chain fix via Worker `canonicalRedirectForRequest` + CF www alias rules. Do not Validate-fix redirect sources into 200s. |
 | Utility pages | cookies/privacy/terms | Intentional noindex; not in sitemap |
+| Six December URLs weak / unindexed (GSC audit) | `/guides/handyman-estimate-disclaimer/`, `/tools/gutter-cleaning-estimate/`, `/tools/minor-tattoo-consent-form/`, `/tools/final-invoice-after-deposit/`, `/tools/piercing-consent-form-template/`, `/tools/window-cleaning-estimate/` | **2026-12-28:** inbound contextual links + distinct examples; `updatedAt` bumped. Post-deploy: GSC sitemap resubmit + Request indexing (owner). |
+| `/404/` served as HTTP 200 | `/404/`, `/404` | **2026-12-28:** Worker returns HTTP **404** with styled 404 body. |
 
 ### 5. Structured data
 
@@ -58,6 +62,7 @@ Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per UR
 | Simple NDA not indexed | `/tools/simple-nda/` | Clause-by-clause + jurisdiction copy; hub + NDA guide descriptive links (2026-12-04) |
 | HowTo step names “Step N” | Tool HowTo JSON-LD | Steps use visible step text as `name` |
 | FAQPage / HowTo rich results | Sitewide | Deprecated for Google rich results (May 2026 / earlier). Visible FAQ/how-to HTML kept; JSON-LD only when matching visible content — **not** for rich-result chasing. No fake AggregateRating on WebApplication. |
+| Duplicate brand `alternateName` | Home WebSite / Organization | **2026-12-28:** `alternateName` is `docuklin.com` (do not repeat `Docuklin` when short name equals brand). Homepage `@graph` remains one WebSite + Organization + Person. |
 
 ### 6. Policy-risk generators
 
@@ -83,5 +88,6 @@ Full map: [`docs/KEYWORD-MAP.md`](./KEYWORD-MAP.md) — one primary query per UR
 
 1. Add real author LinkedIn / X / longer bio via `PUBLIC_AUTHOR_*` when profiles exist.
 2. After deploy: IndexNow + GSC Request indexing for changed/new-priority URLs; confirm Dec 2026 core **and spam** update status before large follow-up ships. Mark GA4 key event `document_downloaded`.
+2b. **PR #70 post-deploy (owner):** AdSense `ads.txt` live recheck (file unchanged); GSC sitemap resubmit + Request indexing for the six December URLs; Website Launches claim + homepage badge image verification.
 3. Decide whether to restore receipt generator with stricter legitimate-use framing, or keep gone.
 4. AdSense account “Check account information” is an owner/payments issue — agents must not alter ads.txt or ad code for that.

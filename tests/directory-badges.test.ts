@@ -4,6 +4,7 @@ import {
   DEFAULT_DIRECTORY_BADGE_WIDTH,
   FAZIER_DIRECTORY_BADGE,
   FAZIER_DIRECTORY_BADGES_JSON,
+  HOMEPAGE_DIRECTORY_BADGES,
   parseDirectoryBadgesJson,
   resolveDirectoryBadges,
 } from '../src/config/directoryBadges';
@@ -133,5 +134,27 @@ describe('resolveDirectoryBadges', () => {
 describe('siteConfig.directoryBadges (default env)', () => {
   it('includes the Fazier badge when PUBLIC_DIRECTORY_BADGES is unset in test env', () => {
     expect(siteConfig.directoryBadges).toEqual([FAZIER_DIRECTORY_BADGE]);
+  });
+});
+
+describe('HOMEPAGE_DIRECTORY_BADGES', () => {
+  it('lists dofollow homepage badges (DirectoryBadge adds noopener; no nofollow)', () => {
+    expect(HOMEPAGE_DIRECTORY_BADGES.length).toBeGreaterThanOrEqual(4);
+    for (const badge of HOMEPAGE_DIRECTORY_BADGES) {
+      expect(badge.href).toMatch(/^https:\/\//);
+      expect(badge.src).toMatch(/^https:\/\//);
+      expect(badge.alt.length).toBeGreaterThan(0);
+      expect(badge.rel || '').not.toMatch(/nofollow/);
+    }
+    const hrefs = HOMEPAGE_DIRECTORY_BADGES.map((b) => b.href);
+    expect(hrefs).toEqual(
+      expect.arrayContaining([
+        'https://ranksyou.com/tool/docuklin',
+        'https://www.directree.io',
+        'https://siftfox.com/tool/docuklin',
+        'https://toollaunches.com/tool/docuklin',
+        'https://fazier.com',
+      ]),
+    );
   });
 });

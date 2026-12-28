@@ -18,6 +18,8 @@ describe('embed route CSP (_headers)', () => {
     expect(cspLines.length).toBe(1);
     expect(cspLines[0]).toMatch(/frame-ancestors\s+\*/);
     expect(cspLines[0]).not.toMatch(/frame-ancestors\s+'self'/);
+    expect(cspLines[0]).toMatch(/form-action 'self'/);
+    expect(cspLines[0]).toMatch(/https:\/\/analytics\.google\.com/);
     // Keep the rest of the site locked down.
     expect(headers).toMatch(/^\/\*\s*$[\s\S]*?frame-ancestors 'self'/m);
   });

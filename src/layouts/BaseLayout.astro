@@ -71,12 +71,14 @@ const allLd = includeSiteGraph
       class="cookie-banner"
       role="dialog"
       aria-modal="false"
-      aria-label="Cookie notice"
+      aria-label="Cookie and advertising preferences"
       hidden
     >
       <p data-cookie-copy>
-        We use cookies for analytics.
-        <a href="/cookies/">Privacy</a>
+        We use cookies for analytics and advertising (when ads are enabled).
+        <a href="/cookies/">Cookie notice</a>
+        ·
+        <a href="/privacy/">Privacy</a>
       </p>
       <div class="cookie-banner__actions">
         <button type="button" class="btn btn--ghost" data-cookie-reject>Reject</button>
@@ -103,6 +105,14 @@ const allLd = includeSiteGraph
         function geoSaysConsentRegion() {
           var geo = window.__docuklinGeo;
           return !!(geo && geo.consentRegion);
+        }
+
+        function hasGlobalPrivacyControl() {
+          try {
+            return navigator.globalPrivacyControl === true;
+          } catch (e) {
+            return false;
+          }
         }
 
         function tcfGdprApplies(cb) {
@@ -148,39 +158,92 @@ const allLd = includeSiteGraph
           var copy = banner.querySelector('[data-cookie-copy]');
           var reject = banner.querySelector('[data-cookie-reject]');
           var inConsentRegion = geoSaysConsentRegion();
-          if (inConsentRegion) {
-            if (copy) {
-              copy.innerHTML =
-                'We use cookies for analytics. <a href="/cookies/">Privacy</a>';
-            }
-            if (reject) reject.textContent = 'Reject';
-            return;
-          }
-          // Rest of world: analytics is granted by default — banner is an opt-out notice.
           if (copy) {
             copy.innerHTML =
-              'We use cookies for analytics. You can reject or opt out of sale/sharing. <a href="/cookies/">Privacy</a>';
+              'We use cookies for analytics and advertising (when ads are enabled). ' +
+              '<a href="/cookies/">Cookie notice</a> · <a href="/privacy/">Privacy</a>';
           }
-          if (reject) reject.textContent = 'Reject / Do not sell or share';
+          if (reject) {
+            reject.textContent = inConsentRegion
+              ? 'Reject'
+              : 'Reject / Do not sell or share';
+          }
         }
 
-        shouldDeferToGoogleCmp(function (defer) {
-          if (defer) {
-            dismissBanner();
-            return;
-          }
-          adaptBannerForRegion();
-          try {
-            if (!localStorage.getItem(KEY)) showBanner();
-          } catch (e) {
+        function openCookieSettings(ev) {
+          if (ev) ev.preventDefault();
+          shouldDeferToGoogleCmp(function (defer) {
+            if (defer) {
+              // Ads + CMP region: try to reopen Google's privacy UI when available.
+              try {
+                if (typeof window.__tcfapi === 'function') {
+                  window.__tcfapi('displayConsentUi', 2, function () {});
+                }
+              } catch (e) {
+                /* ignore */
+              }
+              adaptBannerForRegion();
+              showBanner();
+              return;
+            }
+            adaptBannerForRegion();
             showBanner();
+          });
+        }
+
+        window.__docuforgeOpenCookieSettings = openCookieSettings;
+
+        // GPC: treat as automatic opt-out; do not show the opt-in banner.
+        if (hasGlobalPrivacyControl()) {
+          try {
+            localStorage.setItem(KEY, '0');
+          } catch (e) {
+            /* ignore */
           }
+          dismissBanner();
+          if (typeof window.__docuforgeDenyAnalytics === 'function') {
+            window.__docuforgeDenyAnalytics();
+          }
+        } else {
+          shouldDeferToGoogleCmp(function (defer) {
+            if (defer) {
+              dismissBanner();
+              return;
+            }
+            adaptBannerForRegion();
+            try {
+              if (!localStorage.getItem(KEY)) showBanner();
+            } catch (e) {
+              showBanner();
+            }
+          });
+        }
+
+        document.addEventListener('click', function (ev) {
+          var t = ev.target;
+          if (!(t instanceof Element)) return;
+          var opener = t.closest('[data-cookie-settings]');
+          if (!opener) return;
+          openCookieSettings(ev);
         });
 
         var accept = banner.querySelector('[data-cookie-accept]');
         var rejectBtn = banner.querySelector('[data-cookie-reject]');
         if (accept) {
           accept.addEventListener('click', function () {
+            if (hasGlobalPrivacyControl()) {
+              // GPC wins over Accept — keep denied.
+              try {
+                localStorage.setItem(KEY, '0');
+              } catch (e) {
+                /* ignore */
+              }
+              dismissBanner();
+              if (typeof window.__docuforgeDenyAnalytics === 'function') {
+                window.__docuforgeDenyAnalytics();
+              }
+              return;
+            }
             try {
               localStorage.setItem(KEY, '1');
             } catch (e) {

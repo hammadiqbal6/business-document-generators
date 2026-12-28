@@ -76,8 +76,10 @@ const ogAlt = ogImageAlt;
 )}
 {/* Agathox ownership verification (also /.well-known/agathox-verification.txt). */}
 <meta name="agathox-verification" content="agathox-verify-9f40b3ccd8788104" />
-{/* Directree free listing ownership verification (no reciprocal badge on site). */}
+{/* Directree free listing ownership verification. */}
 <meta name="directree-verify" content="directree-verify=a15b19d06415866124f19e92f18639ee" />
+{/* Website Launches ownership verification. */}
+<meta name="websitelaunches-verification" content="ac757bef5db6f37662446d0d40371c81" />
 {jsonLd.map((ld) => (
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 ))}

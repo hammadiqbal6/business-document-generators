@@ -358,9 +358,11 @@ export default function DocumentGenerator({ tool, embed = false }: Props) {
             className="doc-preview"
             id="doc-preview"
             role="region"
+            aria-label="Scrollable document preview"
             aria-labelledby="preview-heading"
             aria-live="polite"
             aria-relevant="additions text"
+            tabIndex={0}
           >
             {blocks.map((block, i) => (
               <PreviewBlock key={i} block={block} />
